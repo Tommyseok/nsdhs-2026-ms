@@ -562,8 +562,10 @@ const PRIVATE_KEY = 'ms2026@jesus';
 /* =========================================================
  * 데이터 — 선생님, 반, 학생 (ms-data.js 단일 원본에서 파생)
  * ========================================================= */
-// 출석 입력은 담당 반이 있는 교사만 (반 없는 교사는 목록에 없음)
-const TEACHERS = MS.TEACHERS.filter(t => t.cell);
+// 출석 입력: 담당 반 교사(본인 반 + 같은 그룹 반) + 목사님·부장·총무(반 없어도 전체 23반 입력)
+const ALL_ACCESS = new Set(MS.TEACHERS.filter(t => ['목사님', '부장', '총무'].includes(t.position)).map(t => t.name));
+const TEACHERS = MS.TEACHERS.filter(t => t.cell || ALL_ACCESS.has(t.name));
+function homeCell() { return MY && (MY.cell || (ALL_ACCESS.has(MY.name) ? MS.CELL_ORDER[0] : null)); }
 
 // {반: [학생이름]} — 미배정 학생은 출석 대상 아님
 const CELL_STUDENTS = {};
@@ -621,7 +623,7 @@ function fillSelect() {
   TEACHERS.forEach(t => {
     const opt = document.createElement('option');
     opt.value = t.name;
-    opt.textContent = `${t.name} · ${t.cell} ${t.role}`;
+    opt.textContent = `${t.name} · ${t.cell || '전체 반'} ${t.role}`;
     sel.appendChild(opt);
   });
   // 자동 복원
@@ -752,8 +754,8 @@ function cumulativeRate(name) {
 }
 
 function renderStudents() {
-  if (!MY || !MY.cell) return;
-  if (!SELECTED_CELL) SELECTED_CELL = MY.cell;
+  if (!homeCell()) return;
+  if (!SELECTED_CELL) SELECTED_CELL = homeCell();
   const students = cellRoster(SELECTED_CELL);
   const sorted = students.slice().sort((a, b) => {
     const ga = (STUDENT_INFO[a]||{}).g||9, gb = (STUDENT_INFO[b]||{}).g||9;
@@ -813,11 +815,11 @@ function renderStudents() {
 
 function renderCellTabs() {
   const tabs = document.getElementById('cell-tabs');
-  if (!MY || !MY.cell) { tabs.style.display = 'none'; return; }
-  const myFamN = CELL_FAMILY_MAP[MY.cell];
-  const famCells = MS.CELL_ORDER.filter(c => CELL_FAMILY_MAP[c] === myFamN);
-  // 내 반이 먼저, 그 다음 같은 그룹 다른 반들
-  const sortedCells = [MY.cell, ...famCells.filter(c => c !== MY.cell)];
+  if (!homeCell()) { tabs.style.display = 'none'; return; }
+  const myFamN = CELL_FAMILY_MAP[homeCell()];
+  const famCells = ALL_ACCESS.has(MY.name) ? MS.CELL_ORDER : MS.CELL_ORDER.filter(c => CELL_FAMILY_MAP[c] === myFamN);
+  // 내 반이 먼저, 그 다음 같은 그룹 다른 반들 (목사님·부장·총무는 전체 반)
+  const sortedCells = MY.cell ? [MY.cell, ...famCells.filter(c => c !== MY.cell)] : famCells;
   tabs.innerHTML = sortedCells.map(c => {
     const isActive = c === SELECTED_CELL;
     const isMy = c === MY.cell;
@@ -899,8 +901,10 @@ async function showApp() {
   Hub.logAccess(MY.name, 'attendance');
   if (MY.cell) {
     document.getElementById('my-cell-badge').textContent = MY.cell + ' · ' + MY.role;
+  } else if (ALL_ACCESS.has(MY.name)) {
+    document.getElementById('my-cell-badge').textContent = '전체 반 · ' + MY.role;
   }
-  if (!MY.cell || !CELL_STUDENTS[MY.cell]) {
+  if (!homeCell() || !CELL_STUDENTS[homeCell()]) {
     document.querySelector('.container .week-bar').style.display = 'none';
     document.getElementById('summary').style.display = 'none';
     document.querySelector('.save-bar').style.display = 'none';
@@ -914,7 +918,7 @@ async function showApp() {
     return;
   }
   loadAttendance();
-  SELECTED_CELL = MY.cell;
+  SELECTED_CELL = homeCell();
   CURRENT_WEEK = thisSunday();
   renderCellTabs();
   renderWeek();
