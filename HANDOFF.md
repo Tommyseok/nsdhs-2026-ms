@@ -30,9 +30,9 @@ dashboard(Home) · attendance(출석 입력) · attendance-overview(전체 출�
 
 ## 🔒 교적부(연락처) — vault
 - 연락처·주소·부모 정보는 **절대 repo에 평문으로 넣지 말 것**. `ms_student_vault`에 AES-GCM 암호문만 저장 (salt `nsdhs-ms-vault-2026`, PBKDF2 150k — 고등부와 다른 salt).
-- 최초 업로드/재업로드: 리포 밖 로컬 도구 `../ms-vault-import.py "<엑셀 경로>"` — 실행 중 터미널에서 교적부 코드 입력(화면·로그 미노출), 104명 + `__check__` 업로드 후 복호화 재검증. 코드 값은 대화·문서·커밋 어디에도 남기지 말 것.
+- 2026-11-01 최초 업로드 완료(104명 + __check__). 재업로드: 리포 밖 로컬 도구 `../ms-vault-import.py "<엑셀 경로>"` — 실행 시 뜨는 입력 창에서 교적부 코드 입력(로그 미노출), 104명 + `__check__` 업로드 후 복호화 재검증. 코드 값은 대화·문서·커밋 어디에도 남기지 말 것.
 
 ## 남은 일 / 주의
-- GitHub repo 생성·Pages 배포 (사용자 확인 후).
+- 배포 완료: repo Tommyseok/nsdhs-2026-ms → https://tommyseok.github.io/nsdhs-2026-ms/ (push는 Tommyseok 계정, 고등부와 동일 절차)
 - 공과 제목·내용은 DB가 비어 있어 관리자가 처음 입력해야 Home 카드에 보임 (lessons.html 편집 화면에 제목 입력칸 추가됨).
 - 고등부 attendance-overview.html `recentWeeks()`의 `toISOString()` 날짜 밀림 버그는 중등부에서만 수정됨 (고등부는 미수정).
