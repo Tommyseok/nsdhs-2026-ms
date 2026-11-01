@@ -1,0 +1,38 @@
+# 내수동 작은예수(중등부) 2026 시스템 — 핸드오프
+
+> 새 Claude 세션에서 이어 작업할 때 가장 먼저 읽을 문서. 마지막 업데이트: 2026-11-01 (최초 구축)
+> 고등부 시스템(`../publish/`, repo Tommyseok/nsdhs-2026-h1)을 같은 기능·수준으로 복제한 중등부 버전. 고등부 HANDOFF.md에 각 페이지 상세 동작이 있음.
+
+## 핵심
+| 항목 | 값 |
+|---|---|
+| 로컬 폴더 | `C:\Users\MADUP\Desktop\Claude_Projects\Personal_2\Runners\publish-ms\` |
+| 브랜딩 | "내수동 작은예수 2026" / 짧게 "작은예수 2026" · 로고 `logo.svg`(보라 십자가) · 홈화면 아이콘 녹색 "작은예수" |
+| PIN | `ms2026@jesus` — `ms-data.js`의 `MS.PIN` + 각 페이지 `PRIVATE_KEY`/nav `KEY` 치환 |
+| Supabase | 고등부와 같은 프로젝트 `hycwzggbgnimuuhporwf`(Pro 플랜). 테이블은 모두 `ms_` 접두(17개), 버킷 `ms-student-photos`·`ms-outing-photos`·`ms-lesson-files`. 정책은 고등부와 동일(anon SEL/INS/UPD, DELETE 미허용) |
+| 로컬 미리보기 | `.claude/launch.json` → `publish-ms-static` (port 8844) |
+
+## 고등부와 다른 점
+- **명단 단일 원본 = `ms-data.js`** (전역 `MS`). 고등부처럼 페이지마다 명단을 복제하지 않음 → 명단 변경은 이 파일 한 곳만.
+  재생성 원본: 엑셀 "2026년 중등부 반편성(새로운앱).xlsx"의 "2026년 하반기 반 편성표" 블록.
+- `ms-data.js`가 `localStorage`/`sessionStorage` 키에 자동으로 `ms:` 접두를 붙임 (고등부와 같은 origin `tommyseok.github.io`라 로그인·교적부 코드가 섞이지 않게).
+- 구조: 23반(1-1~1-10, 2-1~2-8, 3-1~3-5, 반 키는 '1-1반'), 반마다 교사 1명. 고등부 "대가족" = 중등부 **그룹 1~4**(코드 식별자 `family`는 그대로), "국장단" = **운영진**.
+- 그룹 보조 교사(반 없음, 그룹 있음 16명)는 자기 그룹 반 전체를 열람·사진·아웃팅 게시 가능 (고등부에 없는 규칙).
+- 관리자(운영진) 8명: 조계웅(목사님)·최규민(부장)·박두태(총무)·Tommy(시스템 관리) + 그룹장 송진우(1)·심수희(2)·조성만(3)·이민희(4).
+- 동명이인 김다니엘 → **김다니엘A**(3학년, 3-2반) / **김다니엘B**(1학년, 1-1반).
+- 미배정 3명(박연지·김봄·윤서현): 학생 정보(students.html)에서만 '미배정'으로 표시, 전체 열람 권한자만 보임.
+- 장결 7명·유학 1명: `MS.specialTag()` 배지, 교사 화면에만 (공개 편성표 미노출).
+- `MS.TERM_START = '2026-11-01'`(시스템 도입 주일): 출석률 분모·예배위원 순환(23주)·공과 주차의 기준. 고등부의 1학기 historical 데이터 없음.
+- 제외한 고등부 페이지: teachers(셀편성)·relations(관계도)·lineup-*·term3*·survey*·retreat. students.html이 학생 정보 허브 역할.
+
+## 페이지
+dashboard(Home) · attendance(출석 입력) · attendance-overview(전체 출석·관리 필요 학생) · prayer(학생상황·기도) · students(학생 정보+교적부) · photos · admin(운영진) · council(운영진 포털) · lessons(공과) · worship-duty(예배위원) · outings · menu · assignments(공개 편성표, PIN 없음)
+
+## 🔒 교적부(연락처) — vault
+- 연락처·주소·부모 정보는 **절대 repo에 평문으로 넣지 말 것**. `ms_student_vault`에 AES-GCM 암호문만 저장 (salt `nsdhs-ms-vault-2026`, PBKDF2 150k — 고등부와 다른 salt).
+- 최초 업로드/재업로드: 리포 밖 로컬 도구 `../ms-vault-import.py "<엑셀 경로>"` — 실행 중 터미널에서 교적부 코드 입력(화면·로그 미노출), 104명 + `__check__` 업로드 후 복호화 재검증. 코드 값은 대화·문서·커밋 어디에도 남기지 말 것.
+
+## 남은 일 / 주의
+- GitHub repo 생성·Pages 배포 (사용자 확인 후).
+- 공과 제목·내용은 DB가 비어 있어 관리자가 처음 입력해야 Home 카드에 보임 (lessons.html 편집 화면에 제목 입력칸 추가됨).
+- 고등부 attendance-overview.html `recentWeeks()`의 `toISOString()` 날짜 밀림 버그는 중등부에서만 수정됨 (고등부는 미수정).

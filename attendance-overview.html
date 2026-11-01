@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="ms-data.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="내수동 작은예수 2026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>작은예수 2026 · 전체 출석현황</title>
+<style>
+  :root {
+    --bg: #0b0f17; --card: #1e293b; --border: #334155;
+    --text: #e5e7eb; --muted: #94a3b8;
+    --accent: #a78bfa; --accent2: #7c3aed;
+    --ok: #10b981; --warn: #f59e0b; --danger: #ef4444;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: linear-gradient(180deg, #0b0f17 0%, #0a0d14 100%);
+    color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "맑은 고딕", "Malgun Gothic", sans-serif;
+    line-height: 1.55; font-size: 15px; min-height: 100vh;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+  .gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, #0b0f17 0%, #1e1b3a 100%); }
+  .gate-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px 26px; max-width: 380px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.5); text-align: center; }
+  .gate-card .lock { font-size: 44px; margin-bottom: 14px; }
+  .gate-card h1 { margin: 0 0 6px; font-size: 18px; color: #f1f5f9; }
+  .gate-card .gate-sub { margin: 0 0 22px; font-size: 13px; color: var(--muted); }
+  .gate-card input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 15px; font-family: inherit; margin-bottom: 12px; text-align: center; }
+  .gate-card button { width: 100%; background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%); color: #fff; border: none; border-radius: 8px; padding: 13px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .gate-card .gate-err { color: #fca5a5; font-size: 12px; margin-top: 10px; min-height: 16px; }
+
+  header { background: linear-gradient(135deg, #1e1b3a 0%, #312e81 100%); padding: 16px 0; border-bottom: 2px solid var(--accent); position: sticky; top: 0; z-index: 100; }
+  header h1 { margin: 0; font-size: 18px; color: #f1f5f9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .back-link { color: #cbd5e1; text-decoration: none; background: rgba(255,255,255,.06); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,.12); margin-left: auto; }
+
+  /* Filter / Sort */
+  .filter-bar {
+    margin-top: 16px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 10px 12px; border-radius: 10px;
+    align-items: center;
+  }
+  .filter-bar input[type=search] {
+    flex: 1;
+    min-width: 180px;
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 13px; font-family: inherit;
+  }
+  .filter-bar select {
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-size: 13px; font-family: inherit;
+  }
+  .filter-bar .filter-label {
+    font-size: 11.5px; color: var(--muted); font-weight: 700;
+  }
+  .view-toggle { display: inline-flex; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex: 0 0 auto; }
+  .vm-btn {
+    background: var(--bg); color: var(--muted); border: none;
+    padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .vm-btn + .vm-btn { border-left: 1px solid var(--border); }
+  .vm-btn.active { background: linear-gradient(135deg, #7c3aed, #a78bfa); color: #fff; }
+
+  /* ===== 주차별 매트릭스 ===== */
+  .matrix-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px; margin-bottom: 10px;
+  }
+  .matrix-wrap { overflow-x: auto; scrollbar-width: thin; }
+  table.matrix { border-collapse: collapse; min-width: 100%; font-size: 12.5px; }
+  table.matrix th, table.matrix td {
+    padding: 5px 7px; text-align: center; white-space: nowrap;
+    border-bottom: 1px dotted rgba(255,255,255,.06);
+  }
+  table.matrix thead th {
+    font-size: 10.5px; color: var(--muted); font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,.14);
+  }
+  table.matrix .col-student {
+    position: sticky; left: 0; background: var(--card); z-index: 2;
+    text-align: left; min-width: 118px;
+    font-weight: 700; color: #f1f5f9;
+  }
+  table.matrix tbody tr:hover td { background: rgba(167,139,250,.06); }
+  table.matrix tbody tr:hover .col-student { background: #26334a; }
+  table.matrix .st-full { color: #6ee7b7; }
+  table.matrix .st-partial { color: #fcd34d; }
+  table.matrix .st-absent { color: #fca5a5; }
+  table.matrix .st-none { opacity: .3; }
+  table.matrix .col-cum { font-weight: 800; }
+  table.matrix .col-cum.ok { color: #6ee7b7; } table.matrix .col-cum.mid { color: #fcd34d; }
+  table.matrix .col-cum.low { color: #fca5a5; } table.matrix .col-cum.none { color: var(--muted); }
+  table.matrix tfoot td {
+    font-size: 10.5px; color: #c4b5fd; font-weight: 700;
+    border-top: 1px solid rgba(255,255,255,.14); border-bottom: none;
+  }
+
+  /* Family blocks */
+  .family-section {
+    margin-top: 16px;
+    border: 2px solid #6d28d9;
+    border-radius: 14px;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(91,33,182,.12) 0%, rgba(76,29,149,.06) 100%);
+  }
+  .family-header {
+    padding: 8px 12px;
+    background: #2e1065;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .family-name { font-size: 15px; font-weight: 800; color: #f1f5f9; }
+  .family-meta { font-size: 11px; color: var(--muted); margin-left: auto; }
+
+  .cell-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 10px;
+  }
+  .cell-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .cell-head {
+    display: flex; align-items: center; gap: 6px;
+    padding-bottom: 8px; margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    flex-wrap: wrap;
+  }
+  .cell-name { font-size: 14px; font-weight: 800; color: #f1f5f9; }
+  .cell-teachers { font-size: 11px; color: var(--muted); }
+  .cell-rate {
+    margin-left: auto;
+    font-size: 12px; font-weight: 800;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .cell-rate.ok   { background: rgba(16,185,129,.15);  color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); }
+  .cell-rate.mid  { background: rgba(245,158,11,.15); color: #fcd34d; border: 1px solid rgba(245,158,11,.35); }
+  .cell-rate.low  { background: rgba(239,68,68,.15);  color: #fca5a5; border: 1px solid rgba(239,68,68,.35); }
+
+  .student-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 13px;
+    border-bottom: 1px dotted rgba(255,255,255,.05);
+  }
+  .student-row:last-child { border-bottom: none; }
+  .student-row .sname {
+    font-weight: 700; color: #f1f5f9;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .gender-pill {
+    font-size: 9.5px; font-weight: 700;
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .gender-pill.male  { color: #93c5fd; background: rgba(96,165,250,.12); border: 1px solid rgba(96,165,250,.3); }
+  .gender-pill.female{ color: #fbcfe8; background: rgba(244,114,182,.12); border: 1px solid rgba(244,114,182,.3); }
+  .grade-meta { font-size: 10px; color: var(--muted); margin-left: 2px; }
+  .att-dots {
+    font-family: monospace; font-size: 14px;
+    letter-spacing: 0.5px; color: #6ee7b7;
+  }
+  .att-dots .miss { color: #fca5a5; }
+  .att-dots .partial { color: #fcd34d; }
+  .att-dots .empty { color: var(--muted); opacity: 0.4; }
+  .cum-rate {
+    font-size: 11px; font-weight: 800;
+    padding: 2px 7px; border-radius: 4px;
+    min-width: 50px; text-align: center;
+  }
+  .cum-rate.ok   { background: rgba(16,185,129,.15);  color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); }
+  .cum-rate.mid  { background: rgba(245,158,11,.15); color: #fcd34d; border: 1px solid rgba(245,158,11,.35); }
+  .cum-rate.low  { background: rgba(239,68,68,.15);  color: #fca5a5; border: 1px solid rgba(239,68,68,.35); }
+  .cum-rate.none { background: rgba(148,163,184,.08); color: var(--muted); border: 1px solid rgba(148,163,184,.2); }
+
+  /* Top stats */
+  .top-stats {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px;
+    text-align: center;
+  }
+  .stat-card .stat-num {
+    font-size: 24px; font-weight: 800;
+    color: #f1f5f9; display: block;
+  }
+  .stat-card .stat-label {
+    font-size: 11px; color: var(--muted); font-weight: 600;
+  }
+
+  /* Legend */
+  .legend {
+    margin-top: 14px;
+    background: rgba(0,0,0,.2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex; flex-wrap: wrap; gap: 12px;
+    font-size: 11.5px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; color: var(--muted); }
+  .legend-item .legend-icon { font-family: monospace; }
+
+  /* ===== 관리가 필요한 학생 ===== */
+  .risk-section {
+    margin-top: 16px;
+    border: 2px solid #b45309;
+    border-radius: 14px;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(245,158,11,.10) 0%, rgba(245,158,11,.04) 100%);
+  }
+  .risk-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .risk-title { font-size: 15px; font-weight: 800; color: #fde68a; }
+  .risk-meta { font-size: 11.5px; color: var(--muted); }
+  .risk-empty { padding: 16px; text-align: center; color: var(--muted); font-size: 13px; }
+  .risk-list { display: grid; gap: 8px; }
+  .risk-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; cursor: pointer; transition: box-shadow .15s;
+  }
+  .risk-row:hover { box-shadow: 0 4px 16px rgba(0,0,0,.3); border-color: #b45309; }
+  .risk-row .rname { font-weight: 800; color: #f1f5f9; display: flex; align-items: center; gap: 6px; }
+  .risk-row .rmeta { font-size: 11.5px; color: var(--muted); }
+  .risk-badge { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-left: auto; white-space: nowrap; }
+  .risk-badge.sudden { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+  .risk-badge.chronic { background: rgba(148,163,184,.15); color: #cbd5e1; border: 1px solid rgba(148,163,184,.35); }
+  .risk-cum { font-size: 11px; color: var(--muted); }
+
+  /* ===== 상세 패널 (students.html과 동일 패턴) ===== */
+  .ovl { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 200; display: none; }
+  .ovl.show { display: block; }
+  .rpanel { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: #0b0f17; z-index: 201; transform: translateX(105%); transition: transform .25s ease; overflow-y: auto; box-shadow: -12px 0 40px rgba(0,0,0,.5); }
+  .rpanel.show { transform: none; }
+  .rpanel-head { background: linear-gradient(135deg, #1e1b3a, #312e81); padding: 20px 18px; color: #f1f5f9; display: flex; gap: 14px; align-items: center; position: sticky; top: 0; z-index: 5; }
+  .rpanel-head .nm { font-size: 20px; font-weight: 800; }
+  .rpanel-head .meta { font-size: 12.5px; color: #c7d2fe; margin-top: 3px; }
+  .rpanel-head .close { margin-left: auto; background: rgba(255,255,255,.12); border: none; color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+  .rpsec { margin: 14px 14px 0; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .rpsec h3 { margin: 0 0 10px; font-size: 14px; color: #f1f5f9; display: flex; align-items: center; gap: 8px; }
+  .rpsec h3 .sp { flex: 1; }
+  .rpsec .mini-btn { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: #cbd5e1; border-radius: 999px; padding: 4px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .rstrip { display: flex; gap: 4px; flex-wrap: wrap; }
+  .rstrip .dot { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #fff; }
+  .rstrip .dot.p { background: #10b981; } .rstrip .dot.a { background: rgba(148,163,184,.15); color: #94a3b8; border: 1px solid var(--border); } .rstrip .dot.e { background: #f59e0b; }
+
+  .vault-lock { text-align: center; padding: 10px 0; }
+  .vault-lock input { border: 1px solid var(--border); background: #0b0f17; color: #e5e7eb; border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; width: 60%; min-width: 180px; }
+  .vault-lock button { background: #7c3aed; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; margin-left: 6px; }
+  .vault-lock .hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+  .vault-err { color: #fca5a5; font-size: 12px; min-height: 16px; margin-top: 6px; }
+  .rct-grid { display: grid; grid-template-columns: 88px 1fr; gap: 7px 10px; font-size: 13.5px; }
+  .rct-grid .k { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+  .rct-grid .v { color: #e5e7eb; word-break: break-all; }
+  .rct-grid .v a { color: #a78bfa; text-decoration: none; font-weight: 700; }
+  .rct-edit textarea, .rct-edit input { width: 100%; border: 1px solid var(--border); background: #0b0f17; color: #e5e7eb; border-radius: 8px; padding: 8px 10px; font-size: 13.5px; font-family: inherit; margin-bottom: 6px; }
+
+  .rnote { border-left: 3px solid var(--border); padding: 7px 12px; margin-top: 8px; background: rgba(255,255,255,.03); border-radius: 0 10px 10px 0; font-size: 13.5px; color: #e5e7eb; }
+  .rnote .nt { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 1px 8px; margin-right: 6px; background: rgba(255,255,255,.08); color: #cbd5e1; }
+  .rnote.alert { border-color: #ef4444; background: rgba(239,68,68,.08); } .rnote.alert .nt { background: rgba(239,68,68,.18); color: #fca5a5; }
+  .rnote.health { border-color: #f59e0b; } .rnote.spirit { border-color: #a78bfa; } .rnote.family { border-color: #60a5fa; } .rnote.attend { border-color: #f97316; }
+  .rnote .nm2 { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .rnote .del { float: right; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 12px; }
+  .rnote-form { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .rnote-form select { border: 1px solid var(--border); background: #0b0f17; color: #e5e7eb; border-radius: 8px; padding: 8px; font-size: 13px; font-family: inherit; }
+  .rnote-form textarea { flex: 1; min-width: 200px; border: 1px solid var(--border); background: #0b0f17; color: #e5e7eb; border-radius: 8px; padding: 8px 10px; font-size: 13.5px; font-family: inherit; min-height: 40px; }
+  .rnote-form button { background: #7c3aed; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body>
+
+<!-- Gate -->
+<div id="gate-root">
+  <div class="gate">
+    <div class="gate-card">
+      <div class="lock"><img src="logo.svg" alt="작은예수" style="width:62px;height:62px;border-radius:16px;box-shadow:0 8px 24px rgba(124,58,237,.4)"></div>
+      <div style="text-align:center;font-weight:800;letter-spacing:1px;color:#c4b5fd;font-size:13px;margin-bottom:10px">작은예수 2026</div>
+      <h1>전체 출석 현황</h1>
+      <p class="gate-sub">모든 반 학생의 출석률·최근 4주</p>
+      <input id="pin-input" type="password" placeholder="🔑 접근 코드" autocomplete="off" style="letter-spacing: 2px;">
+      <button onclick="login()">접속</button>
+      <div class="gate-err" id="gate-err"></div>
+    </div>
+  </div>
+</div>
+
+<!-- App -->
+<div id="app-root" style="display:none">
+  <header>
+    <div class="container">
+      <h1>📊 전체 출석 현황
+        <a class="back-link" href="dashboard.html">🏠 Home</a>
+      </h1>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="filter-bar">
+      <span class="view-toggle">
+        <button id="vm-summary" class="vm-btn active" onclick="setViewMode('summary')">📊 요약</button>
+        <button id="vm-matrix" class="vm-btn" onclick="setViewMode('matrix')">📅 주차별</button>
+      </span>
+      <input id="search" type="search" placeholder="🔍 학생 이름 검색...">
+      <span id="summary-controls">
+        <span class="filter-label">정렬:</span>
+        <select id="sort" onchange="renderAll()">
+          <option value="cell">반 순서</option>
+          <option value="cumAsc">누적 출석률 ↑ (낮은순)</option>
+          <option value="cumDesc">누적 출석률 ↓ (높은순)</option>
+          <option value="recentAsc">최근 4주 ↑ (낮은순)</option>
+        </select>
+        <span class="filter-label">필터:</span>
+        <select id="filterRate" onchange="renderAll()">
+          <option value="all">전체</option>
+          <option value="low">⚠️ 50% 미만</option>
+          <option value="absent4">🚨 최근 4주 결석자</option>
+        </select>
+      </span>
+    </div>
+
+    <div class="top-stats" id="top-stats"></div>
+
+    <div class="risk-section">
+      <div class="risk-header">
+        <span class="risk-title">⚠️ 관리가 필요한 학생</span>
+        <span class="risk-meta" id="risk-meta"></span>
+      </div>
+      <div id="risk-body"></div>
+    </div>
+
+    <div class="legend">
+      <span class="legend-item"><span class="legend-icon" style="color:#6ee7b7">●</span> 전참</span>
+      <span class="legend-item"><span class="legend-icon" style="color:#fcd34d">◐</span> 부분</span>
+      <span class="legend-item"><span class="legend-icon" style="color:#fca5a5">○</span> 불참</span>
+      <span class="legend-item"><span class="legend-icon" style="opacity:.4">·</span> 미입력</span>
+      <span class="legend-item">누적: <span style="color:#6ee7b7">85%+</span> / <span style="color:#fcd34d">50-84%</span> / <span style="color:#fca5a5">50%미만</span></span>
+    </div>
+
+    <div id="content"></div>
+  </div>
+</div>
+
+<div class="ovl" id="risk-ovl" onclick="closeRiskPanel()"></div>
+<div class="rpanel" id="risk-panel"></div>
+<div id="risk-toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#0f172a;color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:500;transition:transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.3)"></div>
+
+<script>
+/* ============================================================
+ * 학생 사진 헬퍼 (Supabase Storage, SDK 없이 REST · 표시 전용)
+ *    업로드는 photos.html 에서만. 여기선 이름 옆 아바타 + 클릭 확대.
+ * ============================================================ */
+const Photos = (function () {
+  const URL_BASE = 'https://hycwzggbgnimuuhporwf.supabase.co';
+  const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg';
+  const BUCKET = 'ms-student-photos';
+  const REST = URL_BASE + '/storage/v1';
+  const H = { 'apikey': ANON, 'Authorization': 'Bearer ' + ANON };
+  let _vers = new Map();
+  function slug(name) { const b = new TextEncoder().encode(name); let h = ''; for (let i = 0; i < b.length; i++) h += b[i].toString(16).padStart(2, '0'); return h; }
+  function publicUrl(name, ver) { let u = REST + '/object/public/' + BUCKET + '/' + slug(name) + '.jpg'; if (ver) u += '?v=' + encodeURIComponent(ver); return u; }
+  function defaultAvatar(gender) {
+    const isF = gender === '여'; const bg = isF ? '#3a2435' : '#1e2a44'; const fg = isF ? '#ec8fc0' : '#6ba6e8';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="' + bg + '"/><circle cx="32" cy="25" r="11" fill="' + fg + '"/><path d="M13 58c0-11 8.5-18 19-18s19 7 19 18z" fill="' + fg + '"/></svg>';
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+  function avatarImg(name, gender, size) {
+    size = size || 28; const def = defaultAvatar(gender); const ver = _vers.get(slug(name));
+    const src = ver ? publicUrl(name, ver) : def; const nm = String(name).replace(/"/g, '&quot;');
+    return '<img class="stu-photo" data-name="' + nm + '" data-gender="' + (gender || '') + '" src="' + src + '" data-def="' + def + '" ' +
+      'onerror="this.onerror=null;this.src=this.dataset.def;" title="클릭하면 크게 보기" ' +
+      'style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#0f172a;vertical-align:middle;cursor:zoom-in;" alt="">';
+  }
+  function refresh() {
+    document.querySelectorAll('img.stu-photo[data-name]').forEach(img => {
+      const ver = _vers.get(slug(img.getAttribute('data-name')));
+      if (ver) img.src = publicUrl(img.getAttribute('data-name'), ver);
+    });
+  }
+  async function load() {
+    try {
+      const res = await fetch(REST + '/object/list/' + BUCKET, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify({ prefix: '', limit: 1000 }) });
+      if (res.ok) { const arr = await res.json(); const m = new Map(); (arr || []).forEach(o => { if (o && o.name && /\.jpg$/i.test(o.name)) m.set(o.name.replace(/\.jpg$/i, ''), o.updated_at || o.created_at || ''); }); _vers = m; refresh(); }
+    } catch (e) { console.warn('photo load failed', e); }
+    return _vers;
+  }
+  function openLightbox(src, name) {
+    let lb = document.getElementById('photo-lb');
+    if (!lb) {
+      lb = document.createElement('div'); lb.id = 'photo-lb';
+      lb.innerHTML = '<div class="lb-inner"><img id="photo-lb-img" alt=""><div id="photo-lb-cap"></div><div class="lb-hint">아무 곳이나 누르면 닫힘</div></div>';
+      lb.addEventListener('click', () => lb.classList.remove('show'));
+      document.body.appendChild(lb);
+      const st = document.createElement('style');
+      st.textContent = '#photo-lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:10000;padding:24px}#photo-lb.show{display:flex}#photo-lb .lb-inner{text-align:center}#photo-lb img{max-width:min(86vw,400px);max-height:74vh;border-radius:18px;border:3px solid #a78bfa;background:#0f172a;box-shadow:0 20px 60px rgba(0,0,0,.6);object-fit:contain}#photo-lb #photo-lb-cap{margin-top:14px;color:#fff;font-size:19px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.6)}#photo-lb .lb-hint{margin-top:6px;color:#cbd5e1;font-size:12px}';
+      document.head.appendChild(st);
+    }
+    document.getElementById('photo-lb-img').src = src;
+    document.getElementById('photo-lb-cap').textContent = name || '';
+    lb.classList.add('show');
+  }
+  function enableLightbox() {
+    if (window.__photoLbOn) return; window.__photoLbOn = true;
+    document.addEventListener('click', e => {
+      const img = e.target.closest && e.target.closest('img.stu-photo');
+      if (!img || img.closest('.photo-edit')) return;
+      openLightbox(img.src, img.getAttribute('data-name'));
+    });
+  }
+  return { slug, publicUrl, defaultAvatar, avatarImg, load, refresh, openLightbox, enableLightbox };
+})();
+Photos.load();
+Photos.enableLightbox();
+
+/* ============================================================
+ * Hub — Supabase 공유 데이터 (접속 로그 + 출석 중앙 저장, REST)
+ * ============================================================ */
+const Hub = (function () {
+  const URL_BASE = 'https://hycwzggbgnimuuhporwf.supabase.co';
+  const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg';
+  const REST = URL_BASE + '/rest/v1';
+  const H = { 'apikey': ANON, 'Authorization': 'Bearer ' + ANON, 'Content-Type': 'application/json' };
+  function logAccess(teacher, page) {
+    if (!teacher) return;
+    try {
+      const k = 'lastlog_' + page, now = Date.now();
+      if (now - (+(localStorage.getItem(k) || 0)) < 30 * 60 * 1000) return;
+      localStorage.setItem(k, String(now));
+    } catch (e) {}
+    fetch(REST + '/ms_access_log', { method: 'POST', headers: Object.assign({ 'Prefer': 'return=minimal' }, H), body: JSON.stringify({ teacher: teacher, page: page || '' }) }).catch(function () {});
+  }
+  async function loadAttendance() {
+    const map = {};
+    try {
+      const res = await fetch(REST + '/ms_attendance?select=cell,week,student,status,note,teacher', { headers: H });
+      if (res.ok) (await res.json()).forEach(function (r) {
+        if (!map[r.week]) map[r.week] = {};
+        map[r.week][r.student] = { status: r.status || '', note: r.note || '', cell: r.cell, teacher: r.teacher };
+      });
+    } catch (e) { console.warn('attendance load failed', e); }
+    return map;
+  }
+  async function saveAttendance(records) {
+    if (!records || !records.length) return true;
+    const res = await fetch(REST + '/ms_attendance', { method: 'POST', headers: Object.assign({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }, H), body: JSON.stringify(records) });
+    if (!res.ok) { let t = ''; try { t = await res.text(); } catch (e) {} throw new Error('출석 저장 실패 (' + res.status + ') ' + t); }
+    return true;
+  }
+  async function select(path) { try { const r = await fetch(REST + '/' + path, { headers: H }); return r.ok ? await r.json() : []; } catch (e) { return []; } }
+  return { logAccess, loadAttendance, saveAttendance, select, REST, H };
+})();
+let REMOTE_ATT = {};
+
+const PRIVATE_KEY = 'ms2026@jesus';
+
+/* ===== 데이터 (ms-data.js 단일 원본에서 파생) ===== */
+// { '1-1반': [{name, g:학년, s:성별}] } — 미배정 학생은 출석 목록에 넣지 않음
+const CELL_STUDENTS = {};
+MS.CELL_ORDER.forEach(c => { CELL_STUDENTS[c] = (MS.CELL_STUDENTS[c] || []).map(x => ({ name: x.name, g: x.grade, s: x.gender })); });
+
+// { '1-1반': {h:교사, s:''} } — 중등부는 모든 반 교사 1명
+const CELL_TEACHERS = {};
+MS.CELL_ORDER.forEach(c => { CELL_TEACHERS[c] = { h: (MS.CELL_TEACHERS[c] || {}).homeroom || '', s: '' }; });
+
+const CELL_FAMILY = MS.CELL_FAMILY;
+
+// 장결(장기결석) 케어 대상 + 유학 배지 — ms-data.js 공통
+const JANGGYEOL = new Set(MS.JANGGYEOL);
+function specialTag(name) { return MS.specialTag(name); }
+
+// 중등부는 시스템 도입(MS.TERM_START) 이전 출석 기록 없음
+const HISTORICAL_WEEKS = [];
+const HISTORICAL_ATTENDANCE = {};
+const TERM_START = MS.TERM_START;
+
+/* ===== Auth ===== */
+function login() {
+  const pin = (document.getElementById('pin-input').value || '').trim();
+  if (pin !== PRIVATE_KEY) { document.getElementById('gate-err').textContent = '❌ 접근 코드 불일치'; return; }
+  localStorage.setItem('access_pin', pin);
+  showApp();
+}
+
+/* ===== 출석 데이터 헬퍼 (localStorage + Supabase 공유 병합) ===== */
+function userAtt() {
+  let local = {};
+  try { local = JSON.parse(localStorage.getItem('attendance_data') || '{}'); } catch (e) {}
+  const merged = {};
+  [local, REMOTE_ATT].forEach(src => {
+    Object.keys(src || {}).forEach(w => { merged[w] = Object.assign(merged[w] || {}, src[w]); });
+  });
+  return merged;
+}
+
+function recentWeeks(n) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const sunday = new Date(today); sunday.setDate(today.getDate() - today.getDay());
+  const weeks = [];
+  for (let i = n-1; i >= 0; i--) {
+    const d = new Date(sunday); d.setDate(sunday.getDate() - i*7);
+    weeks.push(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0')); // 로컬 날짜 (toISOString은 KST에서 하루 밀림)
+  }
+  return weeks;
+}
+
+function cumulativeRate(name, isNew) {
+  if (isNew) return null; // 신규 학생은 데이터 없음
+  let total = 0, sum = 0;
+  const hStr = HISTORICAL_ATTENDANCE[name];
+  if (hStr) {
+    total += HISTORICAL_WEEKS.length;
+    [...hStr].forEach(c => { if (c === 'O') sum++; });
+  }
+  const data = userAtt();
+  Object.keys(data).forEach(w => {
+    if (HISTORICAL_WEEKS.includes(w)) return;
+    if (w < TERM_START) return; // 출석률 분모는 TERM_START 이후 주차만
+    const rec = data[w][name];
+    if (!rec || !rec.status) return;
+    total++;
+    if (rec.status === 'full') sum++;
+    else if (rec.status === 'partial') sum += 0.5;
+  });
+  if (total === 0) return null;
+  return Math.round(sum / total * 100);
+}
+
+function recent4String(name) {
+  const data = userAtt();
+  return recentWeeks(4).map(w => {
+    const rec = (data[w] || {})[name];
+    if (rec && rec.status) {
+      if (rec.status === 'full') return '●';
+      if (rec.status === 'partial') return '◐';
+      if (rec.status === 'absent') return '○';
+    }
+    const idx = HISTORICAL_WEEKS.indexOf(w);
+    if (idx >= 0) {
+      const c = (HISTORICAL_ATTENDANCE[name] || '')[idx];
+      if (c === 'O') return '●';
+      if (c === 'X') return '○';
+    }
+    return '·';
+  }).join('');
+}
+
+function recent4Rate(name) {
+  const s = recent4String(name);
+  let total = 0, sum = 0;
+  [...s].forEach(c => {
+    if (c === '·') return;
+    total++;
+    if (c === '●') sum++;
+    else if (c === '◐') sum += 0.5;
+  });
+  if (total === 0) return null;
+  return Math.round(sum / total * 100);
+}
+
+/* ===== 주차별 매트릭스 ===== */
+let VIEW_MODE = 'summary';   // 'summary' | 'matrix'
+
+function setViewMode(m) {
+  VIEW_MODE = m;
+  document.getElementById('vm-summary').classList.toggle('active', m === 'summary');
+  document.getElementById('vm-matrix').classList.toggle('active', m === 'matrix');
+  document.getElementById('summary-controls').style.display = m === 'summary' ? '' : 'none';
+  renderAll();
+}
+
+// 시작 주일 ~ 이번 주 일요일까지 (미래 주 제외)
+function matrixWeeks() {
+  const start = new Date(TERM_START + 'T00:00:00');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const lastSunday = new Date(today); lastSunday.setDate(today.getDate() - today.getDay());
+  const weeks = [];
+  for (let d = new Date(start); d <= lastSunday; d.setDate(d.getDate() + 7)) {
+    const pad = n => String(n).padStart(2, '0');
+    weeks.push(d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()));
+  }
+  return weeks;
+}
+
+// 주차별 상태: 사용자 입력(Supabase 병합) 우선 → (historical 없음) → 미입력
+function statusFor(name, week, data) {
+  const rec = (data[week] || {})[name];
+  if (rec && rec.status) {
+    if (rec.status === 'full') return '●';
+    if (rec.status === 'partial') return '◐';
+    if (rec.status === 'absent') return '○';
+  }
+  const idx = HISTORICAL_WEEKS.indexOf(week);
+  if (idx >= 0) {
+    const c = (HISTORICAL_ATTENDANCE[name] || '')[idx];
+    if (c === 'O') return '●';
+    if (c === 'X') return '○';
+  }
+  return '·';
+}
+
+function statusCls(ch) {
+  return ch === '●' ? 'st-full' : ch === '◐' ? 'st-partial' : ch === '○' ? 'st-absent' : 'st-none';
+}
+
+function renderMatrix(search) {
+  const content = document.getElementById('content');
+  const weeks = matrixWeeks();
+  if (!weeks.length) weeks.push(TERM_START); // 도입 주일 이전 접속 시 빈 매트릭스 방지
+  const data = userAtt();
+  const wkLabel = w => (+w.substring(5,7)) + '/' + (+w.substring(8,10));
+
+  let html = '';
+  for (let famN = 1; famN <= 4; famN++) {
+    const famCells = Object.keys(CELL_FAMILY).filter(c => CELL_FAMILY[c] === famN);
+    let famHtml = '';
+    let famCount = 0;
+    famCells.forEach(cellName => {
+      let sts = (CELL_STUDENTS[cellName] || []).slice();
+      if (search) sts = sts.filter(s => s.name.includes(search));
+      if (sts.length === 0) return;
+      famCount += sts.length;
+      sts.sort((a,b) => a.g !== b.g ? b.g - a.g : a.name.localeCompare(b.name,'ko'));
+      const t = CELL_TEACHERS[cellName];
+      const tHtml = `<span class="cell-teachers">교사 ${t?.h||''}</span>`;
+
+      const rows = sts.map(s => {
+        const cells = weeks.map(w => {
+          const ch = statusFor(s.name, w, data);
+          return `<td class="${statusCls(ch)}">${ch}</td>`;
+        }).join('');
+        const cum = cumulativeRate(s.name, s.isNew);
+        const cumText = cum === null ? '—' : cum + '%';
+        return `<tr>
+          <td class="col-student">${Photos.avatarImg(s.name, s.s, 24)} ${escapeHtml(s.name)}${typeof specialTag === 'function' ? specialTag(s.name, s.cell || cellName) : ''}</td>
+          ${cells}
+          <td class="col-cum ${rateCls(cum)}">${cumText}</td>
+        </tr>`;
+      }).join('');
+
+      const foot = weeks.map(w => {
+        let att = 0, entered = 0;
+        sts.forEach(s => {
+          const ch = statusFor(s.name, w, data);
+          if (ch !== '·') entered++;
+          if (ch === '●' || ch === '◐') att++;
+        });
+        return `<td>${entered === 0 ? '·' : att + '/' + sts.length}</td>`;
+      }).join('');
+
+      famHtml += `<div class="matrix-card">
+        <div class="cell-head">
+          <span class="cell-name">${escapeHtml(cellName)}</span>
+          ${tHtml}
+          <span class="cell-teachers" style="margin-left:auto">${sts.length}명</span>
+        </div>
+        <div class="matrix-wrap">
+          <table class="matrix">
+            <thead><tr><th class="col-student">학생</th>${weeks.map(w => `<th>${wkLabel(w)}</th>`).join('')}<th>누적</th></tr></thead>
+            <tbody>${rows}</tbody>
+            <tfoot><tr><td class="col-student">출석</td>${foot}<td></td></tr></tfoot>
+          </table>
+        </div>
+      </div>`;
+    });
+    if (famCount === 0) continue;
+    html += `<section class="family-section">
+      <div class="family-header">
+        <span class="family-name">👨‍👩‍👧‍👦 ${MS.FAMILY_LABEL(famN)}</span>
+        <span class="family-meta">${famCount}명 · ${weeks.length}주 (${wkLabel(weeks[0])}~${wkLabel(weeks[weeks.length-1])})</span>
+      </div>
+      ${famHtml}
+    </section>`;
+  }
+  content.innerHTML = html || '<div class="empty" style="text-align:center;padding:40px;color:#94a3b8">검색 결과 없음</div>';
+}
+
+/* ===== 렌더링 ===== */
+function rateCls(rate) {
+  if (rate === null) return 'none';
+  if (rate >= 85) return 'ok';
+  if (rate >= 50) return 'mid';
+  return 'low';
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderAll() {
+  const search = (document.getElementById('search').value || '').trim();
+  const sort = document.getElementById('sort').value;
+  const filter = document.getElementById('filterRate').value;
+
+  // 모든 학생 + 반 정보 + 출석률
+  const allStudents = [];
+  Object.entries(CELL_STUDENTS).forEach(([cell, students]) => {
+    students.forEach(st => {
+      const cum = cumulativeRate(st.name, st.isNew);
+      const r4 = recent4Rate(st.name);
+      allStudents.push({...st, cell, cum, r4, fam: CELL_FAMILY[cell]});
+    });
+  });
+
+  // 검색 + 필터
+  let filtered = allStudents.slice();
+  if (search) filtered = filtered.filter(s => s.name.includes(search));
+  if (filter === 'low') filtered = filtered.filter(s => s.cum !== null && s.cum < 50);
+  else if (filter === 'absent4') filtered = filtered.filter(s => {
+    const r = recent4String(s.name);
+    return r === '○○○○';
+  });
+  else if (filter === 'newOnly') filtered = filtered.filter(s => s.isNew);
+
+  // 통계
+  const totalN = allStudents.length;
+  const matchN = filtered.length;
+  const ok85 = allStudents.filter(s => s.cum !== null && s.cum >= 85).length;
+  const low50 = allStudents.filter(s => s.cum !== null && s.cum < 50).length;
+  const _attData = userAtt();
+  const absent3plus = allStudents.filter(s => !JANGGYEOL.has(s.name) && currentAbsentStreak(s.name, _attData) >= 3).length;
+  document.getElementById('top-stats').innerHTML = `
+    <div class="stat-card"><span class="stat-num">${totalN}</span><span class="stat-label">총 학생 수</span></div>
+    <div class="stat-card"><span class="stat-num" style="color:#6ee7b7">${ok85}</span><span class="stat-label">85%+ 안정 출석</span></div>
+    <div class="stat-card"><span class="stat-num" style="color:#fca5a5">${low50}</span><span class="stat-label">50% 미만</span></div>
+    <div class="stat-card"><span class="stat-num" style="color:#f97316">${absent3plus}</span><span class="stat-label">3주+ 연속결석 (장결 제외)</span></div>
+  `;
+
+  renderRiskSection();
+
+  // 주차별 매트릭스 보기
+  if (VIEW_MODE === 'matrix') { renderMatrix(search); return; }
+
+  // 정렬 후 렌더
+  const content = document.getElementById('content');
+  if (sort === 'cell') {
+    // 그룹 → 반별
+    const families = {};
+    Object.keys(CELL_FAMILY).forEach(c => {
+      const fam = CELL_FAMILY[c];
+      if (!families[fam]) families[fam] = {};
+      families[fam][c] = [];
+    });
+    filtered.forEach(s => {
+      if (families[s.fam] && families[s.fam][s.cell]) families[s.fam][s.cell].push(s);
+    });
+    let html = '';
+    for (let famN = 1; famN <= 4; famN++) {
+      const fam = families[famN];
+      if (!fam) continue;
+      const totalStudents = Object.values(fam).flat();
+      if (totalStudents.length === 0) continue;
+      const famRate = totalStudents.filter(s => s.cum !== null).reduce((sum, s) => sum + s.cum, 0)
+                    / Math.max(1, totalStudents.filter(s => s.cum !== null).length);
+      html += `<section class="family-section">
+        <div class="family-header">
+          <span class="family-name">👨‍👩‍👧‍👦 ${MS.FAMILY_LABEL(famN)}</span>
+          <span class="family-meta">${totalStudents.length}명 · 평균 ${Math.round(famRate)}%</span>
+        </div>
+        <div class="cell-grid">`;
+      Object.keys(fam).forEach(cellName => {
+        const sts = fam[cellName];
+        if (sts.length === 0) return;
+        const t = CELL_TEACHERS[cellName];
+        const tHtml = `<span class="cell-teachers">교사 ${t?.h||''}</span>`;
+        const cellAvg = sts.filter(s => s.cum !== null).reduce((sum, s) => sum + s.cum, 0)
+                      / Math.max(1, sts.filter(s => s.cum !== null).length);
+        const cellRateCls = rateCls(cellAvg);
+        html += `<div class="cell-card">
+          <div class="cell-head">
+            <span class="cell-name">${escapeHtml(cellName)}</span>
+            ${tHtml}
+            <span class="cell-rate ${cellRateCls}">${Math.round(cellAvg)}%</span>
+          </div>`;
+        // 학생 정렬: 학년 내림차순 → 이름
+        sts.sort((a,b) => a.g !== b.g ? b.g - a.g : a.name.localeCompare(b.name,'ko'));
+        sts.forEach(s => {
+          const r4 = recent4String(s.name);
+          const r4Html = [...r4].map(c => {
+            if (c === '○') return '<span class="miss">○</span>';
+            if (c === '◐') return '<span class="partial">◐</span>';
+            if (c === '●') return '●';
+            return '<span class="empty">·</span>';
+          }).join('');
+          const cumCls = rateCls(s.cum);
+          const cumText = s.cum === null ? '—' : s.cum + '%';
+          html += `<div class="student-row">
+            <span class="sname">
+              ${Photos.avatarImg(s.name, s.s, 28)} ${escapeHtml(s.name)}${specialTag(s.name, s.cell)}
+              <span class="gender-pill ${s.s === '남' ? 'male' : 'female'}">${s.s}</span>
+              <span class="grade-meta">${s.g}학</span>
+            </span>
+            <span class="att-dots">${r4Html}</span>
+            <span class="cum-rate ${cumCls}">${cumText}</span>
+          </div>`;
+        });
+        html += '</div>';
+      });
+      html += '</div></section>';
+    }
+    content.innerHTML = html || '<div class="empty" style="text-align:center;padding:40px;color:#94a3b8">검색 결과 없음</div>';
+  } else {
+    // flat 리스트 정렬
+    if (sort === 'cumAsc') filtered.sort((a,b) => (a.cum ?? 999) - (b.cum ?? 999));
+    else if (sort === 'cumDesc') filtered.sort((a,b) => (b.cum ?? -1) - (a.cum ?? -1));
+    else if (sort === 'recentAsc') filtered.sort((a,b) => (a.r4 ?? 999) - (b.r4 ?? 999));
+    let html = `<section class="family-section" style="border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.05)">
+      <div class="family-header" style="background:rgba(124,58,237,.25)">
+        <span class="family-name">📋 ${matchN}명 ${filter !== 'all' ? '(필터 적용)' : ''}</span>
+      </div>`;
+    filtered.forEach(s => {
+      const r4 = recent4String(s.name);
+      const r4Html = [...r4].map(c => {
+        if (c === '○') return '<span class="miss">○</span>';
+        if (c === '◐') return '<span class="partial">◐</span>';
+        if (c === '●') return '●';
+        return '<span class="empty">·</span>';
+      }).join('');
+      const cumCls = rateCls(s.cum);
+      const cumText = s.cum === null ? '—' : s.cum + '%';
+      html += `<div class="student-row" style="padding:8px 12px;background:rgba(255,255,255,.02);border-radius:6px;margin-bottom:4px;border-bottom:none">
+        <span class="sname">
+          ${Photos.avatarImg(s.name, s.s, 28)} ${escapeHtml(s.name)}
+          <span class="gender-pill ${s.s === '남' ? 'male' : 'female'}">${s.s}</span>
+          <span class="grade-meta">${s.g}학 · ${escapeHtml(s.cell)}</span>
+        </span>
+        <span class="att-dots">${r4Html}</span>
+        <span class="cum-rate ${cumCls}">${cumText}</span>
+      </div>`;
+    });
+    html += '</section>';
+    content.innerHTML = html;
+  }
+}
+
+/* ============================================================
+ * 관리가 필요한 학생 — 급감(기존엔 잘 나오다 최근 결석) / 장기결석(지속 부진)
+ * ============================================================ */
+const ADMINS = MS.ADMINS;
+const MY = localStorage.getItem('mock_teacher') || '';
+const NOTE_TYPES = { attend: '📋 출석 조치', placement: '🧭 반배정 참고', relation: '관계', spirit: '신앙', family: '가정', school: '학교', career: '진로', alert: '주의', health: '건강', etc: '기타' };
+const CT_FIELDS = [['school','학교'],['birthday','생일'],['phone','학생 연락처'],['parent','보호자'],['parentPhone','보호자 연락처'],['address','주소'],['family','가족'],['note','비고']];
+
+function allWeeksRange() {
+  const start = new Date(TERM_START + 'T00:00:00');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const lastSunday = new Date(today); lastSunday.setDate(today.getDate() - today.getDay());
+  const weeks = [];
+  for (let d = new Date(start); d <= lastSunday; d.setDate(d.getDate() + 7)) {
+    const pad = n => String(n).padStart(2, '0');
+    weeks.push(d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()));
+  }
+  return weeks;
+}
+function currentAbsentStreak(name, data) {
+  const weeks = allWeeksRange();
+  let streak = 0;
+  for (let i = weeks.length - 1; i >= 0; i--) {
+    if (statusFor(name, weeks[i], data) === '○') streak++;
+    else break;
+  }
+  return streak;
+}
+function atRiskStudents() {
+  const data = userAtt();
+  const list = [];
+  Object.entries(CELL_STUDENTS).forEach(([cell, students]) => {
+    students.forEach(s => {
+      const streak = currentAbsentStreak(s.name, data);
+      if (streak < 2) return;
+      const cum = cumulativeRate(s.name, s.isNew);
+      const kind = (cum !== null && cum >= 50) ? 'sudden' : 'chronic';
+      list.push({ ...s, cell, streak, cum, kind });
+    });
+  });
+  list.sort((a, b) => b.streak - a.streak);
+  return list;
+}
+function renderRiskSection() {
+  const body = document.getElementById('risk-body');
+  const meta = document.getElementById('risk-meta');
+  const list = atRiskStudents();
+  if (!list.length) {
+    meta.textContent = '';
+    body.innerHTML = '<div class="risk-empty">🎉 2주 이상 연속 결석 중인 학생이 없습니다.</div>';
+    return;
+  }
+  const suddenN = list.filter(s => s.kind === 'sudden').length;
+  meta.textContent = `${list.length}명 — 🔔 급감 ${suddenN} · 🤍 지속부진 ${list.length - suddenN}`;
+  body.innerHTML = '<div class="risk-list">' + list.map(s => {
+    const t = CELL_TEACHERS[s.cell] || {};
+    const teacherTxt = '교사 ' + (t.h || '');
+    const cumText = s.cum === null ? '—' : s.cum + '%';
+    const kindLabel = s.kind === 'sudden' ? '🔔 급감' : '🤍 지속부진';
+    return `<div class="risk-row" onclick="openRiskPanel('${s.name}')">
+      ${Photos.avatarImg(s.name, s.s, 32)}
+      <span class="rname">${escapeHtml(s.name)}<span class="gender-pill ${s.s === '남' ? 'male' : 'female'}">${s.s}</span></span>
+      <span class="rmeta">${escapeHtml(s.cell)} · ${escapeHtml(teacherTxt)}</span>
+      <span class="risk-cum">누적 ${cumText}</span>
+      <span class="risk-badge ${s.kind}">${kindLabel} · ${s.streak}주 연속</span>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+/* ===== Vault (AES-GCM · 교적부 코드, students.html과 동일 키·salt) ===== */
+const Vault = (() => {
+  const SALT = 'nsdhs-ms-vault-2026', ITER = 150000;
+  let key = null;
+  const enc8 = s => new TextEncoder().encode(s);
+  const b64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function derive(code) {
+    const base = await crypto.subtle.importKey('raw', enc8(code), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc8(SALT), iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function unlock(code) {
+    const k = await derive(code);
+    const r = await fetch(Hub.REST + '/ms_student_vault?name=eq.__check__&select=cipher,iv', { headers: Hub.H });
+    const rows = r.ok ? await r.json() : [];
+    if (!rows.length) throw new Error('vault 미설정');
+    await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(rows[0].iv) }, k, unb64(rows[0].cipher));
+    key = k;
+    try { sessionStorage.setItem('vault_code', code); } catch (e) {}
+    return true;
+  }
+  async function tryRestore() {
+    const code = sessionStorage.getItem('vault_code');
+    if (!code) return false;
+    try { await unlock(code); return true; } catch (e) { sessionStorage.removeItem('vault_code'); return false; }
+  }
+  async function dec(cipher, iv) {
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, key, unb64(cipher));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  async function encObj(obj) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc8(JSON.stringify(obj)));
+    return { cipher: b64(ct), iv: b64(iv) };
+  }
+  return { unlock, tryRestore, dec, encObj, unlocked: () => !!key, lock: () => { key = null; sessionStorage.removeItem('vault_code'); } };
+})();
+Vault.tryRestore();
+
+function riskToast(msg) { const t = document.getElementById('risk-toast'); t.textContent = msg; t.style.transform = 'translateX(-50%)'; setTimeout(() => { t.style.transform = 'translateX(-50%) translateY(80px)'; }, 2500); }
+
+/* ===== 상세 패널 ===== */
+let RCUR = null;
+function openRiskPanel(name) {
+  RCUR = name;
+  let cell = '', gender = '', grade = '';
+  Object.entries(CELL_STUDENTS).forEach(([c, sts]) => { const f = sts.find(x => x.name === name); if (f) { cell = c; gender = f.s; grade = f.g; } });
+  const t = CELL_TEACHERS[cell] || {};
+  document.getElementById('risk-ovl').classList.add('show');
+  const p = document.getElementById('risk-panel');
+  p.innerHTML = `
+    <div class="rpanel-head">
+      ${Photos.avatarImg(name, gender, 60)}
+      <div>
+        <div class="nm">${escapeHtml(name)}</div>
+        <div class="meta">중${grade} · ${gender} · ${escapeHtml(cell)} · 교사 ${escapeHtml(t.h||'')}</div>
+      </div>
+      <button class="close" onclick="closeRiskPanel()">✕</button>
+    </div>
+    <div class="rpsec">
+      <h3>📅 출석 현황 <span class="sp"></span></h3>
+      <div id="rstrip-body"></div>
+    </div>
+    <div class="rpsec">
+      <h3>📞 연락처 · 가족 (교적부) <span class="sp"></span><span id="rct-edit-slot"></span></h3>
+      <div id="rvault-body"></div>
+    </div>
+    <div class="rpsec" style="margin-bottom:20px">
+      <h3>📝 조치사항 · 상황 메모</h3>
+      <div id="rnotes-body"></div>
+    </div>`;
+  p.classList.add('show');
+  renderAttStrip(name);
+  renderRiskVault();
+  loadRiskNotes(name);
+}
+function closeRiskPanel() {
+  document.getElementById('risk-ovl').classList.remove('show');
+  document.getElementById('risk-panel').classList.remove('show');
+  RCUR = null;
+}
+function renderAttStrip(name) {
+  const data = userAtt();
+  const weeks = allWeeksRange().slice(-16); // 최근 16주만 표시
+  const el = document.getElementById('rstrip-body');
+  let p = 0, tot = 0;
+  const dots = weeks.map(w => {
+    const ch = statusFor(name, w, data);
+    if (ch === '·') return `<div class="dot a" title="${w} 미입력">${w.substring(5).replace('-','/')}</div>`;
+    tot++;
+    if (ch === '●' || ch === '◐') p++;
+    const cls = ch === '●' ? 'p' : ch === '◐' ? 'e' : 'a';
+    const rec = (data[w] || {})[name];
+    const noteTxt = rec && rec.note ? ' · ' + rec.note : '';
+    return `<div class="dot ${cls}" title="${w} ${ch}${noteTxt}">${w.substring(5).replace('-','/')}</div>`;
+  }).join('');
+  el.innerHTML = `<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">최근 16주 중 ${tot > 0 ? Math.round(p/tot*100) : '—'}% 출석</div><div class="rstrip">${dots}</div>`;
+}
+async function renderRiskVault() {
+  const body = document.getElementById('rvault-body');
+  if (!Vault.unlocked()) {
+    body.innerHTML = `
+      <div class="vault-lock">
+        <div style="font-size:26px;margin-bottom:6px">🔒</div>
+        <input type="password" id="rvault-code" placeholder="교적부 코드" autocomplete="off">
+        <button onclick="tryRiskUnlock()">열람</button>
+        <div class="vault-err" id="rvault-err"></div>
+        <div class="hint">연락처·가족 정보는 암호화되어 있습니다. 교적부 코드는 총무에게 문의하세요.</div>
+      </div>`;
+    const inp = document.getElementById('rvault-code');
+    if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') tryRiskUnlock(); });
+    return;
+  }
+  body.innerHTML = '<div style="font-size:12.5px;color:var(--muted)">불러오는 중...</div>';
+  try {
+    const r = await fetch(Hub.REST + `/ms_student_vault?name=eq.${encodeURIComponent(RCUR)}&select=*`, { headers: Hub.H });
+    const rows = r.ok ? await r.json() : [];
+    if (!rows.length) { body.innerHTML = '<div style="font-size:13px;color:var(--muted)">교적부 정보가 없습니다.</div>'; return; }
+    const o = await Vault.dec(rows[0].cipher, rows[0].iv);
+    body.innerHTML = `<div class="rct-grid">` + CT_FIELDS.map(([k, label]) => {
+      let v = o[k]; if (!v) return '';
+      if (k === 'phone' || k === 'parentPhone') v = `<a href="tel:${escapeHtml(v)}">${escapeHtml(v)}</a>`; else v = escapeHtml(v);
+      return `<div class="k">${label}</div><div class="v">${v}</div>`;
+    }).join('') + `</div>`;
+  } catch (e) { console.error(e); body.innerHTML = '<div class="vault-err">복호화 실패 — 코드를 다시 확인해 주세요.</div>'; Vault.lock(); }
+}
+async function tryRiskUnlock() {
+  const code = (document.getElementById('rvault-code').value || '').trim();
+  const err = document.getElementById('rvault-err');
+  if (!code) { err.textContent = '코드를 입력해 주세요'; return; }
+  err.textContent = '확인 중...';
+  try { await Vault.unlock(code); riskToast('🔓 교적부 잠금 해제'); renderRiskVault(); if (RCUR) loadRiskNotes(RCUR); }
+  catch (e) { err.textContent = '❌ 코드가 올바르지 않습니다'; }
+}
+async function loadRiskNotes(name) {
+  const body = document.getElementById('rnotes-body');
+  if (!Vault.unlocked()) { body.innerHTML = '<div style="font-size:13px;color:var(--muted)">🔒 교적부 코드 잠금 해제 후 열람·작성할 수 있습니다. (위 연락처 칸에서 해제)</div>'; return; }
+  body.innerHTML = '<div style="font-size:12.5px;color:var(--muted)">불러오는 중...</div>';
+  try {
+    const r = await fetch(Hub.REST + `/ms_student_notes?name=eq.${encodeURIComponent(name)}&active=eq.true&select=*&order=created_at.desc`, { headers: Hub.H });
+    const rows = r.ok ? await r.json() : [];
+    if (RCUR !== name) return;
+    const items = [];
+    for (const row of rows) {
+      try { const o = await Vault.dec(row.cipher, row.iv); items.push({ ...row, t: o.t || 'etc', m: o.m || '' }); } catch (e) {}
+    }
+    const listHtml = items.length ? items.map(it => `
+      <div class="rnote ${escapeHtml(it.t)}">
+        ${(it.author === MY || ADMINS.includes(MY)) ? `<button class="del" onclick="delRiskNote('${it.id}')">삭제</button>` : ''}
+        <span class="nt">${NOTE_TYPES[it.t] || it.t}</span>${escapeHtml(it.m)}
+        <div class="nm2">${it.author === 'migration' ? '기존 교적부' : escapeHtml(it.author || '')} · ${(it.created_at || '').substring(0, 10)}</div>
+      </div>`).join('') : '<div style="font-size:13px;color:var(--muted)">기록이 없습니다.</div>';
+    body.innerHTML = listHtml + `
+      <div class="rnote-form">
+        <select id="rnote-type">${Object.entries(NOTE_TYPES).map(([k, v]) => `<option value="${k}"${k === 'attend' ? ' selected' : ''}>${v}</option>`).join('')}</select>
+        <textarea id="rnote-text" placeholder="조치사항 · 상황 메모 (암호화되어 저장됩니다)" maxlength="500"></textarea>
+        <button onclick="addRiskNote()">기록</button>
+      </div>`;
+  } catch (e) { console.warn(e); }
+}
+async function addRiskNote() {
+  const t = document.getElementById('rnote-type').value;
+  const m = (document.getElementById('rnote-text').value || '').trim();
+  if (!m) { riskToast('내용을 입력해 주세요'); return; }
+  if (!MY) { riskToast('⚠️ 본인 이름이 설정되지 않았습니다. dashboard.html에서 먼저 로그인해 주세요.'); return; }
+  try {
+    const { cipher, iv } = await Vault.encObj({ t, m });
+    const r = await fetch(Hub.REST + '/ms_student_notes', {
+      method: 'POST', headers: Object.assign({ 'Prefer': 'return=minimal' }, Hub.H),
+      body: JSON.stringify({ id: 'N' + Date.now(), name: RCUR, cipher, iv, author: MY }) });
+    if (!r.ok) throw new Error(r.status);
+    riskToast('📝 기록되었습니다');
+    loadRiskNotes(RCUR);
+  } catch (e) { console.error(e); riskToast('⚠️ 저장 실패'); }
+}
+async function delRiskNote(id) {
+  if (!confirm('이 메모를 삭제할까요?')) return;
+  try {
+    await fetch(Hub.REST + '/ms_student_notes?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH', headers: Object.assign({ 'Prefer': 'return=minimal' }, Hub.H), body: JSON.stringify({ active: false }) });
+    riskToast('삭제되었습니다');
+    loadRiskNotes(RCUR);
+  } catch (e) { riskToast('⚠️ 실패'); }
+}
+
+async function showApp() {
+  document.getElementById('gate-root').style.display = 'none';
+  document.getElementById('app-root').style.display = '';
+  document.getElementById('search').addEventListener('input', renderAll);
+  Hub.logAccess(localStorage.getItem('mock_teacher'), 'overview');
+  renderAll();
+  // Supabase 공유 출석 로드 후 재렌더 (전 선생님 입력 반영)
+  try { REMOTE_ATT = await Hub.loadAttendance(); renderAll(); } catch (e) { console.warn(e); }
+}
+
+function checkAutoLogin() {
+  if (localStorage.getItem('access_pin') === PRIVATE_KEY) showApp();
+  else {
+    document.getElementById('pin-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') login();
+    });
+  }
+}
+
+checkAutoLogin();
+</script>
+
+<script>
+/* 공통 페이지 네비게이션 — 모든 교사 페이지 연결 + 사진 등록 링크 (assignments 공개 페이지 제외) */
+(function () {
+  const KEY = 'ms2026@jesus';
+  const PRIMARY = [
+    ['dashboard.html', '🏠 Home', ''],
+    ['attendance.html', '📝 출석 입력', ''],
+    ['prayer.html', '🙏 학생상황·기도', ''],
+    ['students.html', '👤 학생 정보', ''],
+  ];
+  const GROUPS = [
+    { label: '운영', items: [
+      ['council.html', '🏛 운영진 포털', ''],
+      ['menu.html', '🍱 메뉴신청', ''],
+    ] },
+    { label: '자료', items: [
+      ['lessons.html', '📖 공과공부', ''],
+      ['worship-duty.html', '⛪ 예배위원', ''],
+      ['attendance-overview.html', '📊 전체 출석현황', ''],
+      ['photos.html', '📸 사진 등록', ''],
+      ['outings.html', '🎒 아웃팅', ''],
+    ] },
+  ];
+  const ALL_ITEMS = PRIMARY.concat(GROUPS.flatMap(function (g) { return g.items; }));
+  const cur = location.pathname.split('/').pop() || 'dashboard.html';
+  const curItem = ALL_ITEMS.find(function (it) { return it[0] === cur; });
+  const curInGroup = GROUPS.some(function (g) { return g.items.some(function (it) { return it[0] === cur; }); });
+
+  function link(it, disabled) {
+    if (disabled && disabled.has(it[0])) return '';
+    return '<a class="site-nav-link' + (it[0] === cur ? ' active' : '') + '" href="' + it[0] + it[2] + '">' + it[1] + '</a>';
+  }
+  const nav = document.createElement('nav');
+  nav.className = 'site-nav';
+  function renderNav(disabled) {
+    const primaryHtml = PRIMARY.map(function (it) { return link(it, disabled); }).join('');
+    const moreLabel = curInGroup && curItem ? '📍 ' + curItem[1] : '더보기';
+    const groupsHtml = GROUPS.map(function (g) {
+      const itemsHtml = g.items.map(function (it) { return link(it, disabled); }).join('');
+      return itemsHtml ? '<div class="site-nav-group"><span class="site-nav-group-label">' + g.label + '</span>' + itemsHtml + '</div>' : '';
+    }).join('');
+    nav.innerHTML =
+      '<div class="site-nav-row">' + primaryHtml +
+        '<button type="button" class="site-nav-more' + (curInGroup ? ' active' : '') + '" id="site-nav-more-btn">' + moreLabel + ' <span class="site-nav-caret">▾</span></button>' +
+      '</div>' +
+      '<div class="site-nav-panel" id="site-nav-panel">' + groupsHtml + '</div>';
+    const btn = nav.querySelector('#site-nav-more-btn');
+    if (btn) btn.addEventListener('click', function () { nav.querySelector('#site-nav-panel').classList.toggle('show'); });
+  }
+  renderNav(null);
+  fetch('https://hycwzggbgnimuuhporwf.supabase.co/rest/v1/ms_nav_settings?select=key&enabled=eq.false', { headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg' } })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) { const d = new Set((rows || []).map(function (r) { return r.key; })); if (d.size) renderNav(d); })
+    .catch(function () {});
+  const style = document.createElement('style');
+  style.textContent = '.site-nav{background:rgba(12,16,24,.96);border-bottom:1px solid rgba(167,139,250,.22)}.site-nav-row{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:9px 14px;scrollbar-width:thin}.site-nav-row::-webkit-scrollbar{height:4px}.site-nav-link{flex-shrink:0;white-space:nowrap;text-decoration:none;font-size:12.5px;font-weight:700;color:#cbd5e1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;font-family:inherit}.site-nav-link:hover{background:rgba(167,139,250,.15);border-color:#a78bfa;color:#fff}.site-nav-link.active{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;border-color:#a78bfa}.site-nav-more{flex-shrink:0;white-space:nowrap;margin-left:auto;cursor:pointer;font-size:12.5px;font-weight:700;color:#fcd34d;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);border-radius:999px;padding:6px 12px;font-family:inherit}.site-nav-more:hover{background:rgba(245,158,11,.22)}.site-nav-more.active{background:rgba(167,139,250,.18);color:#c4b5fd;border-color:#a78bfa}.site-nav-caret{font-size:10px}.site-nav-panel{display:none;flex-wrap:wrap;gap:14px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08)}.site-nav-panel.show{display:flex}.site-nav-group{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.site-nav-group-label{font-size:11px;color:#64748b;margin-right:2px;white-space:nowrap}';
+  document.head.appendChild(style);
+  const header = document.querySelector('header');
+  if (header) header.insertAdjacentElement('afterend', nav);
+  else document.body.insertBefore(nav, document.body.firstChild);
+})();
+</script>
+</body>
+</html>
