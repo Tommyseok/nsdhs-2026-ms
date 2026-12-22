@@ -201,7 +201,7 @@
 </div>
 
 <script src="assets/doodle.js?v=2"></script>
-<script src="assets/ms-nav.js?v=3"></script>
+<script src="assets/ms-nav.js?v=4"></script>
 <script src="assets/ms-duty.js?v=1"></script>
 <script src="assets/ms-pastor.js?v=1"></script>
 <script>
@@ -835,7 +835,7 @@ function renderPrayers() {
 /* ===== 내 반 + 같은 그룹 반 토글 ===== */
 let SELECTED_CELL = null;
 
-/* ===== 목사님 Home 요약 — 계산은 assets/ms-pastor.js, 자세한 내용은 pastor.html =====
+/* ===== 담당 교역자 Home 요약 — 계산은 assets/ms-pastor.js, 자세한 내용은 pastor.html =====
    이 경로에서만 전체 공유 여부와 관계없이 기도 글을 조회한다 (다른 계정의 기존 쿼리는 그대로) */
 let PASTOR_EXTRA = null;
 function pastorRoster() {
@@ -891,9 +891,9 @@ function renderPastorSummary(me) {
 function renderMyClass(me) {
   const titleEl = document.getElementById('my-class-title');
   const bodyEl = document.getElementById('my-class-body');
-  // 목사님: 반 카드 자리에 중등부 전체 요약 (목회자 화면으로 연결)
-  if (me.position === '목사님') { renderPastorSummary(me); return; }
-  // 반 없는 교사: 소속 그룹이 있으면 그 그룹 반들, 목사님·부장 등 관리자는 전체 반, 둘 다 없으면 안내
+  // 담당 교역자: 반 카드 자리에 중등부 전체 요약 (목회자 화면으로 연결)
+  if (MS.isPastor(me)) { renderPastorSummary(me); return; }
+  // 반 없는 교사: 소속 그룹이 있으면 그 그룹 반들, 교역자·부장 등 관리자는 전체 반, 둘 다 없으면 안내
   const myFam = me.cell ? CELL_FAMILY[me.cell] : MS.familyOfTeacher(me.name);
   const seeAll = !me.cell && !!me.admin;
   if (!me.cell && !myFam && !seeAll) {

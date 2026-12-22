@@ -81,8 +81,8 @@
   <div class="r-gate">
     <div class="r-gate-card">
       <span class="ms-logo"><small>내수동 교회 중등부</small><strong>작은예수</strong></span>
-      <h1>목사님 전용 화면이에요</h1>
-      <p class="r-gate-sub">중등부 전체 상황과 아이들의 자세한 기록은 목사님 계정에서만 볼 수 있어요.</p>
+      <h1>담당 교역자 전용 화면이에요</h1>
+      <p class="r-gate-sub">중등부 전체 상황과 아이들의 자세한 기록은 담당 교역자 계정에서만 볼 수 있어요.</p>
       <a class="r-btn r-btn-accent r-btn-block" href="dashboard.html">Home으로</a>
     </div>
   </div>
@@ -105,7 +105,7 @@
 
 <script src="assets/ms-pastor.js?v=1"></script>
 <script src="assets/doodle.js?v=2"></script>
-<script src="assets/ms-nav.js?v=3"></script>
+<script src="assets/ms-nav.js?v=4"></script>
 <script>
 const PRIVATE_KEY = 'ms2026@jesus';
 
@@ -174,7 +174,7 @@ function boot() {
   if (pin !== PRIVATE_KEY || !name) { location.replace('dashboard.html?next=pastor.html'); return; }
   const me = TEACHERS.find(t => t.name === name);
   if (!me) { location.replace('dashboard.html?next=pastor.html'); return; }
-  if (me.position !== '목사님') { document.getElementById('deny-root').style.display = ''; return; }
+  if (!MS.isPastor(me)) { document.getElementById('deny-root').style.display = ''; return; }
   ME = me;
   Vault.tryRestore().catch(() => {});
   document.getElementById('app-root').style.display = '';

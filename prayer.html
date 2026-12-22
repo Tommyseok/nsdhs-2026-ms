@@ -289,7 +289,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/doodle.js?v=2"></script>
-<script src="assets/ms-nav.js?v=3"></script>
+<script src="assets/ms-nav.js?v=4"></script>
 <script>
 /* ============================================================
  * 학생 사진 헬퍼 (Supabase Storage, SDK 없이 REST · 표시 전용)
@@ -365,7 +365,7 @@ MS.ALL_STUDENTS.forEach(x => { STUDENT_GENDER[x.name] = x.gender; });
 const PRIVATE_KEY = 'ms2026@jesus';
 
 /* ===== 데이터 (ms-data.js 단일 원본에서 파생) ===== */
-// {name, cell, family, role, admin} — admin(운영진: 목사님·부장·그룹장·총무)은 학생별 모아보기 전체 조회
+// {name, cell, family, role, admin} — admin(운영진: 교역자·부장·그룹장·총무)은 학생별 모아보기 전체 조회
 const TEACHERS = MS.TEACHERS;
 
 // { '1-1반': ['이름', ...] } — 미배정 학생은 반 목록에 넣지 않음

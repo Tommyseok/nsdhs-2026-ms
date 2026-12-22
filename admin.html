@@ -164,7 +164,7 @@
       </div>
       <button class="r-btn r-btn-accent r-btn-block" onclick="adminLogin()">들어가기</button>
       <div id="gate-err" class="r-err" style="margin-top:10px;text-align:center"></div>
-      <div class="r-gate-note">운영진(목사님·부장·총무·그룹장)만 들어올 수 있어요.</div>
+      <div class="r-gate-note">운영진(교역자·부장·총무·그룹장)만 들어올 수 있어요.</div>
     </div>
   </div>
 </div>
@@ -186,7 +186,7 @@
 </div>
 
 <script src="assets/doodle.js?v=2"></script>
-<script src="assets/ms-nav.js?v=3"></script>
+<script src="assets/ms-nav.js?v=4"></script>
 <script>
 /* ============ Supabase Hub (접속 로그 + 출석 + 일반 조회) ============ */
 const Hub = (function () {
@@ -297,7 +297,7 @@ function adminLogin(){
   if(pin!==PRIVATE_KEY){ err.textContent='접근 코드가 맞지 않습니다.'; return; }
   const me=TEACHERS.find(t=>t.name===name);
   if(!me){ err.textContent='이름을 선택해 주세요.'; return; }
-  if(!me.admin){ err.textContent='관리자 전용 페이지입니다. 운영진(목사님·부장·총무·그룹장)만 들어올 수 있어요.'; return; }
+  if(!me.admin){ err.textContent='관리자 전용 페이지입니다. 운영진(교역자·부장·총무·그룹장)만 들어올 수 있어요.'; return; }
   err.textContent='';
   localStorage.setItem('mock_teacher', name);
   localStorage.setItem('access_pin', pin);

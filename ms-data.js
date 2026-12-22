@@ -25,7 +25,7 @@ const MS = {
   FAMILY_IDS: [1, 2, 3, 4],
   FAMILY_LABEL: n => n + '그룹',
   TEACHERS: [
-    {"name": "조계웅", "role": "사역자", "position": "목사님", "admin": true, "cell": null},
+    {"name": "하윤호", "role": "담당 교역자", "position": "전도사님", "admin": true, "cell": null},
     {"name": "최규민", "role": "부장교사", "position": "부장", "admin": true, "cell": null},
     {"name": "Tommy", "role": "시스템 관리", "position": "시스템 관리", "admin": true, "cell": null},
     {"name": "김영광", "cell": "1-1반", "family": 1, "role": "교사", "admin": false},
@@ -111,8 +111,19 @@ Object.entries(MS.CELL_STUDENTS).forEach(([c, l]) => l.forEach(s => { MS.STUDENT
 MS.ALL_STUDENTS = Object.values(MS.CELL_STUDENTS).flat().concat(MS.UNASSIGNED);
 MS.familyOfTeacher = name => { const t = MS.TEACHERS.find(x => x.name === name); return t ? (t.family || (t.cell ? MS.CELL_FAMILY[t.cell] : null)) : null; };
 // 장결·유학 배지 (공개용 편성표에는 쓰지 말 것)
+// 담당 교역자: 목회자 화면·Home 전체 요약·전체 반 출석 입력. 바뀌면 위 명단에서 이름과 position만 고친다
+MS.isPastor = function (t) { return !!t && ['목사님', '전도사님'].includes(t.position); };
+MS.PASTOR = MS.TEACHERS.find(MS.isPastor) || null;
 MS.specialTag = function (name) {
   if (MS.JANGGYEOL.includes(name)) return '<span class="r-tag r-tag-note" title="장기결석(장결) 케어 대상">장결</span>';
   if (MS.ABROAD.includes(name)) return '<span class="r-tag" title="유학 중">유학</span>';
   return '';
 };
+
+// 명단에서 빠진 이름으로 로그인돼 있던 휴대폰은 로그아웃한다 (이름을 다시 고르게)
+(function () {
+  try {
+    const n = localStorage.getItem('mock_teacher');
+    if (n && !MS.TEACHERS.some(function (t) { return t.name === n; })) { localStorage.removeItem('mock_teacher'); localStorage.removeItem('access_pin'); sessionStorage.removeItem('vault_code'); }
+  } catch (e) {}
+})();

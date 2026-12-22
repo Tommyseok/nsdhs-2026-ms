@@ -141,7 +141,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/doodle.js?v=2"></script>
-<script src="assets/ms-nav.js?v=3"></script>
+<script src="assets/ms-nav.js?v=4"></script>
 <script>
 /* ============================================================
  * 학생 사진 헬퍼 (Supabase Storage, SDK 없이 REST · 표시 전용)
@@ -264,8 +264,8 @@ const PRIVATE_KEY = 'ms2026@jesus';
 /* =========================================================
  * 데이터 — 선생님, 반, 학생 (ms-data.js 단일 원본에서 파생)
  * ========================================================= */
-// 출석 입력: 담당 반 교사(본인 반 + 같은 그룹 반) + 목사님·부장·총무(반 없어도 전체 23반 입력)
-const ALL_ACCESS = new Set(MS.TEACHERS.filter(t => ['목사님', '부장', '총무'].includes(t.position)).map(t => t.name));
+// 출석 입력: 담당 반 교사(본인 반 + 같은 그룹 반) + 교역자·부장·총무(반 없어도 전체 23반 입력)
+const ALL_ACCESS = new Set(MS.TEACHERS.filter(t => MS.isPastor(t) || ['부장', '총무'].includes(t.position)).map(t => t.name));
 const TEACHERS = MS.TEACHERS.filter(t => t.cell || ALL_ACCESS.has(t.name));
 function homeCell() { return MY && (MY.cell || (ALL_ACCESS.has(MY.name) ? MS.CELL_ORDER[0] : null)); }
 
@@ -507,7 +507,7 @@ function renderCellTabs() {
   if (!homeCell()) { tabs.style.display = 'none'; return; }
   const myFamN = CELL_FAMILY_MAP[homeCell()];
   const famCells = ALL_ACCESS.has(MY.name) ? MS.CELL_ORDER : MS.CELL_ORDER.filter(c => CELL_FAMILY_MAP[c] === myFamN);
-  // 내 반이 먼저, 그 다음 같은 그룹 다른 반들 (목사님·부장·총무는 전체 반)
+  // 내 반이 먼저, 그 다음 같은 그룹 다른 반들 (교역자·부장·총무는 전체 반)
   const sortedCells = MY.cell ? [MY.cell, ...famCells.filter(c => c !== MY.cell)] : famCells;
   tabs.innerHTML = sortedCells.map(c => {
     const isActive = c === SELECTED_CELL;

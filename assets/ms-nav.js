@@ -102,10 +102,10 @@
     try { n = localStorage.getItem('mock_teacher') || ''; } catch (e) {}
     return n ? { name: n, admin: false } : null;
   }
-  /* 목사님 판별 (ms-data.js 명단의 position) */
+  /* 담당 교역자 판별 (ms-data.js의 MS.isPastor) */
   function isPastor() {
     var u = readUser(); if (!u || !u.name || typeof MS === 'undefined') return false;
-    return MS.TEACHERS.some(function (t) { return t.name === u.name && t.position === '목사님'; });
+    return MS.TEACHERS.some(function (t) { return t.name === u.name && MS.isPastor(t); });
   }
   function href(it) { return BASE + it[0] + (it[3] ? it[3]() : ''); }
   function on(file) { return CUR === file; }
@@ -127,7 +127,7 @@
           }).join('') +
           '<button type="button" data-r-open' + (tabOnMore ? ' class="on"' : '') + '>전체 메뉴</button>' +
         '</nav>' +
-        '<div class="r-me">' + (RUN ? (u ? '<button type="button" class="run-me" data-r-open aria-label="전체 메뉴">' + (isPastor() ? '목사님' : esc(u.name) + ' 쌤') + '</button>' : '') + '</div>' : (u ? '<span class="r-me-name">' + esc(u.name) + (isPastor() ? ' 목사님' : ' 선생님') + '</span>' : '') +
+        '<div class="r-me">' + (RUN ? (u ? '<button type="button" class="run-me" data-r-open aria-label="전체 메뉴">' + (isPastor() ? esc(MS.PASTOR.position) : esc(u.name) + ' 쌤') + '</button>' : '') + '</div>' : (u ? '<span class="r-me-name">' + esc(u.name) + (isPastor() ? ' ' + esc(MS.PASTOR.position) : ' 선생님') + '</span>' : '') +
           '<button type="button" class="r-avatar" data-r-open aria-label="전체 메뉴">' + (u ? esc(u.name.charAt(0)) : ic('grid', 18)) + '</button></div>') +
       '</div></header>';
 
@@ -152,7 +152,7 @@
     var sheet = '<div class="r-sheet-bg" data-r-close></div>' +
       '<div class="r-sheet" role="dialog" aria-modal="true" aria-label="전체 메뉴">' +
         '<div class="r-sheet-grip"></div>' +
-        '<div class="r-sheet-head"><b>전체 메뉴</b>' + (u ? '<span class="r-sheet-who">' + esc(u.name) + (isPastor() ? ' 목사님' : ' 선생님') + '</span>' : '') +
+        '<div class="r-sheet-head"><b>전체 메뉴</b>' + (u ? '<span class="r-sheet-who">' + esc(u.name) + (isPastor() ? ' ' + esc(MS.PASTOR.position) : ' 선생님') + '</span>' : '') +
           '<button type="button" class="r-sheet-close" data-r-close aria-label="닫기">' + ic('close', 18) + '</button></div>' +
         groups +
         ((u || !STANDALONE) ? '<div class="r-sheet-foot r-sheet-foot-wrap">' +

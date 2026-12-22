@@ -199,7 +199,7 @@
 <div id="toast"></div>
 
 <script src="assets/doodle.js?v=2"></script>
-<script src="assets/ms-nav.js?v=3"></script>
+<script src="assets/ms-nav.js?v=4"></script>
 <script>
 /* ===== 공통 상수 ===== */
 const URL_BASE = 'https://hycwzggbgnimuuhporwf.supabase.co';
@@ -207,7 +207,7 @@ const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 const REST = URL_BASE + '/rest/v1';
 const H = { 'apikey': ANON, 'Authorization': 'Bearer ' + ANON, 'Content-Type': 'application/json' };
 const PRIVATE_KEY = 'ms2026@jesus';
-const ADMINS = MS.ADMINS; // 운영진(목사님·부장·그룹장·총무) — ms-data.js admin:true
+const ADMINS = MS.ADMINS; // 운영진(교역자·부장·그룹장·총무) — ms-data.js admin:true
 const ALL_TEACHERS = MS.TEACHERS.map(t => t.name);
 
 /* ===== 반 편성 (ms-data.js 단일 원본) — 담당 반 조회용 ===== */

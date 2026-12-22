@@ -93,7 +93,7 @@
 </div>
 
 <script src="assets/doodle.js?v=2"></script>
-<script src="assets/ms-nav.js?v=3"></script>
+<script src="assets/ms-nav.js?v=4"></script>
 <script src="assets/ms-duty.js?v=1"></script>
 
 <script>
@@ -187,7 +187,7 @@ async function showApp() {
   logAccess(me.name, 'worship-duty');
   $('gate-root').style.display = 'none';
   $('app-root').style.display = '';
-  $('my-badge').textContent = me.name + (me.position === '목사님' ? ' 목사님' : ' 선생님');
+  $('my-badge').textContent = me.name + (MS.isPastor(me) ? ' ' + me.position : ' 선생님');
   $('lead-name').textContent = D.leads().join(', ') + ' 선생님';
   if (window.RunnersNav) { RunnersNav.setUser({ name: me.name, admin: !!me.admin }); RunnersNav.onLogout = logout; }
   try {
@@ -240,7 +240,7 @@ function startPick() { const r = row(WEEK); PICK = {}; D.ROLES.forEach(x => { PI
 function pickHtml(w) {
   const cls = classesFor(w), role = n => (D.ROLES.find(x => PICK[x.field].includes(n)) || {}).field;
   const chip = (n, f) => '<button type="button" class="duty-pick-chip' + (role(n) === f ? ' picked' : '') + '" aria-pressed="' + (role(n) === f) + '" data-field="' + f + '" data-name="' + escapeHtml(n) + '" onclick="pickOne(this)">' + escapeHtml(n) + '</button>';
-  const alts = ['조계웅 목사님', '최규민 부장'].concat(D.teachers(w, row(w)).map(t => t.n + ' (' + t.c + ' 선생님)'));
+  const alts = (MS.PASTOR ? [MS.PASTOR.name + ' ' + MS.PASTOR.position] : []).concat('최규민 부장').concat(D.teachers(w, row(w)).map(t => t.n + ' (' + t.c + ' 선생님)'));
   // 반이 바뀌어 명단에 없는 사람도 고른 상태면 보여 준다
   const known = new Set(cls.flatMap(c => D.info(c, w).students).concat(alts));
   const short = D.ROLES.reduce((s, x) => s + x.need - PICK[x.field].length, 0);

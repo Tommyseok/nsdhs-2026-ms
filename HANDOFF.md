@@ -18,8 +18,8 @@
 - `ms-data.js`가 `localStorage`/`sessionStorage` 키에 자동으로 `ms:` 접두를 붙임 (고등부와 같은 origin `tommyseok.github.io`라 로그인·교적부 코드가 섞이지 않게).
 - 구조: 23반(1-1~1-10, 2-1~2-8, 3-1~3-5, 반 키는 '1-1반'), 반마다 교사 1명. 고등부 "대가족" = 중등부 **그룹 1~4**(코드 식별자 `family`는 그대로), "국장단" = **운영진**.
 - 그룹 보조 교사(반 없음, 그룹 있음 16명)는 자기 그룹 반 전체를 열람·사진·아웃팅 게시 가능 (고등부에 없는 규칙).
-- 출석 입력: 담당 반 교사 = 본인 반 + 같은 그룹 반 · **목사님·부장·총무(조계웅·최규민·박두태) = 전체 23반** (attendance.html `ALL_ACCESS`, position 기준).
-- 관리자(운영진) 8명: 조계웅(목사님)·최규민(부장)·박두태(총무)·Tommy(시스템 관리) + 그룹장 송진우(1)·심수희(2)·조성만(3)·이민희(4).
+- 출석 입력: 담당 반 교사 = 본인 반 + 같은 그룹 반 · **교역자·부장·총무(하윤호·최규민·박두태) = 전체 23반** (attendance.html `ALL_ACCESS`, position 기준).
+- 관리자(운영진) 8명: 하윤호(전도사님, 담당 교역자)·최규민(부장)·박두태(총무)·Tommy(시스템 관리) + 그룹장 송진우(1)·심수희(2)·조성만(3)·이민희(4).
 - 동명이인 김다니엘 → **김다니엘A**(3학년, 3-2반) / **김다니엘B**(1학년, 1-1반).
 - 미배정 3명(박연지·김봄·윤서현): 학생 정보(students.html)에서만 '미배정'으로 표시, 전체 열람 권한자만 보임.
 - 장결 7명·유학 1명: `MS.specialTag()` 배지, 교사 화면에만 (공개 편성표 미노출).
@@ -27,7 +27,7 @@
 - 제외한 고등부 페이지: teachers(셀편성)·relations(관계도)·lineup-*·term3*·survey*·retreat. students.html이 학생 정보 허브 역할.
 
 ## 페이지
-dashboard(Home) · pastor(목회자, 목사님만) · attendance(출석 입력) · attendance-overview(전체 출석·관리 필요 학생) · prayer(학생상황·기도) · students(학생 정보+교적부) · photos · admin(운영진) · council(운영진 포털) · lessons(공과) · worship-duty(예배위원) · outings · menu · assignments(공개 편성표, PIN 없음)
+dashboard(Home) · pastor(담당 교역자만) · attendance(출석 입력) · attendance-overview(전체 출석·관리 필요 학생) · prayer(학생상황·기도) · students(학생 정보+교적부) · photos · admin(운영진) · council(운영진 포털) · lessons(공과) · worship-duty(예배위원) · outings · menu · assignments(공개 편성표, PIN 없음)
 
 ## 🔒 교적부(연락처) — vault
 - 연락처·주소·부모 정보는 **절대 repo에 평문으로 넣지 말 것**. `ms_student_vault`에 AES-GCM 암호문만 저장 (salt `nsdhs-ms-vault-2026`, PBKDF2 150k — 고등부와 다른 salt).
@@ -62,6 +62,6 @@ dashboard(Home) · pastor(목회자, 목사님만) · attendance(출석 입력) 
 - 자동 알림은 없다. 담당이 카톡 공유로 부탁한다.
 
 ## 목회자 화면 (2026-12-22)
-- `pastor.html` + `assets/ms-pastor.js`(계산) + 목사님 Home 요약(`renderPastorSummary`). `position === '목사님'`인 사람만 보이고, 아니면 학생 데이터를 조회하지 않는다.
+- `pastor.html` + `assets/ms-pastor.js`(계산) + 교역자 Home 요약(`renderPastorSummary`). `MS.isPastor`(position이 목사님·전도사님)인 사람만 보이고, 아니면 학생 데이터를 조회하지 않는다.
 - 챙길 아이: 최근 4주 안 긴급 글, 최근 6주 안에서 입력한 주만 세어 2주 이상 이어진 결석, 2주 안 새 메모. 장결·유학은 결석에서 뺀다.
 - 이름 선택 + 접근 코드로 들어오는 구조라 화면을 가리는 수준이다. 연락처·메모는 교적부 코드가 있어야 열린다.
