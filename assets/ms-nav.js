@@ -61,6 +61,7 @@
   ];
   var GROUPS = [
     { label: '매주', items: [
+      ['pastor.html', '목회자 화면', 'users', null, 'pastor'],
       ['attendance.html', '출석 입력', 'check'],
       ['prayer.html', '학생상황·기도', 'pray'],
       ['students.html', '학생 정보', 'users'],
@@ -88,7 +89,7 @@
     users: 'M9 11A3.5 3.5 0 1 0 9 4A3.5 3.5 0 1 0 9 11M3 20Q3 14 9 14Q15 14 15 20M16 4.5Q19.5 5 19.5 8Q19.5 11 16 11M21 20Q21 15.5 17.5 14.5',
     pray: 'M12 20Q4 15 4.5 9.5Q5 5 9 5Q11 5 12 7.5Q13 5 15 5Q19.5 5 19.5 9.5Q20 15 12 20Z', grid: 'M4 7H20M4 12H20M4 17H20'
   };
-  var RUN_ICON = { 'attendance.html': 'watch', 'prayer.html': 'heart', 'students.html': 'shoe', 'lessons.html': 'book', 'worship-duty.html': 'flag', 'council.html': 'whistle', 'menu.html': 'cup',
+  var RUN_ICON = { 'pastor.html': 'podium', 'attendance.html': 'watch', 'prayer.html': 'heart', 'students.html': 'shoe', 'lessons.html': 'book', 'worship-duty.html': 'flag', 'council.html': 'whistle', 'menu.html': 'cup',
     'attendance-overview.html': 'oval', 'photos.html': 'camera', 'outings.html': 'map', 'assignments.html': 'table', 'admin.html': 'key' };
   function tabIc(k) { return RUN ? '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + RUN_TAB[k] + '"/></svg>' : ic(k); }
   function menuIc(it) { return RUN ? RunIcons.svg(RUN_ICON[it[0]] || 'flag', 28) : '<span class="r-sq">' + ic(it[2]) + '</span>'; }

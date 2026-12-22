@@ -27,7 +27,7 @@
 - 제외한 고등부 페이지: teachers(셀편성)·relations(관계도)·lineup-*·term3*·survey*·retreat. students.html이 학생 정보 허브 역할.
 
 ## 페이지
-dashboard(Home) · attendance(출석 입력) · attendance-overview(전체 출석·관리 필요 학생) · prayer(학생상황·기도) · students(학생 정보+교적부) · photos · admin(운영진) · council(운영진 포털) · lessons(공과) · worship-duty(예배위원) · outings · menu · assignments(공개 편성표, PIN 없음)
+dashboard(Home) · pastor(목회자, 목사님만) · attendance(출석 입력) · attendance-overview(전체 출석·관리 필요 학생) · prayer(학생상황·기도) · students(학생 정보+교적부) · photos · admin(운영진) · council(운영진 포털) · lessons(공과) · worship-duty(예배위원) · outings · menu · assignments(공개 편성표, PIN 없음)
 
 ## 🔒 교적부(연락처) — vault
 - 연락처·주소·부모 정보는 **절대 repo에 평문으로 넣지 말 것**. `ms_student_vault`에 AES-GCM 암호문만 저장 (salt `nsdhs-ms-vault-2026`, PBKDF2 150k — 고등부와 다른 salt).
@@ -52,3 +52,16 @@ dashboard(Home) · attendance(출석 입력) · attendance-overview(전체 출�
 - 발송은 예약 작업만 아는 열쇠(`ms_push_config.cron_key`)가 있어야 된다. 값은 어디에도 적지 말 것. 시험은 SQL에서 `net.http_post`로 `{"action":"reminder","dry":true,"week":"YYYY-MM-DD"}`(보낼 반만 계산).
 - 켜는 곳: Home 안내 칸(담임만, 닫으면 다시 안 나옴)과 전체 메뉴 아래. 아이폰은 홈 화면 앱에서만 켤 수 있다.
 - 잠시 멈추기: `select cron.alter_job((select jobid from cron.job where jobname='ms-push-attendance-reminder'), active := false);`
+
+## 예배위원 진행 단계 (2026-12-22)
+- 규칙은 `assets/ms-duty.js` 한 곳. worship-duty.html과 Home이 함께 쓴다. 기도 1명·헌금 2명(ROLES).
+- 단계: 부탁(asked_at) → 봉사자 정함(confirmed) → 최종 확인(final_at, final_by) → 알림(told_at). `ms_worship_duty`에 열 4개 추가(마이그레이션 `ms_worship_duty_steps`).
+- 차례: `MS.DUTY.start`(11/1)부터 `MS.CELL_ORDER` 순서로 한 주 한 반. 담당이 바꾸거나 더한 반은 그 주 `class`에 쉼표로 저장.
+- 담당 선생님: `ms-data.js`의 `MS.DUTY.leads`. 이름을 바꾸면 끝. 정하기·최종 확인은 그 주 담임과 담당만 할 수 있다.
+- 달 라인업을 보낸 표시는 id `M2027-01` 같은 행으로 남는다.
+- 자동 알림은 없다. 담당이 카톡 공유로 부탁한다.
+
+## 목회자 화면 (2026-12-22)
+- `pastor.html` + `assets/ms-pastor.js`(계산) + 목사님 Home 요약(`renderPastorSummary`). `position === '목사님'`인 사람만 보이고, 아니면 학생 데이터를 조회하지 않는다.
+- 챙길 아이: 최근 4주 안 긴급 글, 최근 6주 안에서 입력한 주만 세어 2주 이상 이어진 결석, 2주 안 새 메모. 장결·유학은 결석에서 뺀다.
+- 이름 선택 + 접근 코드로 들어오는 구조라 화면을 가리는 수준이다. 연락처·메모는 교적부 코드가 있어야 열린다.

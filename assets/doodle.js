@@ -167,6 +167,7 @@
     camera: b('M5 14L14 14L17 8L29 8L32 14L41 14L41 37L5 37Z', B) + '<circle cx="23" cy="25" r="7.500" fill="#fff" stroke="' + INK + '" stroke-width="2.100"/>',
     map: b('M23 7L41 38L5 38Z', G) + l('M23 7L23 38M16 38L23 22L30 38'),
     table: b('M10 8L36 8L36 40L10 40Z', '#fff') + f('M14 14L31 14L31 19L14 19Z', Y, 0, 0) + l('M15 24L31 24M15 30L31 30M15 35L25 35', 1.8),
+    podium: b('M10 18L36 18L33 40L13 40Z', '#C99A6B') + b('M7 12L39 12L37 19L9 19Z', '#E3BE93') + l('M23 23L23 34M19 27L27 27', 2.2),
     key: b('M8 23a9 9 0 1 0 18 0a9 9 0 1 0-18 0', Y) + l('M26 23L42 23L42 30M35 23L35 28', 2.4) + l('M15 23L16 23', 3)
   };
   window.RunIcons = { svg: function (k, s) { s = (s || 28) + 10; return '<svg class="run-ic" width="' + s + '" height="' + s + '" viewBox="0 0 46 46" aria-hidden="true">' + (I[k] || I.table) + '</svg>'; } };

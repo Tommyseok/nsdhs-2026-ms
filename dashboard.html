@@ -108,6 +108,9 @@
     .h-att, .h-wk { grid-row: 1; } .d-cls { grid-row: 2 / span 3; } .d-sch { grid-row: 2; } .d-bd { grid-row: 3; } .d-lesson { grid-row: 4; } .d-pray { grid-row: 5; }
   }
   [data-theme="run"] .r-top { background: #fff; }
+  .h-duty { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 14px 16px; border-radius: 16px; background: var(--r-card); box-shadow: inset 0 0 0 2px var(--r-accent); color: inherit; text-decoration: none; } .h-duty[hidden] { display: none; } .h-duty::after { content: "›"; margin-left: auto; font-size: 22px; color: var(--r-accent); }
+  @media (max-width: 879px) { .h-duty { margin: 14px 20px 4px; } }
+  .h-duty b { display: block; font-size: 13px; color: var(--r-accent); } .h-duty b + span { display: block; margin-top: 2px; font-size: 15.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
   .h-push { margin: 14px 20px 0; padding: 14px 16px; border-radius: 14px; background: var(--run-sky); } .h-push p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--r-ink2); } .h-push b { display: block; font-size: 14.5px; color: var(--r-ink); }
   .h-push div { display: flex; gap: 8px; margin-top: 10px; } .h-push .r-btn { min-height: 44px; margin: 0; padding: 0 16px; } .h-push .r-btn-soft { background: var(--r-accent); color: #fff; }
 </style>
@@ -148,6 +151,7 @@
       <img src="assets/art/hero.webp" width="1170" height="747" alt="교회 앞에 모인 아이들">
     </div></div>
 
+    <a class="h-duty" id="duty-todo" href="worship-duty.html" hidden><span data-run-ic="flag"></span><span><b>예배위원</b><span id="duty-todo-text"></span></span></a>
     <div class="d-notices" id="notices-area"></div>
 
     <div class="h-grid">
@@ -196,8 +200,10 @@
   </main>
 </div>
 
-<script src="assets/doodle.js?v=1"></script>
-<script src="assets/ms-nav.js?v=2"></script>
+<script src="assets/doodle.js?v=2"></script>
+<script src="assets/ms-nav.js?v=3"></script>
+<script src="assets/ms-duty.js?v=1"></script>
+<script src="assets/ms-pastor.js?v=1"></script>
 <script>
 /* ============================================================
  * 0. 학생 사진 헬퍼 (Supabase Storage, SDK 없이 REST · 표시 전용)
@@ -707,44 +713,19 @@ function renderBirthdays(me) {
   list.innerHTML = itemsHtml + moreBtn;
 }
 
-/* ===== 예배위원 (다음 주 미리보기 — 전체 일정/인원 선택은 worship-duty.html) ===== */
-const DUTY_TERM_START = MS.TERM_START;
-const DUTY_CLASSES = MS.CELL_ORDER;
-function dutyNextWeek() {
-  const d = new Date(); d.setHours(0,0,0,0);
-  const sunday = new Date(d); sunday.setDate(d.getDate() - d.getDay() + 7);
-  const pad = n => String(n).padStart(2,'0');
-  return sunday.getFullYear() + '-' + pad(sunday.getMonth()+1) + '-' + pad(sunday.getDate());
-}
-function dutyClassForWeek(weekDateStr) {
-  const start = new Date(DUTY_TERM_START + 'T00:00:00');
-  const d = new Date(weekDateStr + 'T00:00:00');
-  const diffWeeks = Math.round((d - start) / (7 * 86400000));
-  const len = DUTY_CLASSES.length;
-  const idx = ((diffWeeks % len) + len) % len;
-  return DUTY_CLASSES[idx];
-}
-const DUTY_ROLES = [
-  { label: '예배기도', field: 'prayer_people' },
-  { label: '헌금위원', field: 'offering_people' },
-  { label: '안내위원', field: 'usher_people' },
-];
+/* ===== 예배위원 (다가오는 주일 + 지금 할 일. 규칙은 assets/ms-duty.js) ===== */
 async function loadDutyPreview() {
-  const week = dutyNextWeek();
-  const cls = dutyClassForWeek(week);
-  const md = fmtLessonMD(week);
-  const el = document.getElementById('mini-duty');
-  el.textContent = `${md} ${cls} 차례`;
-
-  let row = null;
+  const week = RunnersDuty.coming(), el = document.getElementById('mini-duty'), me = window.CURRENT_ME || {}, map = {};
   try {
-    const rows = await Hub.select('ms_worship_duty?select=*&week=eq.' + week);
-    row = (rows && rows[0]) || null;
-  } catch (e) { console.warn(e); }
-  const me = window.CURRENT_ME || {};
-  const mine = me.cell && me.cell === cls;
-  el.textContent = `${md} ${cls} · ${row && row.confirmed ? '인원 확정' : '인원 미정'}`;
-  if (mine && !(row && row.confirmed)) { el.textContent = `${md} 우리 반 인원 정하기`; el.classList.add('need'); }
+    const r = await fetch(Hub.REST + '/ms_worship_duty?select=*&active=eq.true', { headers: Hub.H }); if (!r.ok) throw new Error('duty ' + r.status);
+    (await r.json()).forEach(x => { map[x.week] = x; });
+  } catch (e) { console.warn(e); el.textContent = `${RunnersDuty.md(week)} ${RunnersDuty.rule(week)}`; return; } // 못 읽으면 할 일을 띄우지 않는다
+  el.textContent = `${RunnersDuty.classes(week, map[week]).join(', ')} · ${RunnersDuty.status(map[week])[0]}`;
+  // 우리 반 차례와 담당의 할 일은 맨 위에 따로
+  const todo = RunnersDuty.tasks(map, me.name, RunnersDuty.isLead(me)), first = todo.find(t => t.mine) || todo[0], box = document.getElementById('duty-todo');
+  box.hidden = !first; if (!first) return;
+  document.getElementById('duty-todo-text').textContent = first.text + (todo.length > 1 ? ` (외 ${todo.length - 1}가지)` : '');
+  box.href = 'worship-duty.html' + (first.mine ? '?id=' + first.week : '');
 }
 
 /* ===== 공과공부 (이번 주만 미리보기 — 전체 목록/수정은 lessons.html) ===== */
@@ -854,9 +835,64 @@ function renderPrayers() {
 /* ===== 내 반 + 같은 그룹 반 토글 ===== */
 let SELECTED_CELL = null;
 
+/* ===== 목사님 Home 요약 — 계산은 assets/ms-pastor.js, 자세한 내용은 pastor.html =====
+   이 경로에서만 전체 공유 여부와 관계없이 기도 글을 조회한다 (다른 계정의 기존 쿼리는 그대로) */
+let PASTOR_EXTRA = null;
+function pastorRoster() {
+  const r = {};
+  Object.keys(CELL_STUDENTS).forEach(c => (CELL_STUDENTS[c] || []).forEach(s => { r[s.name] = { c, la: JANGGYEOL.has(s.name) || MS.ABROAD.includes(s.name) ? 1 : 0 }; }));
+  return r;
+}
+function renderPastorSummary(me) {
+  const titleEl = document.getElementById('my-class-title');
+  const bodyEl = document.getElementById('my-class-body');
+  titleEl.textContent = '중등부 전체';
+  const tileH = titleEl.closest('.r-tile-h');
+  if (tileH) { const sm = tileH.querySelector('small'); if (sm) sm.textContent = '챙길 아이 · 반별 출석'; const more = tileH.querySelector('.r-more'); if (more) { more.textContent = '목회자 화면'; more.setAttribute('href', 'pastor.html'); } }
+  if (!PASTOR_EXTRA) {
+    bodyEl.innerHTML = '<div class="r-empty">불러오는 중이에요</div>';
+    PASTOR_EXTRA = 'loading';
+    // 출석은 최근 8주만 따로 받는다 (전체 조회는 서버가 1000줄에서 자름)
+    const from = PastorCalc.addDays(PastorCalc.baseSunday(new Date()), -49);
+    Promise.all([
+      Hub.select('ms_prayers?select=student,type,urgent,active,date,text&active=eq.true&urgent=eq.true'),
+      Hub.select('ms_student_notes?select=name,created_at,active&active=eq.true'),
+      Hub.select('ms_attendance?select=cell,week,student,status&week=gte.' + from)
+    ]).then(([prayers, notes, att]) => { PASTOR_EXTRA = { prayers: prayers || [], notes: notes || [], att: att || [] }; renderPastorSummary(me); })
+      .catch(() => { PASTOR_EXTRA = { prayers: [], notes: [], att: [] }; renderPastorSummary(me); });
+    return;
+  }
+  if (PASTOR_EXTRA === 'loading') return;
+  const base = PastorCalc.baseSunday(new Date());
+  const att = {};
+  PASTOR_EXTRA.att.forEach(r => { if (r.status) (att[r.week] = att[r.week] || {})[r.student] = { status: r.status, cell: r.cell }; });
+  const roster = pastorRoster();
+  const care = PastorCalc.careList({ roster, att, prayers: PASTOR_EXTRA.prayers, notes: PASTOR_EXTRA.notes, base });
+  const rows = PastorCalc.cellRows({ roster, att, base, care });
+  const entered = rows.filter(r => r.entered);
+  const present = entered.reduce((a, r) => a + r.present, 0);
+  const totalE = entered.reduce((a, r) => a + r.total, 0);
+  const why = { urgent: ['r-tag-note', '긴급'], absent: ['r-tag-warn', '결석'], new: ['r-tag-ok', '새 소식'] };
+  const sub = c => c.reason === 'absent' ? c.cell + ' · ' + c.weeks + '주째 결석' : c.reason === 'urgent' ? c.cell + ' · ' + (c.text || '긴급 기도') : c.cell + ' · 최근 2주 새 메모';
+  const careHtml = care.length ? care.slice(0, 3).map(c => `
+      <a class="d-pv-kid" href="pastor.html">${facePhoto(c.name)}<span class="t"><b>${escapeHtml(c.name)}</b><span>${escapeHtml(sub(c))}</span></span><span class="r-tag ${why[c.reason][0]}">${why[c.reason][1]}</span></a>`).join('')
+    : '<div class="r-empty" style="text-align:left;padding:4px 0 8px">' + PastorCalc.emptyText(att, base) + '</div>';
+  const rowsHtml = rows.map(r => `
+      <div class="d-pv-row"><span class="c">${escapeHtml(r.cell)}</span><span class="n">${r.entered ? r.present + '/' + r.total : '–'}</span><span class="ab">${escapeHtml(!r.entered ? '아직 입력 전' : (r.absent.length ? '결석 ' + r.absent.join(', ') : '모두 출석'))}</span><span class="r-tag ${r.entered ? 'r-tag-ok' : ''}">${r.entered ? '입력' : '미입력'}</span></div>`).join('');
+  bodyEl.innerHTML = `
+    <div class="d-pv-h"><b>챙길 아이</b><small>${care.length}명</small></div>
+    ${careHtml}
+    ${care.length > 3 ? `<a class="d-pv-more" href="pastor.html">${care.length - 3}명 더 보기</a>` : ''}
+    <div class="d-pv-h" style="margin-top:16px"><b>반별 출석</b><small>${entered.length}/${rows.length}반 입력${entered.length ? ' · ' + present + '/' + totalE + '명' : ''}</small></div>
+    ${rowsHtml}
+    <a class="r-btn r-btn-soft r-btn-block" style="margin-top:14px" href="pastor.html">목회자 화면에서 자세히 보기</a>`;
+}
+
 function renderMyClass(me) {
   const titleEl = document.getElementById('my-class-title');
   const bodyEl = document.getElementById('my-class-body');
+  // 목사님: 반 카드 자리에 중등부 전체 요약 (목회자 화면으로 연결)
+  if (me.position === '목사님') { renderPastorSummary(me); return; }
   // 반 없는 교사: 소속 그룹이 있으면 그 그룹 반들, 목사님·부장 등 관리자는 전체 반, 둘 다 없으면 안내
   const myFam = me.cell ? CELL_FAMILY[me.cell] : MS.familyOfTeacher(me.name);
   const seeAll = !me.cell && !!me.admin;
