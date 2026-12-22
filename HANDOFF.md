@@ -65,3 +65,9 @@ dashboard(Home) · pastor(담당 교역자만) · attendance(출석 입력) · a
 - `pastor.html` + `assets/ms-pastor.js`(계산) + 교역자 Home 요약(`renderPastorSummary`). `MS.isPastor`(position이 목사님·전도사님)인 사람만 보이고, 아니면 학생 데이터를 조회하지 않는다.
 - 챙길 아이: 최근 4주 안 긴급 글, 최근 6주 안에서 입력한 주만 세어 2주 이상 이어진 결석, 2주 안 새 메모. 장결·유학은 결석에서 뺀다.
 - 이름 선택 + 접근 코드로 들어오는 구조라 화면을 가리는 수준이다. 연락처·메모는 교적부 코드가 있어야 열린다.
+
+## 움직이는 그림 (2026-12-22)
+- `assets/art/*-move.webp`(hero·trio·pray·pastor, 16프레임). 멈춘 `*.webp`는 움직임 줄이기를 켠 휴대폰과 첫 화면용이니 지우지 말 것.
+- Home은 멈춘 그림을 먼저 보이고 움직이는 그림을 다 받으면 바꾼다. 나머지는 `<picture>`.
+- 다시 만들기: `project/active/ms-theme/art_move.cjs`(프레임) → `art_move_pack.py`(묶기, Pillow).
+- `Doodle.yard`: 누르면 폴짝(ms-pop), 반 모두 출석하면 차례로 두 번 뛴다(ms-cheer).

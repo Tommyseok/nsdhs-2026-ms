@@ -134,14 +134,15 @@
   var ghost = function (o) { return D.kid(o).replace(/fill="(?!none|#1B1B1D)[^"]+"/g, 'fill="#fff"').replace(/#1B1B1D/g, '#B9BABD').replace(/stroke="#fff"/g, 'stroke="none"'); };
   var ARMS = ['up', 'up', 'wave', 'up', 'wave'], LEGS = ['run', 'jump', 'stand', 'jump', 'run'];
   function yard(el, list, opt) {
-    opt = opt || {}; var n = list.length, W = Math.max(358, n * 71.6), H = opt.grass ? 122 : 100, s = opt.grass ? .66 : .56, was = el._on || {}, now = {};
+    opt = opt || {}; var n = list.length, W = Math.max(358, n * 71.6), H = opt.grass ? 122 : 100, s = opt.grass ? .66 : .56, was = el._on || {}, now = {}, all = n > 0 && list.every(function (k) { return k.on; }) && Object.keys(was).length < n; // 모두 온 순간 차례로 뛴다
     var body = list.map(function (k, i) {
       var x = (i + .5) * W / n, o = Object.assign({}, look(k.name, k.gender), { x: 0, y: 0, s: s });
       if (k.on) { now[k.name] = 1; o.arms = ARMS[i % 5]; o.legs = LEGS[i % 5]; } else { o.arms = 'down'; o.legs = 'stand'; o.face = 'calm'; }
-      return '<g transform="translate(' + x.toFixed(1) + ' ' + (opt.grass ? 27 : 23) + ')"><g' + (k.on && el._on && !was[k.name] ? ' class="ms-pop"' : '') + '>' + (k.on ? D.kid(o) : ghost(o)) + '</g></g>';
+      return '<g transform="translate(' + x.toFixed(1) + ' ' + (opt.grass ? 27 : 23) + ')"><g data-kid' + (all ? ' class="ms-cheer" style="animation-delay:' + (i * .11).toFixed(2) + 's"' : k.on && el._on && !was[k.name] ? ' class="ms-pop"' : '') + '>' + (k.on ? D.kid(o) : ghost(o)) + '</g></g>';
     }).join('');
     el.innerHTML = '<svg class="ms-yard" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + n + '명 중 ' + Object.keys(now).length + '명 출석"><defs>' + D.wob + '</defs><g filter="url(#wob)">' + (opt.grass ? D.grass(W, 92) : '') + body + '</g></svg>';
     el._on = now;
+    el.onclick = function (e) { var g = e.target.closest && e.target.closest('[data-kid]'); if (!g) return; g.removeAttribute('style'); g.setAttribute('class', ''); g.getBoundingClientRect(); g.setAttribute('class', 'ms-pop'); }; // 누르면 폴짝
   }
   D.look = look; D.yard = yard;
 
