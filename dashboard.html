@@ -108,6 +108,8 @@
     .h-att, .h-wk { grid-row: 1; } .d-cls { grid-row: 2 / span 3; } .d-sch { grid-row: 2; } .d-bd { grid-row: 3; } .d-lesson { grid-row: 4; } .d-pray { grid-row: 5; }
   }
   [data-theme="run"] .r-top { background: #fff; }
+  .h-push { margin: 14px 20px 0; padding: 14px 16px; border-radius: 14px; background: var(--run-sky); } .h-push p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--r-ink2); } .h-push b { display: block; font-size: 14.5px; color: var(--r-ink); }
+  .h-push div { display: flex; gap: 8px; margin-top: 10px; } .h-push .r-btn { min-height: 44px; margin: 0; padding: 0 16px; } .h-push .r-btn-soft { background: var(--r-accent); color: #fff; }
 </style>
 </head>
 <body class="r-body">
@@ -149,7 +151,10 @@
     <div class="d-notices" id="notices-area"></div>
 
     <div class="h-grid">
-      <section class="r-tile h-att" id="hero"></section>
+      <div class="h-att">
+        <section class="r-tile" id="hero"></section>
+        <div class="h-push" data-r-push-card hidden></div>
+      </div>
 
       <section class="r-tile h-wk">
         <h2 class="r-tile-h">이번 주</h2>
@@ -192,7 +197,7 @@
 </div>
 
 <script src="assets/doodle.js?v=1"></script>
-<script src="assets/ms-nav.js?v=1"></script>
+<script src="assets/ms-nav.js?v=2"></script>
 <script>
 /* ============================================================
  * 0. 학생 사진 헬퍼 (Supabase Storage, SDK 없이 REST · 표시 전용)

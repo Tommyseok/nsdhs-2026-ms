@@ -45,3 +45,10 @@ dashboard(Home) · attendance(출석 입력) · attendance-overview(전체 출�
 - 앱: `manifest.webmanifest`, `sw.js`(VERSION `littlejesus-v1`), `install.html`, `offline.html`. 공통 파일을 고치면 `?v=`와 sw VERSION을 같이 올린다. 고등부와 주소가 같아서 sw는 `littlejesus-` 저장본만 지운다.
 - 일부러 뺀 고등부 기능: 카카오 로그인·승인, 휴대폰 알림, 목회자 화면, 예배위원 단계, 수련회 배너. **고등부 알림 함수(`functions/v1/push`)를 중등부에서 부르면 고등부 선생님에게 간다. 붙일 때는 중등부용으로 따로 만들 것.**
 - 새해 반 편성: `ms-data.js`만 바꾸면 전 화면에 반영(반·교사·학생·TERM_START).
+
+## 2026-12-22 주일 저녁 출석 알림
+- 매주 일요일 18:00(한국). 그 주 출석이 한 건도 없는 반의, 알림을 켠 담임 선생님에게만 "오늘 출석이 아직 없어요". 같은 주에 두 번 가지 않는다.
+- 서버 함수 `ms-push`(소스 `../project/active/ms-push/index.ts`), 테이블 `ms_push_subscriptions`·`ms_push_config`·`ms_push_log`, 예약 작업 `ms-push-attendance-reminder`. 고등부 `push`와 모두 따로다.
+- 발송은 예약 작업만 아는 열쇠(`ms_push_config.cron_key`)가 있어야 된다. 값은 어디에도 적지 말 것. 시험은 SQL에서 `net.http_post`로 `{"action":"reminder","dry":true,"week":"YYYY-MM-DD"}`(보낼 반만 계산).
+- 켜는 곳: Home 안내 칸(담임만, 닫으면 다시 안 나옴)과 전체 메뉴 아래. 아이폰은 홈 화면 앱에서만 켤 수 있다.
+- 잠시 멈추기: `select cron.alter_job((select jobid from cron.job where jobname='ms-push-attendance-reminder'), active := false);`

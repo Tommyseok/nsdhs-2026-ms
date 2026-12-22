@@ -156,12 +156,16 @@
         groups +
         ((u || !STANDALONE) ? '<div class="r-sheet-foot r-sheet-foot-wrap">' +
           (STANDALONE ? '' : '<a class="r-btn r-btn-soft r-btn-block" href="' + BASE + 'install.html">' + ic('phone', 18) + '홈 화면에 앱 추가</a>') +
+          (u && myCell() && state.push === 'ios' ? '<a class="r-btn r-btn-soft r-btn-block" href="' + BASE + 'install.html">' + ic('bell', 18) + PUSH_LABEL.ios + '</a>' : '') +
+          (u && myCell() && state.push && state.push !== 'na' && state.push !== 'ios' ? '<button type="button" class="r-btn r-btn-soft r-btn-block" data-r-push' + (state.push === 'busy' || state.push === 'denied' ? ' disabled' : '') + '>' + ic('bell', 18) + PUSH_LABEL[state.push] + '</button>' : '') +
+          (u && myCell() && state.pushMsg ? '<p class="r-push-msg">' + state.pushMsg + '</p>' : '') +
           (u ? '<button type="button" class="r-btn r-btn-ghost r-btn-block" data-r-logout>' + ic('logout', 18) + '로그아웃</button>' : '') +
           '</div>' : '') +
       '</div>';
 
     m.innerHTML = top + tabs + sheet;
     document.body.classList.add('r-body', 'r-has-tabs');
+    pushCard();
   }
 
   function open() { document.documentElement.classList.add('r-sheet-open'); }
@@ -175,6 +179,8 @@
     var t = e.target.closest ? e.target : null; if (!t) return;
     if (t.closest('[data-r-open]')) { e.preventDefault(); open(); }
     else if (t.closest('[data-r-close]')) { e.preventDefault(); close(); }
+    else if (t.closest('[data-r-push-x]')) { try { localStorage.setItem('push_card_x', '1'); } catch (x) {} pushCard(); }
+    else if (t.closest('[data-r-push]')) { e.preventDefault(); togglePush(); }
     else if (t.closest('[data-r-logout]')) { e.preventDefault(); if (window.RunnersNav.onLogout) window.RunnersNav.onLogout(); else logout(); close(); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
@@ -238,9 +244,80 @@
       .catch(function () {});
   }
 
+  /* ---------- 휴대폰 알림 (Supabase 함수 ms-push. 고등부 함수 push와 섞지 말 것) ---------- */
+  var PUSH_FN = 'https://hycwzggbgnimuuhporwf.supabase.co/functions/v1/ms-push';
+  var PUSH_LABEL = { off: '주일 저녁 출석 알림 받기', on: '출석 알림 끄기', busy: '설정하는 중…', denied: '알림이 차단됨 (휴대폰 설정에서 허용)', na: '', ios: '출석 알림은 홈 화면 앱에서 켤 수 있어요' };
+  var PUSH_OK = ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window) && !!BASE;
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  state.push = PUSH_OK ? 'off' : (IOS && !STANDALONE ? 'ios' : 'na');
+  state.pushMsg = '';
+  function pushCall(body) {
+    return fetch(PUSH_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || r.status); return d; }); });
+  }
+  function b64key(s) {
+    var p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    return a;
+  }
+  // 알림은 주일 저녁 출석 알림뿐이라 담임 반이 있는 선생님에게만 보인다
+  function myCell() {
+    var n = state.user && state.user.name; if (!n || typeof MS === 'undefined') return null;
+    var t = MS.TEACHERS.find(function (x) { return x.name === n; }); return (t && t.cell) || null;
+  }
+  function saveSub(sub) {
+    var cell = myCell();
+    try { localStorage.setItem('push_sync', new Date().toDateString()); } catch (e) {}
+    return pushCall({ action: 'subscribe', subscription: sub.toJSON(), teacher: state.user ? state.user.name : null, cell: cell });
+  }
+  function pushState() {
+    if (!PUSH_OK) return;
+    if (Notification.permission === 'denied') { state.push = 'denied'; render(); return; }
+    navigator.serviceWorker.getRegistration(BASE).then(function (reg) { return reg && reg.pushManager.getSubscription(); }).then(function (sub) {
+      state.push = sub ? 'on' : 'off'; render();
+      // 하루 한 번 이름·반 정보를 최신으로 맞춘다 (반이 바뀌거나 다른 선생님으로 들어온 경우)
+      var synced = ''; try { synced = localStorage.getItem('push_sync') || ''; } catch (e) {}
+      if (sub && state.user && synced !== new Date().toDateString()) saveSub(sub).catch(function () {});
+    }).catch(function () {});
+  }
+  function togglePush() {
+    if (!PUSH_OK || state.push === 'busy') return;
+    var was = state.push; state.push = 'busy'; state.pushMsg = ''; render();
+    navigator.serviceWorker.register(BASE + 'sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (was === 'on' && sub) {
+          var ep = sub.endpoint;
+          return sub.unsubscribe().then(function () { return pushCall({ action: 'unsubscribe', endpoint: ep }); }).then(function () { state.push = 'off'; });
+        }
+        return Notification.requestPermission().then(function (perm) {
+          if (perm !== 'granted') { state.push = perm === 'denied' ? 'denied' : 'off'; return; }
+          return pushCall({ action: 'key' }).then(function (d) {
+            return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64key(d.key) });
+          }).then(function (s) {
+            return saveSub(s).then(function () { state.push = 'on'; state.pushMsg = '알림을 켰어요. 시험 알림이 곧 와요.'; return pushCall({ action: 'test', endpoint: s.endpoint }).catch(function () {}); });
+          });
+        });
+      });
+    }).catch(function () {
+      state.push = was === 'busy' ? 'off' : was;
+      state.pushMsg = '알림을 켜지 못했어요. 홈 화면에 추가한 앱에서 다시 눌러 주세요.';
+    }).then(render);
+  }
+
+  /* Home 안내 칸 [data-r-push-card]: 아직 알림을 켜지 않은 담임 선생님에게만. '닫기'를 누르면 다시 나오지 않는다 */
+  function pushCard() {
+    var el = document.querySelector('[data-r-push-card]'); if (!el) return;
+    var hid = ''; try { hid = localStorage.getItem('push_card_x') || ''; } catch (e) {}
+    var ok = myCell() && !hid && (state.push === 'off' || state.push === 'busy' || state.push === 'ios' || (state.push === 'on' && state.pushMsg));
+    el.hidden = !ok; if (!ok) { el.innerHTML = ''; return; }
+    var done = state.push === 'on';
+    el.innerHTML = '<p><b>' + (done ? '출석 알림을 켰어요' : '출석 알림') + '</b>' + (done ? '시험 알림이 곧 와요.' : '주일 저녁 6시에 우리 반 출석이 비어 있으면 휴대폰으로 알려 드려요.' + (state.push === 'ios' ? ' 아이폰은 홈 화면에 앱을 추가한 뒤 켤 수 있어요.' : '')) + (!done && state.pushMsg ? '<br>' + state.pushMsg : '') + '</p>' +
+      (done ? '' : '<div>' + (state.push === 'ios' ? '<a class="r-btn r-btn-soft" href="' + BASE + 'install.html">앱 추가 방법</a>' : '<button type="button" class="r-btn r-btn-soft" data-r-push' + (state.push === 'busy' ? ' disabled' : '') + '>' + (state.push === 'busy' ? '켜는 중…' : '알림 받기') + '</button>') + '<button type="button" class="r-btn r-btn-ghost" data-r-push-x>닫기</button></div>');
+  }
+
   window.RunnersNav = {
     isPastor: isPastor,
-    setUser: function (u) { state.user = u ? { name: u.name || '', admin: !!u.admin } : null; render(); },
+    setUser: function (u) { state.user = u ? { name: u.name || '', admin: !!u.admin } : null; render(); if (state.user) pushState(); },
     open: open, close: close, icon: ic, base: BASE, onLogout: null
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
