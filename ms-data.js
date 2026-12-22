@@ -16,7 +16,7 @@
 })();
 
 const MS = {
-  SITE_NAME: '내수동 작은예수 2026',
+  SITE_NAME: '내수동 작은예수',
   SHORT_NAME: '작은예수 2026',
   PIN: 'ms2026@jesus',
   TERM_START: '2026-11-01', // 시스템 도입 주일 — 출석률·예배위원 순환 기준
@@ -111,8 +111,7 @@ MS.ALL_STUDENTS = Object.values(MS.CELL_STUDENTS).flat().concat(MS.UNASSIGNED);
 MS.familyOfTeacher = name => { const t = MS.TEACHERS.find(x => x.name === name); return t ? (t.family || (t.cell ? MS.CELL_FAMILY[t.cell] : null)) : null; };
 // 장결·유학 배지 (공개용 편성표에는 쓰지 말 것)
 MS.specialTag = function (name) {
-  const st = 'display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:middle;';
-  if (MS.JANGGYEOL.includes(name)) return '<span title="장기결석(장결) 케어 대상" style="' + st + 'background:#fce7f3;color:#9d174d">🤍 장결</span>';
-  if (MS.ABROAD.includes(name)) return '<span title="유학 중" style="' + st + 'background:#e0f2fe;color:#075985">✈️ 유학</span>';
+  if (MS.JANGGYEOL.includes(name)) return '<span class="r-tag r-tag-note" title="장기결석(장결) 케어 대상">장결</span>';
+  if (MS.ABROAD.includes(name)) return '<span class="r-tag" title="유학 중">유학</span>';
   return '';
 };

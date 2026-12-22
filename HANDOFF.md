@@ -1,12 +1,12 @@
 # 내수동 작은예수(중등부) 2026 시스템 — 핸드오프
 
-> 새 Claude 세션에서 이어 작업할 때 가장 먼저 읽을 문서. 마지막 업데이트: 2026-11-01 (최초 구축)
+> 새 Claude 세션에서 이어 작업할 때 가장 먼저 읽을 문서. 마지막 업데이트: 2026-11-01 (최초 구축) · 2026-12-22 새 테마
 > 고등부 시스템(`../publish/`, repo Tommyseok/nsdhs-2026-h1)을 같은 기능·수준으로 복제한 중등부 버전. 고등부 HANDOFF.md에 각 페이지 상세 동작이 있음.
 
 ## 핵심
 | 항목 | 값 |
 |---|---|
-| 로컬 폴더 | `C:\Users\MADUP\Desktop\Claude_Projects\Personal_2\Runners\publish-ms\` |
+| 로컬 폴더 | `/Users/madup/Work/Claude_Projects/Personal_2/Runners/publish-ms/` |
 | 브랜딩 | "내수동 작은예수 2026" / 짧게 "작은예수 2026" · 로고 `logo.svg`(보라 십자가) · 홈화면 아이콘 녹색 "작은예수" |
 | PIN | `ms2026@jesus` — `ms-data.js`의 `MS.PIN` + 각 페이지 `PRIVATE_KEY`/nav `KEY` 치환 |
 | Supabase | 고등부와 같은 프로젝트 `hycwzggbgnimuuhporwf`(Pro 플랜). 테이블은 모두 `ms_` 접두(17개), 버킷 `ms-student-photos`·`ms-outing-photos`·`ms-lesson-files`. 정책은 고등부와 동일(anon SEL/INS/UPD, DELETE 미허용) |
@@ -37,3 +37,11 @@ dashboard(Home) · attendance(출석 입력) · attendance-overview(전체 출�
 - 배포 완료: repo Tommyseok/nsdhs-2026-ms → https://tommyseok.github.io/nsdhs-2026-ms/ (push는 Tommyseok 계정, 고등부와 동일 절차)
 - 공과 제목·내용은 DB가 비어 있어 관리자가 처음 입력해야 Home 카드에 보임 (lessons.html 편집 화면에 제목 입력칸 추가됨).
 - 고등부 attendance-overview.html `recentWeeks()`의 `toISOString()` 날짜 밀림 버그는 중등부에서만 수정됨 (고등부는 미수정).
+
+## 2026-12-22 새 테마(낙서 그림)
+- 화면 틀은 고등부 새 디자인(12/22)을 옮겨 오고, 명단·권한은 `ms-data.js` 그대로. 고등부 커밋과 중등부 수정을 3-way 병합해서 만들었다(기준 9c7f706).
+- 공통 파일: `assets/ms.css`(기본) → `assets/ms-theme.css`(색·손글씨 제목, 색은 맨 위 변수) → 페이지 `<style>` → `assets/ms-pages.css`. 메뉴는 `assets/ms-nav.js` 한 곳(페이지마다 복사하던 옛 메뉴 없음).
+- `assets/doodle.js`: 직접 그린 그림. `Doodle.look(이름)` 학생마다 정해진 캐릭터, `Doodle.yard(칸, 목록)` 출석하면 색칠, `RunFaces.by` 사진 없는 학생 얼굴, `RunIcons.svg` 메뉴 그림. 큰 그림은 `assets/art/*.webp`.
+- 앱: `manifest.webmanifest`, `sw.js`(VERSION `littlejesus-v1`), `install.html`, `offline.html`. 공통 파일을 고치면 `?v=`와 sw VERSION을 같이 올린다. 고등부와 주소가 같아서 sw는 `littlejesus-` 저장본만 지운다.
+- 일부러 뺀 고등부 기능: 카카오 로그인·승인, 휴대폰 알림, 목회자 화면, 예배위원 단계, 수련회 배너. **고등부 알림 함수(`functions/v1/push`)를 중등부에서 부르면 고등부 선생님에게 간다. 붙일 때는 중등부용으로 따로 만들 것.**
+- 새해 반 편성: `ms-data.js`만 바꾸면 전 화면에 반영(반·교사·학생·TERM_START).
