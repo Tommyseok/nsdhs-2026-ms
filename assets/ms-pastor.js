@@ -59,6 +59,13 @@
       urgent.push({ name: name, cell: roster[name].c, reason: 'urgent', text: latest[name].text || '' });
     });
 
+    var last = {}, worry = [];
+    (o.looks || []).forEach(function (n) { if (n && n.student && n.look && roster[n.student] && n.week >= newFrom && n.week <= addDays(base, 6) && (!last[n.student] || n.week > last[n.student])) last[n.student] = n.week; });
+    (o.looks || []).forEach(function (n) {
+      if (!n || n.look !== 'worry' || last[n.student] !== n.week || seen[n.student]) return;
+      seen[n.student] = 1; worry.push({ name: n.student, cell: roster[n.student].c, reason: 'worry', text: n.body || '' });
+    });
+
     Object.keys(roster).forEach(function (name) {
       if (seen[name] || roster[name].la) return;
       var w = absentStreak(att, name, weeks6);
@@ -73,10 +80,10 @@
       fresh.push({ name: n.name, cell: roster[n.name].c, reason: 'new' });
     });
 
-    urgent.sort(byCell);
+    urgent.sort(byCell); worry.sort(byCell);
     absent.sort(function (a, b) { return b.weeks - a.weeks || byCell(a, b); });
     fresh.sort(byCell);
-    return urgent.concat(absent, fresh);
+    return urgent.concat(worry, absent, fresh);
   }
 
   function cellRows(o) {

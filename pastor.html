@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="ms-data.js"></script>
-<script src="assets/ms-look.js?v=3"></script>
+<script src="assets/ms-look.js?v=4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
@@ -104,9 +104,10 @@
 <div class="p-sheet-bg" data-p-close></div>
 <div class="p-sheet" role="dialog" aria-modal="true" aria-label="아이 상세" id="p-sheet"></div>
 
-<script src="assets/ms-pastor.js?v=2"></script>
+<script src="assets/ms-pastor.js?v=3"></script>
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=12"></script>
+<script src="assets/ms-nav.js?v=13"></script>
+<script src="assets/ms-auth.js?v=4"></script>
 <script>
 const PRIVATE_KEY = 'ms2026@jesus';
 
@@ -167,7 +168,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ 
 function md(s) { const p = s.split('-'); return (+p[1]) + '월 ' + (+p[2]) + '일'; }
 async function get(path) { const r = await fetch(REST + '/' + path, { headers: H }); if (!r.ok) throw new Error(path.split('?')[0] + ' ' + r.status); return r.json(); }
 
-let ME = null, BASE = '', ATT = {}, PRAYERS = [], NOTES = [], CARE = [], ROWS = [];
+let ME = null, BASE = '', ATT = {}, PRAYERS = [], NOTES = [], LOOKS = [], LOOKERR = false, CARE = [], ROWS = [];
 
 function boot() {
   const pin = localStorage.getItem('access_pin');
@@ -189,15 +190,17 @@ function boot() {
 async function load() {
   const from = PastorCalc.addDays(BASE, -49);
   try {
-    const [att, prayers, notes] = await Promise.all([
+    const [att, prayers, notes, looks] = await Promise.all([
       get(`ms_attendance?select=cell,week,student,status&week=gte.${from}`),
       get('ms_prayers?select=id,date,type,student,cell,teacher,text,share,urgent,active&active=eq.true&or=(type.is.null,type.neq.teacher)&order=date.desc'),
-      get('ms_student_notes?select=id,name,author,created_at,cipher,iv,active&active=eq.true&order=created_at.desc')
+      get('ms_student_notes?select=id,name,author,created_at,cipher,iv,active&active=eq.true&order=created_at.desc'),
+      // 카카오로 로그인한 분에게만 아이들 이야기가 온다
+      MsAuth.who().then(m => m ? MsAuth.rpc('ms_notes', { since: from }) : []).then(l => { LOOKERR = false; return l.filter(n => n.student); }, e => { console.warn(e); LOOKERR = true; return []; })
     ]);
     ATT = {};
     att.forEach(r => { if (r.status) (ATT[r.week] = ATT[r.week] || {})[r.student] = { status: r.status, cell: r.cell }; });
-    PRAYERS = prayers; NOTES = notes;
-    CARE = PastorCalc.careList({ roster: PastorCalc.careRoster(STUDENTS), att: ATT, prayers: PRAYERS, notes: NOTES, base: BASE });
+    PRAYERS = prayers; NOTES = notes; LOOKS = looks;
+    CARE = PastorCalc.careList({ roster: PastorCalc.careRoster(STUDENTS), att: ATT, prayers: PRAYERS, notes: NOTES, looks: LOOKS, base: BASE });
     ROWS = PastorCalc.cellRows({ roster: STUDENTS, att: ATT, base: BASE, care: CARE });
     render();
   } catch (e) {
@@ -209,9 +212,11 @@ async function load() {
 function careSub(c) {
   if (c.reason === 'absent') return c.cell + ' · ' + c.weeks + '주째 결석';
   if (c.reason === 'urgent') return c.cell + ' · ' + (c.text || '긴급 기도');
+  if (c.reason === 'worry') return c.cell + (c.text ? ' · ' + c.text : '');
   return c.cell + ' · 최근 2주 새 메모';
 }
-const WHY = { urgent: ['w-urgent', '긴급'], absent: ['w-absent', '결석'], new: ['w-new', '새 소식'] };
+const LOOK = { well: '괜찮아 보여요', tired: '힘들어 보여요', worry: '걱정돼요', sick: '아팠어요', busy: '일정이 있었어요', silent: '연락이 안 됐어요' };
+const WHY = { urgent: ['w-urgent', '긴급'], worry: ['w-urgent', '걱정돼요'], absent: ['w-absent', '결석'], new: ['w-new', '새 소식'] };
 let PICS = new Map();
 const PIC_BASE = REST.replace('/rest/v1', '/storage/v1');
 const slugOf = name => [...new TextEncoder().encode(name)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -268,7 +273,7 @@ function render() {
       <div><b>${la}</b><span>장결</span></div>
     </div>
     <section class="r-tile p-card">
-      <h2 class="r-tile-h">챙길 아이<small>긴급 · 결석 · 새 소식</small></h2>
+      <h2 class="r-tile-h">챙길 아이<small>걱정돼요 · 결석 · 새 소식</small></h2>${LOOKERR ? '<p class="p-legend" role="status">선생님들이 고른 상태를 불러오지 못했어요. 다시 열어 주세요.</p>' : ''}
       <div>${careHtml}</div>
     </section>
     <section class="r-tile p-card">
@@ -291,8 +296,10 @@ function openKid(name) {
     return `<i class="${k}" title="${esc(md(w))}"></i>`;
   }).join('');
   const ps = PRAYERS.filter(p => p.student === name);
+  const ls = LOOKS.filter(n => n.student === name && (n.look || n.body)).sort((a, b) => a.week < b.week ? 1 : -1);
+  const lsHtml = ls.map(n => `<div class="p-note"><small>${esc(md(n.week))} · ${esc(n.by)}${n.look ? ` <span class="r-tag${n.look === 'worry' ? ' r-tag-note' : ''}">${esc(LOOK[n.look] || '')}</span>` : ''}</small>${esc(n.body || '')}</div>`).join('');
   const psHtml = ps.length ? ps.map(p => `<div class="p-note"><small>${esc(p.date || '')} · ${esc(p.teacher || '')}${p.urgent ? ' <span class="r-tag r-tag-note">긴급</span>' : ''}${p.share ? '' : ' <span class="r-tag">전체 공유 안 함</span>'}</small>${esc(p.text || '')}</div>`).join('')
-    : '<div class="r-empty" style="text-align:left;padding:4px 0">기록이 없어요.</div>';
+    : ls.length ? '' : '<div class="r-empty" style="text-align:left;padding:4px 0">기록이 없어요.</div>';
   const sheet = document.getElementById('p-sheet');
   sheet.innerHTML = `
     <div class="p-grip"></div>
@@ -302,7 +309,7 @@ function openKid(name) {
     <div class="p-h3">최근 8주 출석</div>
     <div class="p-wk">${boxes}</div>
     <div class="p-legend">초록 출석 · 테두리 초록 부분 · 빨강 결석 · 회색 기록 없음</div>
-    <div class="p-h3">학생상황·기도</div>${psHtml}
+    <div class="p-h3">학생상황·기도</div>${lsHtml}${psHtml}
     <div class="p-h3">상세 메모 · 연락처</div><div id="p-vault"></div>`;
   document.body.classList.add('p-sheet-open');
   sheet.scrollTop = 0;
