@@ -64,7 +64,7 @@
   .h-nt { padding: 13px 0; border-bottom: 1px solid var(--r-line); font-size: 15px; line-height: 1.5; } .h-nt b { color: var(--r-accent-ink); } .h-nt p { margin: 2px 0 0; white-space: pre-wrap; color: var(--r-ink2); font-size: 14.5px; }
   .h-push { margin: 22px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--run-sky); } .h-push[hidden], .k-go[hidden] { display: none; } .h-push p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--r-ink2); } .h-push b { display: block; font-size: 15px; color: var(--r-ink); } .h-push div { display: flex; gap: 8px; margin-top: 10px; } .h-push .r-btn { min-height: 44px; margin: 0; padding: 0 16px; } .h-push .r-btn-soft { background: var(--r-accent); color: #fff; }
   .k-go { display: block; margin-top: 22px; padding: 14px 16px; border-radius: 14px; background: #FEE500; color: rgba(0,0,0,.85); font-size: 14.5px; line-height: 1.5; text-decoration: none; word-break: keep-all; } .k-go b { display: block; font-size: 16px; }
-  .cell-tabs:empty { display: none; }
+  .cell-tabs:empty { display: none; } .px { margin: 8px 0 0; font-size: 14.5px; color: var(--r-muted); word-break: keep-all; } #summary .px { flex-basis: 100%; margin: -4px 0 0; }
   .cell-more { margin: 22px 0 0; } .cell-more select { width: 100%; height: 48px; padding: 0 14px; border: 0; border-radius: 13px; background: var(--r-sunken); color: var(--r-ink); font: inherit; font-size: 15px; }
   .all-h { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0 12px; } .all-h b { font-size: 17px; } .all-h span { font-size: 14px; color: var(--r-muted); }
   .all-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .all-g button { min-height: 66px; padding: 9px 12px; border: 0; border-radius: 14px; background: var(--r-sunken); color: var(--r-ink); font: inherit; text-align: left; cursor: pointer; } .all-g b { display: block; font-size: 16px; } .all-g small { font-size: 13px; color: var(--r-muted); } .all-g .ok { background: var(--r-accent-soft); } .all-g .ok small { color: var(--r-accent-ink); font-weight: 600; } .all-g button:focus-visible, .back:focus-visible { outline: 3px solid var(--r-ink); outline-offset: 2px; }
@@ -316,8 +316,8 @@ const PRIVATE_KEY = 'ms2026@jesus';
 /* =========================================================
  * 데이터 — 선생님, 반, 학생 (ms-data.js 단일 원본에서 파생)
  * ========================================================= */
-// 출석 입력: 담당 반 교사(본인 반 + 같은 그룹 반) + 교역자·부장·총무(반 없어도 전체 반 입력)
-const ALL_ACCESS = new Set(MS.TEACHERS.filter(t => MS.isPastor(t) || ['부장', '총무'].includes(t.position)).map(t => t.name));
+// 출석과 상태는 모든 선생님이 어느 반이나 적을 수 있다
+const ALL_ACCESS = new Set(MS.TEACHERS.filter(t => t.position !== '시스템 관리').map(t => t.name));
 const TEACHERS = MS.TEACHERS;
 function homeCell() { return MY && (MY.cell || MS.CELL_ORDER[0]); } // 반이 없는 분은 전체 출석을 본다. 적는 것은 ALL_ACCESS만
 
@@ -354,7 +354,7 @@ function historicalRec(name, week) {
  * 상태
  * ========================================================= */
 let MY = null;          // 본인 선생님 객체
-let SELECTED_CELL = null; // 현재 선택된 반 (본인 반 + 같은 그룹 반 입력 가능)
+let SELECTED_CELL = null; // 현재 선택된 반 (다른 반은 출석과 상태만 대신 적는다)
 let CURRENT_WEEK = null; // 'YYYY-MM-DD' 그 주의 일요일
 let ATTENDANCE = {};    // { 'YYYY-MM-DD': { '학생명': {status, note} } }
 
@@ -450,10 +450,10 @@ function put(week, name, rec) { (ATTENDANCE[week] = ATTENDANCE[week] || {})[name
 function setStatus(name, status) {
   const now = shownRec(name);
   if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
-  if (now.status === status && !FULL && OPEN !== name && (can() || status === 'absent')) return openKid(name); // 접힌 학생은 펼치기만 한다
+  if (now.status === status && !FULL && OPEN !== name && (canLook() || status === 'absent')) return openKid(name); // 접힌 학생은 펼치기만 한다
   const next = now.status === status ? '' : status; const old = OPEN; OPEN = next && !FULL ? name : ''; EDIT = ''; if (old && old !== name) paintStudent(old);
   save(name, next, now.note);
-  if (can() && kidOf(name).look && !kinds(next).includes(kidOf(name).look)) keepKid(name, { look: '' }); // 출석과 맞지 않는 상태는 지운다
+  if (canLook() && kidOf(name).look && !kinds(next).includes(kidOf(name).look)) keepKid(name, { look: '' }); // 출석과 맞지 않는 상태는 지운다
 }
 async function save(name, status, note, said) {
   const week = CURRENT_WEEK, key = week + '|' + name, was = Object.assign({ status: '', note: '' }, (ATTENDANCE[week] || {})[name]), rec = { cell: STUDENT_TO_CELL[name] || '', status: status, note: note || '', teacher: MY ? MY.name : '' };
@@ -523,6 +523,9 @@ let ME = null, KID = {}, OTH = {};
 const KQ = {}, DRAFT = {}, LOOK = { well: '괜찮아 보여요', tired: '힘들어 보여요', worry: '걱정돼요', sick: '아팠어요', busy: '일정이 있었어요', silent: '연락이 안 됐어요' };
 let OPEN = '', FAM = true;
 const can = () => !!ME && CURRENT_WEEK >= MS.TERM_START && (ME.all || (!!ME.cell && CELL_FAMILY_MAP[SELECTED_CELL] === ME.fam));
+const canLook = () => can() || (!!ME && CURRENT_WEEK >= MS.TERM_START && !!ME.team); // 다른 반은 상태까지만
+const mainOf = c => (MS.TEACHERS.find(t => t.cell === c) || {}).name;
+const proxyOf = name => { const r = (ATTENDANCE[CURRENT_WEEK] || {})[name]; return r && r.status && CURRENT_WEEK >= MS.TERM_START && r.teacher && r.teacher !== mainOf(STUDENT_TO_CELL[name]) && ALL_ACCESS.has(r.teacher) ? r.teacher : ''; }; // 담임이 아닌 분이 적었으면 그 이름
 const kinds = st => st === 'absent' ? ['sick', 'busy', 'silent'] : st ? ['well', 'tired', 'worry'] : [];
 const kidOf = name => KID[CURRENT_WEEK + '|' + name] = KID[CURRENT_WEEK + '|' + name] || { look: '', body: '', fam: true };
 const teamName = c => { const [g, n] = c.replace('반', '').split('-').map(Number); return g + '학년 ' + (g === 1 ? '' : g === 2 ? (n <= 5 ? '1~5반 ' : '6~10반 ') : n <= 3 ? '1~3반 ' : '4~8반 '); };
@@ -537,14 +540,14 @@ const moodPic = (name, v) => { const D = Doodle, INK = D.INK, dot = { well: '#DD
   return `<svg viewBox="-54 -54 108 108" aria-hidden="true"><circle r="54" fill="${dot}"/><g transform="translate(0 ${v === 'sick' ? 6 : v === 'busy' || v === 'silent' ? 0 : 4}) scale(1.08)">${sad}${more}</g></svg>`; };
 // 한 학생에게 적는 것들. 줄 밑에 펼칠 때와 전체 화면에서 함께 쓴다
 function kidParts(name) {
-  const rec = shownRec(name), E = escapeHtml, ok = can(), st = rec.status, came = st === 'full' || st === 'partial', k = kidOf(name), key = CURRENT_WEEK + '|' + name, text = ok ? k.body : rec.note;
+  const rec = shownRec(name), E = escapeHtml, ok = can(), lk = canLook(), far = !!MY && SELECTED_CELL !== MY.cell && !ok, st = rec.status, came = st === 'full' || st === 'partial', k = kidOf(name), key = CURRENT_WEEK + '|' + name, text = ok ? k.body : rec.note;
   const mark = `<div class="at-s${st ? '' : ' new'}" role="group" aria-label="${E(name)} 출석">${[['full', came, '만났어요'], ['absent', st === 'absent', '못 만났어요']].map(([v, on, t]) => `<button type="button" data-st="${v}" aria-pressed="${on}">${t}</button>`).join('')}</div>`;
-  const looks = !st || (!ok && came) ? '' : `<div class="kl-w kl-m" role="group" aria-label="${E(name)} ${came ? '상태' : '못 온 이유'}">${kinds(st).map(v => ok ? `<button type="button" data-look="${v}" aria-pressed="${k.look === v}">${moodPic(name, v)}<span>${LOOK[v]}</span></button>` : `<button type="button" data-note="${LOOK[v]}" aria-pressed="${rec.note === LOOK[v]}">${moodPic(name, v)}<span>${LOOK[v]}</span></button>`).join('')}</div>`;
-  const ask = came ? '어때 보였나요?' : '왜 못 왔는지 아시면 눌러 주세요', hint = !ok ? '다른 이유가 있으면 적어 주세요.' : (st === 'absent' ? '들은 소식이나 기도제목이 있으시면' : '오늘 나눈 이야기나 기도제목이 있으시면') + '<br>편하게 들려주세요. 안 적으셔도 돼요.', end = '<div><button type="button" class="wr-c" data-x>취소</button><button type="button" class="wr-s" data-ok>저장</button></div>';
-  const story = !ok && st !== 'absent' ? '' : EDIT !== name ? (text ? `<button type="button" class="kl-a on" data-memo>${PEN}<span>${E(text)}</span></button>` : `<button type="button" class="kl-a" data-memo><i>${PEN}</i><span><b>${ok ? '이야기 적기' : '이유 적기'}</b>${hint}</span></button>`)
+  const looks = !st || (!lk && came) ? '' : `<div class="kl-w kl-m" role="group" aria-label="${E(name)} ${came ? '상태' : '못 온 이유'}">${kinds(st).map(v => lk ? `<button type="button" data-look="${v}" aria-pressed="${k.look === v}">${moodPic(name, v)}<span>${LOOK[v]}</span></button>` : `<button type="button" data-note="${LOOK[v]}" aria-pressed="${rec.note === LOOK[v]}">${moodPic(name, v)}<span>${LOOK[v]}</span></button>`).join('')}</div>`;
+  const ask = came ? '어때 보였나요?' : '왜 못 왔는지 아시면 눌러 주세요', hint = !ok ? '다른 이유가 있으면 적어 주세요.' : (st === 'absent' ? '들은 소식이나 기도제목이 있으시면' : '오늘 나눈 이야기나 기도제목이 있으시면') + '<br>편하게 들려주세요. 필수는 아니에요.', end = '<div><button type="button" class="wr-c" data-x>취소</button><button type="button" class="wr-s" data-ok>저장</button></div>';
+  const story = far || (!ok && st !== 'absent') ? '' : EDIT !== name ? (text ? `<button type="button" class="kl-a on" data-memo>${PEN}<span>${E(text)}</span></button>` : `<button type="button" class="kl-a" data-memo><i>${PEN}</i><span><b>${ok ? '이야기 적기' : '이유 적기'}</b>${hint}</span></button>`)
     : `<div class="wr"><textarea maxlength="${ok ? 1000 : 200}" aria-label="${E(name)} ${ok ? '이야기' : '못 온 이유'}" placeholder="${ok ? '학교, 가정, 건강, 기도제목 등&#10;요즘 상황을 적어 주세요' : '예: 가족 여행'}">${E(DRAFT[key] ?? text)}</textarea>${ok ? `<h4>어디까지 함께 볼까요?</h4><div class="wr-g" role="group" aria-label="어디까지 함께 볼까요"><button type="button" data-fam="1" aria-pressed="${FAM}">우리 팀 선생님까지</button><button type="button" data-fam="0" aria-pressed="${!FAM}">전도사님·부장님만</button></div><p role="status">${seeText(FAM)}</p>` : ''}<div class="wr-f">${end}</div></div>`;
   const said = (ok && rec.note ? `<p class="at-t"><span>${E(rec.note)}</span></p>` : '') + (ok ? (OTH[key] || []).map(n => `<p class="at-o"><b>${E(call(n.by))}</b> ${E([LOOK[n.look], n.body].filter(Boolean).join('. '))}</p>`).join('') : '');
-  return { st, came, ok, k, text, mark, looks, ask, story, said };
+  return { st, came, ok: lk, k, text: far ? '' : text, mark, looks, ask, story, said };
 }
 let SHOWN = '', FULL = '';
 function rowHtml(name) {
@@ -563,7 +566,7 @@ function pastHtml(name) {
 }
 function paintFull() {
   if (!FULL) return; const E = escapeHtml, name = FULL, p = kidParts(name), i = STUDENT_INFO[name] || {}, top = kf.scrollTop, past = pastHtml(name), said = (kf.querySelector('.kf-t') || {}).textContent || '', a = kf.contains(document.activeElement) && document.activeElement, key = a && ['data-st', 'data-look', 'data-note'].find(k => a.hasAttribute(k)), val = key && a.getAttribute(key);
-  kf.innerHTML = `<div data-name="${E(name)}"><div class="kf-h">${Photos.avatarImg(name, i.s, 68)}<div><b>${E(name)}</b><small>${[i.g ? '중' + i.g : '', STUDENT_TO_CELL[name]].filter(Boolean).join(' · ')}</small></div><button type="button" class="kf-x" data-shut>닫기</button></div><h3>${dayOf(CURRENT_WEEK)} 주일${p.st ? '' : '에 만났나요?'}</h3>${p.mark}${p.looks ? `<h3>${p.ask}</h3>${p.looks}` : ''}${p.story ? (p.text || EDIT === name ? `<h3>${p.ok ? '이야기' : '이유'}</h3>` : '<div class="kf-g"></div>') + p.story : ''}${p.said}${past ? `<h3>지난 이야기</h3><ol>${past}</ol>` : ''}<button type="button" class="kf-i" data-info>학생 정보 보기 ›</button><p class="kf-t" role="status">${E(said)}</p></div>`;
+  kf.innerHTML = `<div data-name="${E(name)}"><div class="kf-h">${Photos.avatarImg(name, i.s, 68)}<div><b>${E(name)}</b><small>${[i.g ? '중' + i.g : '', STUDENT_TO_CELL[name]].filter(Boolean).join(' · ')}</small></div><button type="button" class="kf-x" data-shut>닫기</button></div><h3>${dayOf(CURRENT_WEEK)} 주일${p.st ? '' : '에 만났나요?'}</h3>${p.mark}${p.looks ? `<h3>${p.ask}</h3>${p.looks}` : ''}${proxyOf(name) ? `<p class="px">${E(call(proxyOf(name)))}이 대신 적었어요</p>` : ''}${p.story ? (p.text || EDIT === name ? `<h3>${p.ok ? '이야기' : '이유'}</h3>` : '<div class="kf-g"></div>') + p.story : ''}${p.said}${past ? `<h3>지난 이야기</h3><ol>${past}</ol>` : ''}<button type="button" class="kf-i" data-info>학생 정보 보기 ›</button><p class="kf-t" role="status">${E(said)}</p></div>`;
   kf.setAttribute('aria-label', name); kf.scrollTop = top; const b = key && kf.querySelector(`[${key}="${val}"]`); if (b) b.focus({ preventScroll: true });
 }
 function openFull(name) { if (OPEN) openKid(''); EDIT = ''; FULL = name; paintFull(); kf.showModal(); kf.scrollTop = 0; history.pushState({ kf: 1 }, ''); }
@@ -616,10 +619,10 @@ async function loadNotes() {
 }
 // 먼저 화면을 바꾸고 차례로 보낸다. 실패하면 마지막으로 저장된 것으로 되돌린다
 function keepKid(name, next) {
-  const week = CURRENT_WEEK, key = week + '|' + name, room = STUDENT_TO_CELL[name], was = Object.assign({}, kidOf(name)), now = KID[key] = Object.assign({}, was, next), q = KQ[key] = KQ[key] || { p: Promise.resolve(), n: 0, ok: was }, no = ++q.n;
+  const far = !can(), week = CURRENT_WEEK, key = week + '|' + name, room = STUDENT_TO_CELL[name], was = Object.assign({}, kidOf(name)), now = KID[key] = Object.assign({}, was, next), q = KQ[key] = KQ[key] || { p: Promise.resolve(), n: 0, ok: was }, no = ++q.n;
   if (!q.busy) q.ok = was; q.busy = (q.busy || 0) + 1; if (week === CURRENT_WEEK) paintStudent(name);
   return q.p = q.p.then(async () => {
-    try { if (no === q.n) { await MsAuth.rpc('ms_note_save', { kid: name, room: room, wk: week, look: now.look || null, txt: now.body, to_fam: now.fam }); q.ok = now; showToast('저장했어요'); } return true; }
+    try { if (no === q.n) { await MsAuth.rpc('ms_note_save', { kid: name, room: room, wk: week, look: now.look || null, txt: far ? '' : now.body, to_fam: now.fam }); q.ok = now; showToast('저장했어요'); } return true; }
     catch (e) { console.warn(e); if (no === q.n) { KID[key] = q.ok; if (week === CURRENT_WEEK) paintStudent(name); showToast('저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요'); } return false; }
     finally { q.busy--; }
   });
@@ -638,7 +641,7 @@ function renderStudents() {
     return a.localeCompare(b, 'ko');
   });
   document.getElementById('att-title').textContent = '학생';
-  document.getElementById('att-sub').textContent = `${SELECTED_CELL} ${students.length}명 · 누르면 바로 저장돼요`;
+  document.getElementById('att-sub').textContent = `${SELECTED_CELL} ${students.length}명 · ${SELECTED_CELL === MY.cell ? '누르면 바로 저장돼요' : '이름이 함께 남아요'}`;
   document.getElementById('student-list').innerHTML = sorted.map(rowHtml).join('');
   renderSummary();
   paintFull();
@@ -691,9 +694,9 @@ function renderCellTabs() {
   const tabs = document.getElementById('cell-tabs'), more = document.getElementById('cell-more'); tabs.innerHTML = more.innerHTML = '';
   if (!homeCell()) return;
   if (isAll()) { if (SELECTED_CELL) tabs.innerHTML = '<button type="button" class="back" onclick="pickCell(\'\')">‹ 전체 반</button>'; return; }
-  const fam = CELL_FAMILY_MAP[homeCell()], rest = MS.CELL_ORDER.filter(c => CELL_FAMILY_MAP[c] === fam && c !== SELECTED_CELL);
+  const rest = MS.CELL_ORDER.filter(c => c !== SELECTED_CELL && c !== homeCell());
   if (SELECTED_CELL !== homeCell()) tabs.innerHTML = '<button type="button" class="back" onclick="pickCell(\'' + homeCell() + '\')">‹ 우리 반으로</button>';
-  more.innerHTML = '<select aria-label="같은 그룹 다른 반" onchange="pickCell(this.value)"><option value="">같은 그룹 다른 반 적기</option>' + rest.map(c => `<option>${c}</option>`).join('') + '</select>';
+  more.innerHTML = '<select aria-label="다른 반 대신 적기" onchange="pickCell(this.value)"><option value="">다른 반 대신 적기</option>' + [1, 2, 3].map(g => `<optgroup label="${g}학년">${rest.filter(c => c[0] === String(g)).map(c => `<option>${c}</option>`).join('')}</optgroup>`).join('') + '</select>';
 }
 function pickCell(c) { OPEN = ''; EDIT = ''; SELECTED_CELL = c; scrollTo(0, 0); renderCellTabs(); renderStudents(); }
 function renderAll() {
@@ -714,8 +717,8 @@ function renderSummary() {
   renderYard();
   const students = cellRoster(SELECTED_CELL), n = { full: 0, partial: 0, absent: 0, '': 0 };
   students.forEach(s => { n[shownRec(s).status]++; });
-  const left = n[''], met = n.full + n.partial;
-  document.getElementById('summary').innerHTML = `<b>${escapeHtml(SELECTED_CELL)} ${!left ? '모두 적었어요' : left === students.length ? left + '명' : `${students.length}명 중 ${students.length - left}명 적었어요`}</b><span>만났어요 ${met} · 못 만났어요 ${n.absent}</span><p class="gl">${!left ? '고치려면 만났어요나 못 만났어요를 다시 눌러 주세요' : left === students.length ? '학생마다 만났는지 눌러 주세요' : `이어서 ${escapeHtml(nextKid(''))} 학생을 눌러 주세요`}</p>`;
+  const left = n[''], met = n.full + n.partial, px = [...new Set(students.map(proxyOf).filter(Boolean))];
+  document.getElementById('summary').innerHTML = `<b>${escapeHtml(SELECTED_CELL)} ${!left ? '모두 적었어요' : left === students.length ? left + '명' : `${students.length}명 중 ${students.length - left}명 적었어요`}</b><span>만났어요 ${met} · 못 만났어요 ${n.absent}</span><p class="gl">${!left ? '고치려면 만났어요나 못 만났어요를 다시 눌러 주세요' : left === students.length ? '학생마다 만났는지 눌러 주세요' : `이어서 ${escapeHtml(nextKid(''))} 학생을 눌러 주세요`}</p>${px.length ? `<p class="px">${escapeHtml(px.map(call).join(', '))}이 대신 적었어요</p>` : ''}`;
 }
 
 function showToast(msg) {
