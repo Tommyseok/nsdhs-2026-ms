@@ -168,6 +168,7 @@
           (u && myCell() && state.push === 'ios' ? '<a class="r-btn r-btn-soft r-btn-block" href="' + BASE + 'install.html">' + ic('bell', 18) + PUSH_LABEL.ios + '</a>' : '') +
           (u && myCell() && state.push && state.push !== 'na' && state.push !== 'ios' ? '<button type="button" class="r-btn r-btn-soft r-btn-block" data-r-push' + (state.push === 'busy' || state.push === 'denied' ? ' disabled' : '') + '>' + ic('bell', 18) + PUSH_LABEL[state.push] + '</button>' : '') +
           (u && myCell() && state.pushMsg ? '<p class="r-push-msg">' + state.pushMsg + '</p>' : '') +
+          (u && !isBoss() && !window.MsLook && localStorage.getItem('nsdhs-ms-auth') ? '<a class="r-btn r-btn-soft r-btn-block" href="' + BASE + 'login.html?photo=1">' + ic('users', 18) + '내 사진</a>' : '') + // 카카오로 로그인한 선생님만
           (u ? '<button type="button" class="r-btn r-btn-ghost r-btn-block" data-r-logout>' + ic('logout', 18) + '로그아웃</button>' : '') +
           '</div>' : '') +
       '</div>';

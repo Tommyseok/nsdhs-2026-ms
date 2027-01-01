@@ -172,7 +172,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=10"></script>
+<script src="assets/ms-nav.js?v=11"></script>
 <script src="assets/ms-auth.js?v=4"></script>
 <script>
 /* ============================================================
@@ -505,7 +505,7 @@ const can = () => !!ME && CURRENT_WEEK >= MS.TERM_START && (ME.all || (!!ME.cell
 const kinds = st => st === 'absent' ? ['sick', 'busy', 'silent'] : st ? ['well', 'tired', 'worry'] : [];
 const kidOf = name => KID[CURRENT_WEEK + '|' + name] = KID[CURRENT_WEEK + '|' + name] || { look: '', body: '', fam: true };
 const teamName = c => { const [g, n] = c.replace('반', '').split('-').map(Number); return g + '학년 ' + (g === 1 ? '' : g === 2 ? (n <= 5 ? '1~5반 ' : '6~10반 ') : n <= 3 ? '1~3반 ' : '4~8반 '); };
-const seeText = fam => fam ? '전도사님, 부장님과 ' + teamName(SELECTED_CELL) + '담임 선생님이 함께 봐요' : '전도사님과 부장님만 보실 수 있어요';
+const seeText = fam => fam ? '전도사님, 부장님과 ' + teamName(SELECTED_CELL) + '담임 선생님이 함께 봐요. 반이 바뀌면 새 담임 선생님도 봐요' : '전도사님과 부장님만 보실 수 있어요';
 function rowHtml(name) {
   const rec = shownRec(name), E = escapeHtml, ok = can(), key = CURRENT_WEEK + '|' + name, cum = cumulativeRate(name), st = rec.status, came = st === 'full' || st === 'partial', k = kidOf(name), open = OPEN === name && (!st || ok || !came), text = ok ? k.body : rec.note;
   const look = ok && kinds(st).includes(k.look) ? `<small class="lk">${LOOK[k.look]}</small>` : '';
@@ -544,7 +544,7 @@ function drawMe() {
   const role = (MS.TEACHERS.find(x => x.name === ME.name) || {}).position, who = role === '전도사님' ? '전도사님' : role === '부장' ? '부장님' : '선생님', look = SELF && SELF.look, body = SELF && SELF.body || '', fam = SELF ? SELF.fam : true, E = escapeHtml, A = ASKS[look];
   const faces = `<div class="fs" role="group" aria-label="이번 주 안부">${Object.keys(ASKS).map(v => `<button type="button" data-me="${v}" aria-pressed="${look === v}">${meFace(ME.name, v)}<span>${ASKS[v][0]}</span></button>`).join('')}</div>`;
   el.innerHTML = `<h2>${E(ME.name)} ${who},<br>이번 주 어떠셨어요?</h2><p class="gd">${who}의 한 주를 살짝 나눠 주세요.</p>` + (WR
-    ? `${faces}<label class="ta"><small>${A ? A[2].replace(' 적기', '') : '내 이야기'}</small><textarea maxlength="1000" placeholder="${A ? A[3] : '나누고 싶은 이야기를 적어 주세요'}">${E(WR.t)}</textarea></label>${ME.team ? '<h3>어디까지 함께 볼까요?</h3>' : ''}<p class="se"${ME.team ? '' : ' style="margin-top:12px"'}>${selfSee(WR.fam)}.</p><div class="ft">${ME.team ? `<span class="sg" role="group" aria-label="누가 볼까요"><button type="button" data-mf="1" aria-pressed="${WR.fam}">${ME.team === 'wl' ? '운영진까지' : '우리 팀까지'}</button><button type="button" data-mf="" aria-pressed="${!WR.fam}">전도사님·부장님만</button></span>` : ''}<button type="button" class="sv" data-ms>저장</button></div>`
+    ? `${faces}<label class="ta"><small>${A ? A[2].replace(' 적기', '') : '내 이야기'}</small><textarea maxlength="1000" placeholder="${A ? A[3] : '나누고 싶은 이야기를 적어 주세요'}">${E(WR.t)}</textarea></label>${ME.team ? '<h3>어디까지 함께 볼까요?</h3>' : ''}<p class="se"${ME.team ? '' : ' style="margin-top:12px"'}>${selfSee(WR.fam)}.${ME.team && WR.fam ? ' 팀이 바뀌면 새 팀도 봐요.' : ''}</p><div class="ft">${ME.team ? `<span class="sg" role="group" aria-label="누가 볼까요"><button type="button" data-mf="1" aria-pressed="${WR.fam}">${ME.team === 'wl' ? '운영진까지' : '우리 팀까지'}</button><button type="button" data-mf="" aria-pressed="${!WR.fam}">전도사님·부장님만</button></span>` : ''}<button type="button" class="sv" data-ms>저장</button></div>`
     : body ? `<div class="my">${meFace(ME.name, look || 'pray')}<div><p>${E(body)}</p><p class="se">${selfSee(fam)}.</p><button type="button" class="sb" data-mw>고치기</button></div></div>`
     : A ? `${faces}<div class="an"><div><p>${A[1]}</p><p class="se">${selfSee(fam)}.</p></div><button type="button" class="sb" data-mw>${A[2]}</button></div>`
     : `${faces}<p class="se">누르시면 ${selfSee(fam)}.</p>`);

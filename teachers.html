@@ -59,6 +59,7 @@
   .bw { display: block; min-height: 44px; margin: 2px auto 0; padding: 0 16px; border: 0; background: none; color: var(--r-accent-ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
   .fl { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; margin: 10px 0 4px; } .fl button, .fl span { display: grid; justify-items: center; gap: 4px; min-width: 0; min-height: 56px; padding: 4px 0; border: 0; background: none; color: var(--r-muted); font: inherit; font-size: 12.5px; letter-spacing: -.03em; } .fl button { cursor: pointer; color: var(--r-ink); font-weight: 600; } .fl svg, .fl i { box-sizing: border-box; width: 100%; max-width: 36px; aspect-ratio: 1; border-radius: 50%; } .fl svg { height: auto; } .fl i { border: 2px dashed #CDD3D6; }
   .tl { margin: 6px 0 0; padding: 0; list-style: none; } .tl .mo { margin: 14px 0 8px; font-size: 14px; font-weight: 700; color: var(--r-muted); } .tl .en { position: relative; min-height: 62px; box-sizing: border-box; padding: 0 0 20px 56px; } .tl .en::before { content: ""; position: absolute; left: 20px; top: 42px; bottom: 0; width: 2px; background: var(--r-line); } .tl .en.z::before { display: none; } .tl .en > svg { position: absolute; left: 0; top: 0; width: 42px; height: 42px; border-radius: 50%; } .tl .en b { display: block; font-size: 16px; line-height: 1.4; } .tl .en b small { margin-left: 7px; font-size: 14px; font-weight: 500; color: var(--r-muted); } .tl .en p { margin: 3px 0 0; font-size: 16px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; } .tl .en p.q { font-size: 14px; color: var(--r-muted); } .tl .en.on > svg { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--r-accent); }
+  @media (max-width: 340px) { #sh .ft .sg button { padding: 0 7px; } }
 </style>
 </head>
 <body class="r-body">
@@ -73,9 +74,9 @@
 </div>
 <dialog class="sh" id="sh"></dialog>
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=10"></script>
+<script src="assets/ms-nav.js?v=11"></script>
 <script src="assets/ms-auth.js?v=4"></script>
-<script src="assets/ms-faces.js?v=1"></script>
+<script src="assets/ms-faces.js?v=2"></script>
 <script>
 const $ = id => document.getElementById(id), E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NAME = localStorage.getItem('mock_teacher'), IN = !!NAME && !!localStorage.getItem('access_pin'), MY = MS.TEACHERS.find(t => t.name === NAME) || { name: NAME, cell: null };
@@ -153,20 +154,17 @@ function draw() {
     (!older ? '' : `<div class="wn"><button type="button" data-w="-7" aria-label="앞 주일"${VW <= MS.TERM_START ? ' disabled' : ''}>${ARW('M15 5L8 12L15 19')}</button><b role="status">${md(VW)} 주일<small>${now ? '이번 주' : ago(VW)}</small></b><button type="button" data-w="7" aria-label="다음 주일"${now ? ' disabled' : ''}>${ARW('M9 5L16 12L9 19')}</button></div>${now ? '' : '<button type="button" class="bw" data-w="0">이번 주로 돌아가기</button>'}`) + `${!now ? '<p class="gl">선생님을 누르면 지난 안부를 이어서 볼 수 있어요</p>' : !ME.team ? '<p class="gl">선생님을 누르면 팀과 나눈 안부를 볼 수 있어요</p>' : wrote ? '<p class="gl">선생님을 누르면 안부를 보고 함께 기도할 수 있어요</p>' : `<button type="button" class="gm" data-me>${face(ME.name, 'well')}<span>이번 주 안부를 남겨 주세요</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button>`}<div class="yard" style="height:${H}px">${older ? '' : `<div class="wk">${md(VW)}</div>`}${church(H, base, rows, pitch)}${h}${l.slice(0, 2).map((n, j) => one(n, j ? 84 : 16, front + 26, 1)).join('')}${G !== ME.team ? '' : `<button type="button" class="tc me" style="left:50%;top:${front}px" data-me>${stand(ME.name, wrote ? m.look || 'pray' : '')}<span class="nm">나<small>${wrote ? E(MOOD[m.look] || '기도제목') : now ? '안부를 남겨 주세요' : '안부 없음'}</small></span></button>`}</div>${ME.all ? '' : ME.admin ? '<p class="no">흐린 그림은 아직 안부를 안 남겼거나, 전도사님과 부장님께만 남긴 분이에요</p>' : '<p class="no">흐린 그림은 아직 안부를 안 남겼거나, 나와 나누지 않은 분이에요</p>'}`;
 }
 const ASKS = { well: ['감사한 일이 있으면 나눠 주세요.', '감사한 일 적기', '감사한 일을 적어 주세요'], tired: ['어떤 일이 힘드셨어요?', '힘든 일 적기', '힘드셨던 일을 적어 주세요'], pray: ['무엇을 두고 기도하면 좋을까요?', '기도제목 적기', '함께 기도하고 싶은 것을 적어 주세요'] }, TINT = { well: '#DDF1EA', tired: '#FDEBC4', pray: '#E6E0F4' }; // 홈의 안부와 같은 말, 같은 색
-const say = r => `<div class="bd">${E(r.body)}<small>${E(call(r.by))}, ${E(r.at)}</small></div>`, who = () => FAM ? (ME.team === 'wl' ? '운영진과 나눠요' : '우리 팀과 나눠요. 전도사님, 부장님도 보세요') : '전도사님과 부장님만 보실 수 있어요';
-/* 내 사진: 카카오에 사진이 있거나 이미 쓰고 있는 분께만 */
-function myPic() { const p = MsFaces.me(), on = MsFaces.of(ME.name); return !p || !(p.pic || on) ? '' : `<h3>내 사진</h3><div class="an ph"><div><p>${on ? '카카오 프로필 사진으로 보여요' : '그림으로 보여요'}</p><p class="s" id="phs">로그인한 중등부 선생님들이 봐요</p></div><button type="button" class="sb" data-ph="${on ? '' : 1}">${on ? '그림으로 바꾸기' : '카카오 사진 쓰기'}</button></div>`; }
-async function usePic(b) { const y = !!b.dataset.ph; b.disabled = true; try { await MsFaces.use(y); if (CUR === ME.name) paint(); draw(); } catch (e) { console.warn(e); if ($('phs')) $('phs').textContent = y ? '사진을 가져오지 못했어요. 로그아웃한 뒤 다시 로그인해 보세요.' : '바꾸지 못했어요. 다시 눌러 주세요.'; b.disabled = false; } }
+const say = r => `<div class="bd">${E(r.body)}<small>${E(call(r.by))}, ${E(r.at)}</small></div>`, moved = () => ME.team && FAM ? '. 팀이 바뀌면 새 팀도 봐요' : '', who = () => FAM ? (ME.team === 'wl' ? '운영진과 나눠요' : '우리 팀과 나눠요. 전도사님, 부장님도 보세요') : '전도사님과 부장님만 보실 수 있어요';
 function paint(msg, bad) {
   const sh = $('sh'), top = sh.scrollTop; let h = '<button type="button" class="x" data-x>닫기</button>';
   if (CUR === ME.name) {
     const m = mine(WEEK) || { look: '', body: '', prays: [], replies: [] };
     const A = ASKS[m.look], wr = TXT != null;
     h += `<h2>이번 주 어떠셨어요?</h2><p class="s">${wr || m.body || A ? '' : '얼굴을 눌러 한 주를 살짝 나눠 주세요.'}</p><div class="md" role="group" aria-label="이번 주 안부">${Object.keys(MOOD).map(k => `<button type="button" data-mood="${k}" aria-pressed="${m.look === k}">${face(ME.name, k).replace(/(<rect[^>]*fill=")[^"]+/, '$1' + TINT[k])}${MOOD[k]}</button>`).join('')}</div>
-      ` + (!wr ? (m.body ? `<div class="an nx"><div><p>${E(m.body)}</p><p class="s">${who()}</p></div><button type="button" class="sb" data-wr>고치기</button></div>` : A ? `<div class="an nx"><div><p>${A[0]}</p><p class="s">${who()}</p></div><button type="button" class="sb" data-wr>${A[1]}</button></div>` : `<p class="s" style="margin-top:14px">누르시면 ${who()}</p>`) + `<p class="st${bad ? ' bad' : ''}" role="status">${E(msg || '')}</p>` : `<textarea maxlength="1000" aria-label="나눌 이야기" placeholder="${A ? A[2] : '나누고 싶은 이야기를 적어 주세요'}" style="margin-top:18px">${E(TXT)}</textarea><p class="s" id="see">${who()}</p>
+      ` + (!wr ? (m.body ? `<div class="an nx"><div><p>${E(m.body)}</p><p class="s">${who()}</p></div><button type="button" class="sb" data-wr>고치기</button></div>` : A ? `<div class="an nx"><div><p>${A[0]}</p><p class="s">${who()}</p></div><button type="button" class="sb" data-wr>${A[1]}</button></div>` : `<p class="s" style="margin-top:14px">누르시면 ${who()}</p>`) + `<p class="st${bad ? ' bad' : ''}" role="status">${E(msg || '')}</p>` : `<textarea maxlength="1000" aria-label="나눌 이야기" placeholder="${A ? A[2] : '나누고 싶은 이야기를 적어 주세요'}" style="margin-top:18px">${E(TXT)}</textarea><p class="s" id="see">${who() + moved()}</p>
       <div class="ft">${ME.team ? `<span class="sg" role="group" aria-label="누가 볼까요"><button type="button" data-fam="1" aria-pressed="${FAM}">${ME.team === 'wl' ? '운영진까지' : '우리 팀까지'}</button><button type="button" data-fam="0" aria-pressed="${!FAM}">전도사님·부장님만</button></span>` : '<span></span>'}<button type="button" class="gb" data-save>저장</button></div><p class="st${bad ? ' bad' : ''}" role="status">${E(msg || '')}</p>`) +
       (m.prays.length ? `<h3>나를 위해 기도하는 분</h3><p class="s">${m.prays.map(n => E(call(n))).join(', ')}</p>` : '') + (m.replies.length ? '<h3>나에게 온 말</h3>' + m.replies.map(say).join('') : '') +
-      past(ME.name) + myPic();
+      past(ME.name);
   } else {
     const n = of(CUR), t = MS.TEACHERS.find(x => x.name === CUR) || {}, w = words(CUR), m = mine(WEEK);
     h += `<h2>${E(call(CUR))}</h2><p class="s">${E(job(t))}</p>${m && m.prays.includes(CUR) ? '<p class="bd">나를 위해 기도하고 있어요</p>' : ''}<div class="big">${MsFaces.svg(CUR) || face(CUR, n && (n.look || 'pray'))}<b>${n ? E(MOOD[n.look] || '기도제목') : sees(CUR) ? '이번 주에 나눈 안부가 아직 없어요' : (ME.team ? '안부는 같은 팀 선생님끼리 볼 수 있어요' : '안부를 볼 수 없어요')}</b></div>${n && n.body ? `<div class="bd">${E(n.body)}</div>` : ''}` +
@@ -190,11 +188,11 @@ async function act(name, args, msg, wipe) { // 저장이 끝난 뒤에 바뀐 �
 $('sh').addEventListener('click', e => {
   if (e.target === $('sh')) { const r = $('sh').getBoundingClientRect(); if (e.clientY < r.top) shut(); return; }
   const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-x')) return shut(); const m = mine(WEEK) || { look: null, body: '' }, self = (look, txt) => ({ kid: null, room: null, wk: WEEK, look: look || null, txt: txt, to_fam: FAM });
-  if (b.dataset.fam) { FAM = b.dataset.fam === '1'; $('sh').querySelectorAll('[data-fam]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.fam === '1') === FAM)); $('see').textContent = who(); return; }
+  if (b.dataset.fam) { FAM = b.dataset.fam === '1'; $('sh').querySelectorAll('[data-fam]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.fam === '1') === FAM)); $('see').textContent = who() + moved(); return; }
   if (b.hasAttribute('data-wr')) { TXT = m.body || ''; paint(); const t = $('sh').querySelector('textarea'); t.focus(); return t.setSelectionRange(t.value.length, t.value.length); }
   if (b.dataset.mood) $('sh').querySelectorAll('[data-mood]').forEach(x => x.setAttribute('aria-pressed', x === b && m.look !== b.dataset.mood)); // 저장을 기다리지 않고 바로 보인다
   if (b.dataset.mood) return act('ms_note_save', self(m.look === b.dataset.mood ? null : b.dataset.mood, m.body), '저장했어요');
-  if ('ph' in b.dataset) return usePic(b); if (b.dataset.hw) return spot(b.dataset.hw); if ('more' in b.dataset) { MORE = true; return paint(); }
+ if (b.dataset.hw) return spot(b.dataset.hw); if ('more' in b.dataset) { MORE = true; return paint(); }
   if (b.hasAttribute('data-save')) return act('ms_note_save', self(m.look, TXT ?? m.body), '저장했어요', true);
   if (b.dataset.pray) return act('ms_note_pray', { note: +b.dataset.pray, yes: b.getAttribute('aria-pressed') !== 'true' }, '');
   if (b.dataset.tell) { if (!(TXT || '').trim()) return $('sh').querySelector('textarea').focus(); return act('ms_note_tell', { note: +b.dataset.tell, txt: TXT }, '보냈어요', true); }

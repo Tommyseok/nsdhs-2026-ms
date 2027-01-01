@@ -20,6 +20,9 @@
   [hidden] { display: none !important; }
   .kakao { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #FEE500; color: rgba(0,0,0,.85); font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; } .kakao:active { background: #F2DA00; } .kakao[disabled] { opacity: .55; }
   .l-m { margin: 0 0 18px; font-size: 15px; line-height: 1.65; color: var(--r-ink2); word-break: keep-all; } .l-m.bad { color: var(--r-warn-ink); font-weight: 600; } .l-b { display: block; width: 100%; margin-top: 10px; text-align: center; }
+  .fc { display: flex; gap: 12px; } .fc button { flex: 1; min-width: 0; padding: 16px 8px 14px; border: 0; border-radius: 16px; background: var(--r-sunken); color: var(--r-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .12s; } .fc button:active { transform: scale(.96); }
+  .fc span { display: block; width: 92px; height: 92px; margin: 0 auto 10px; border-radius: 50%; overflow: hidden; } .fc img, .fc svg { display: block; width: 100%; height: 100%; } .fc [aria-pressed=true] { box-shadow: inset 0 0 0 2.5px var(--r-accent); } .fc button[disabled] { opacity: .55; }
+  @media (prefers-reduced-motion: reduce) { .fc button { transition: none; } .fc button:active { transform: none; } }
 </style>
 </head>
 <body class="r-body" style="margin:0">
@@ -28,19 +31,29 @@
   <h1 id="t">선생님 로그인</h1><p class="l-m" id="m" role="status">확인하고 있어요.</p>
   <button class="kakao" id="kakao" type="button" hidden>카카오로 로그인</button>
   <div id="pick" hidden><div class="r-field"><label for="who">본인 이름</label><select id="who" class="r-select"></select></div><button class="r-btn r-btn-accent r-btn-block" id="ask" type="button">신청하기</button></div>
+  <div class="fc" id="face" role="group" aria-label="내 사진" hidden><button type="button" data-face="1"><span id="fp"></span>카카오 사진</button><button type="button" data-face=""><span id="fd"></span>그림</button></div>
   <button class="r-btn r-btn-accent r-btn-block" id="again" type="button" hidden>다시 확인</button>
   <a class="r-btn r-btn-soft l-b" id="home" href="dashboard.html" hidden>홈으로</a>
   <button class="r-btn r-btn-soft l-b" id="repick" type="button" hidden>이름 다시 고르기</button>
   <button class="r-btn r-btn-ghost l-b" id="out" type="button" hidden>로그아웃</button>
-  <div class="r-gate-note" id="note" hidden>카카오에서 별명과 프로필 사진만 받아요. 사진은 로그인한 선생님들께 보이고, 선생님 탭에서 그림으로 바꿀 수 있어요. 이메일, 전화번호, 친구 목록은 받지 않아요.</div>
+  <div class="r-gate-note" id="note" hidden>카카오에서 별명과 프로필 사진만 받아요. 사진을 쓸지 그림으로 할지는 로그인한 뒤에 고르세요. 이메일, 전화번호, 친구 목록은 받지 않아요.</div>
 </div></div>
 <script src="assets/ms-auth.js?v=4"></script>
+<script src="assets/ms-faces.js?v=2"></script>
+<script src="assets/doodle.js?v=3"></script>
 <script>
 const $ = id => document.getElementById(id), A = MsAuth, JOIN = 'ms_join', NEXT = 'ms_next', call = n => { const t = MS.TEACHERS.find(x => x.name === n) || {}; return n + (t.position === '전도사님' ? ' 전도사님' : t.position === '부장' ? ' 부장님' : ' 선생님'); };
 const put = (k, v) => localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })), del = k => localStorage.removeItem(k), get = k => { try { const o = JSON.parse(localStorage.getItem(k)); if (o && Date.now() - o.t < 36e5) return o.v; } catch (e) {} del(k); return ''; }; // 카카오에 다녀오는 동안만 둔다 (1시간)
 const okNext = n => /^[a-z0-9-]+\.html$/.test(n || '') && n !== 'login.html' ? n : '';
-let WAIT = '', SINCE = 0, TIMER = 0;
-function show(t, m, on, bad) { $('t').textContent = t; $('m').textContent = m; $('m').className = 'l-m' + (bad ? ' bad' : ''); ['kakao', 'pick', 'again', 'home', 'repick', 'out', 'note'].forEach(k => { $(k).hidden = !on.includes(k); }); $('kakao').disabled = $('ask').disabled = false; WAIT = ''; clearTimeout(TIMER); }
+const BG = ['#DDF1EA', '#FDEBC4', '#FBDDE5', '#E6E0F4', '#DCEAF6', '#E9F3CF'], CAP = ['#4E8FC7', '#D9564C', '#6FA98B', '#8E7CC3', '#F0865E', '#F4B942'], TOPC = ['#7FB6D9', '#F4B942', '#7DBE8C', '#F0865E', '#8E7CC3', '#E9707A'];
+function face(name, look) {
+  let v = 0; [...String(name)].forEach(c => { v = (v * 31 + c.charCodeAt(0)) >>> 0; });
+  const o = { hair: 'cap', capc: CAP[v % 6], out: 'tee', a: TOPC[(v >> 3) % 6], b: '#5C7A8A', skin: 1, face: { well: 'laugh', tired: 'calm', pray: 'calm' }[look] || 'calm', arms: { well: 'up', pray: 'pray' }[look] || 'down', legs: 'stand' }; let k = Doodle.kid(o);
+  if (!look) k = k.replace(/fill="(?!none|#1B1B1D)[^"]+"/g, 'fill="#fff"').replace(/#1B1B1D/g, '#AEB2B6').replace(/stroke="#fff"/g, 'stroke="none"');
+  return `<svg class="f" viewBox="-54 -46 108 108" aria-hidden="true"><rect x="-54" y="-46" width="108" height="108" fill="${look ? BG[v % 6] : '#F3F6F7'}"/>${k}${look === 'tired' ? '<path d="M34-22C40-13 41-8 36-6C31-5 29-11 34-22Z" fill="#8CC4E6" stroke="#1B1B1D" stroke-width="1.8"/>' : ''}</svg>`;
+}
+let PHOTO = false, WAIT = '', SINCE = 0, TIMER = 0;
+function show(t, m, on, bad) { $('t').textContent = t; $('m').textContent = m; $('m').className = 'l-m' + (bad ? ' bad' : ''); ['kakao', 'pick', 'face', 'again', 'home', 'repick', 'out', 'note'].forEach(k => { $(k).hidden = !on.includes(k); }); $('kakao').disabled = $('ask').disabled = false; WAIT = ''; clearTimeout(TIMER); }
 async function pick(msg) {
   const l = await A.rpc('ms_join_names', { code: get(JOIN) }); if (!l) { del(JOIN); return show('신청 링크', '기간이 지났거나 바뀐 링크예요. 새 링크를 요청해 주세요.', ['home', 'out'], 1); }
   $('who').replaceChildren(new Option('이름을 고르세요', ''), ...l.map(x => new Option(x.name, x.id))); show('본인 이름 고르기', msg || '카카오 별명과 사진을 보고 승인해 드려요. 이름이 없으면 알려 주세요.', ['pick', 'out'], !!msg);
@@ -51,7 +64,7 @@ async function look() { if (!WAIT || document.hidden) return; const n = WAIT; tr
 /* 접근 코드를 없애기 전까지: 연결된 선생님은 지금 화면들에도 바로 들어간다 */
 async function openGate(n) { const m = (await (await fetch('dashboard.html', { cache: 'no-cache' })).text()).match(/const PRIVATE_KEY = '([^']+)'/); if (!m) throw new Error('gate'); localStorage.setItem('access_pin', m[1]); localStorage.setItem('mock_teacher', n); }
 async function start() {
-  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1)), code = q.get('code'), no = q.get('error') || h.get('error'); let bad = '';
+  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1)), code = q.get('code'), no = q.get('error') || h.get('error'); let bad = ''; if (q.has('photo')) PHOTO = true;
   if (/^[A-Za-z0-9_-]{43}$/.test(h.get('j') || '')) put(JOIN, h.get('j')); if (okNext(q.get('next'))) put(NEXT, q.get('next'));
   if (/KAKAOTALK/i.test(navigator.userAgent) && h.has('j')) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href); // 카카오톡 안에서는 앱 추가와 알림이 안 된다
   history.replaceState(null, '', 'login.html');
@@ -59,7 +72,17 @@ async function start() {
   if (!A.has() || !await A.session()) return show('선생님 로그인', bad || (get(JOIN) ? '카카오로 로그인하고 본인 이름을 골라 주세요.' : '처음이면 단톡방에 올라온 신청 링크로 들어와 주세요.'), ['kakao', 'note', 'home'], !!bad);
   const m = await A.me(); if (m.blocked) return show('로그인할 수 없어요', '지금은 사용이 멈춰 있어요.', ['out'], 1);
   if (m.pending) return wait(m.pending); if (!m.linked) return get(JOIN) ? pick() : show('아직 연결되지 않았어요', '단톡방에 올라온 신청 링크를 눌러 이름을 골라 주세요.', ['home', 'out'], 1);
-  del(JOIN); await openGate(m.name); const n = okNext(get(NEXT)); del(NEXT); location.replace(n || 'dashboard.html');
+  del(JOIN); await openGate(m.name); const n = okNext(get(NEXT)); del(NEXT); if (await askFace(m.name)) return; location.replace(n || 'dashboard.html');
+  /* 내 사진: 아직 안 고른 분께 한 번 묻는다. 전체 메뉴에서 오면(PHOTO) 언제든. 묻다가 안 되면 그림인 채로 들어간다 */
+  async function askFace(name) {
+    let f = null, v = ''; const slow = p => Promise.race([p, new Promise((y, x) => setTimeout(() => x(new Error('slow')), 8000))]);
+    try { f = await slow(MsFaces.ask(name)); if (!f || (!PHOTO && (f.on || f.off || !f.pic))) return false; if (f.pic) v = await slow(MsFaces.peek()); } catch (e) { console.warn('faces', e); if (!PHOTO) return false; }
+    if (!v && !(f && f.on)) { show('내 사진', f && !f.pic ? '카카오에 프로필 사진이 없어요. 카카오에 사진을 넣고 다시 로그인하면 고를 수 있어요.' : '카카오 사진을 가져오지 못했어요. 로그아웃한 뒤 다시 로그인해 보세요.', ['home', 'out']); return true; }
+    show('어떤 얼굴로 보일까요?', '다른 중등부 선생님들께 보이는 얼굴이에요.' + (PHOTO ? '' : ' 나중에 전체 메뉴의 내 사진에서 바꿀 수 있어요.'), PHOTO ? ['face', 'home'] : ['face']);
+    const B = [...document.querySelectorAll('[data-face]')], i = new Image(); i.alt = ''; i.src = v; $('fp').replaceChildren(i); $('fd').innerHTML = face(name, 'well'); B[0].hidden = !v;
+    B.forEach(b => { if (PHOTO) b.setAttribute('aria-pressed', String(!!b.dataset.face === f.on)); b.onclick = async () => { B.forEach(x => { x.disabled = true; }); try { await MsFaces.use(!!b.dataset.face); location.replace(PHOTO ? 'teachers.html' : n || 'dashboard.html'); } catch (e) { console.warn(e); B.forEach(x => { x.disabled = false; }); $('home').hidden = false; $('m').textContent = '저장하지 못했어요. 다시 눌러 주세요.'; $('m').className = 'l-m bad'; } }; });
+    return true;
+  }
 }
 const oops = e => { console.warn(e); show('선생님 로그인', '연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.', ['again', 'home'], 1); }, run = () => { show('선생님 로그인', '확인하고 있어요.', []); return start().catch(oops); };
 $('kakao').onclick = async () => { $('kakao').disabled = true; try { await A.signIn(); } catch (e) { oops(e); } }; $('again').onclick = run; $('repick').onclick = () => pick().catch(oops);
