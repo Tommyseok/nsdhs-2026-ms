@@ -85,3 +85,4 @@ dashboard(Home) · pastor(담당 교역자·부장) · attendance(출석 입력)
 - 명단·생일·선생님 섬김·주일 섬김표(`MS.SERVING`)는 `ms-data.js` 한 곳. `worship-duty.html`은 섬김표 화면으로 바뀌었고 `ms_worship_duty` 표와 `assets/ms-duty.js`는 쓰지 않는다
 - 카카오 로그인은 아직 꺼 두었다(`assets/ms-auth.js`의 `has()`). 비고와 연락처는 이 저장소에 적지 않는다
 - 홈 맨 위는 "작은예수 중등부 다 모였나요?"와 교회 그림(종이 울리고 아이들이 뛴다). 사용자 요청으로 계속 둔다. 학생을 누르면 그 줄이 화면 위쪽으로 올라온다(`rise`)
+- 화면 왼쪽 위 로고는 "내수동 교회 중등부 / Little Jesus"(The 없이). 앱 이름과 탭 제목은 작은예수 그대로

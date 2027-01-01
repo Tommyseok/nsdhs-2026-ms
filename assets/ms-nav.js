@@ -82,7 +82,7 @@
 
   /* ---- 새 테마(<html data-theme="run">)일 때만 쓰는 모양 ---- */
   var RUN = document.documentElement.getAttribute('data-theme') === 'run' && !!window.RunIcons;
-  var RUN_LOGO = '<span class="ms-logo"><small>내수동 교회 중등부</small><strong>작은예수</strong></span>';
+  var RUN_LOGO = '<span class="ms-logo"><small>내수동 교회 중등부</small><strong lang="en">Little Jesus</strong></span>';
   var RUN_TAB = {
     home: 'M4 11L12 4.5L20 11V20H14.5V14H9.5V20H4Z', check: 'M5 5H19V19H5ZM8.5 12L11 14.5L16 9.5',
     cap: 'M2.5 9.5L12 5L21.5 9.5L12 14ZM6.5 11.5V16.5Q12 20 17.500 16.5V11.5M21.5 9.5V15', cal: 'M4.5 6H19.5V20H4.5ZM4.5 10.5H19.5M8.5 3.5V7.5M15.5 3.5V7.5', users: 'M9 11A3.5 3.5 0 1 0 9 4A3.5 3.5 0 1 0 9 11M3 20Q3 14 9 14Q15 14 15 20M16 4.5Q19.5 5 19.5 8Q19.5 11 16 11M21 20Q21 15.5 17.5 14.5',
@@ -121,7 +121,7 @@
 
     var top = state.tabsOnly ? '' :
       '<header class="r-top"><div class="r-wrap">' +
-        '<a class="r-brand" href="' + BASE + 'dashboard.html"' + (RUN ? ' aria-label="내수동 교회 중등부 작은예수, 홈으로">' + RUN_LOGO : '><span class="r-lane"></span>작은예수') + '</a>' +
+        '<a class="r-brand" href="' + BASE + 'dashboard.html"' + (RUN ? ' aria-label="내수동 교회 중등부 Little Jesus, 홈으로">' + RUN_LOGO : '><span class="r-lane"></span>작은예수') + '</a>' +
         '<nav class="r-topnav" aria-label="주요 메뉴">' +
           TABS.filter(function (t) { return !off(t); }).map(function (t) {
             return '<a href="' + href(t) + '"' + (on(t[0]) ? ' class="on" aria-current="page"' : '') + '>' + t[1] + '</a>';
