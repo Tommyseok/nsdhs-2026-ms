@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="ms-data.js"></script>
-<script src="assets/ms-look.js?v=2"></script>
+<script src="assets/ms-look.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
@@ -89,7 +89,7 @@ function one(n) {
   dirty = false; if (!KIDS[n]) return list(); const s = INFO && INFO[n], c = C[n] || '', ed = s && s.edit, K = k => ed ? k : '', weeks = WKS.length ? `<div class="wk4">${WKS.map(w => { const x = (ATT[n] || {})[w]; return `<span class="${met(x) ? 'c' : x ? 'a' : ''}">${+w.slice(5, 7)}/${+w.slice(8, 10)}<b>${met(x) ? '만남' : x ? '못 만남' : '기록 없음'}</b></span>`; }).join('')}</div>` : '', nt = NOTES.filter(x => x.student === n && (x.look || x.body)).slice(0, 6);
   top_(n, [grade(n), c, tag(n)].filter(Boolean).join(' · '));
   M.innerHTML = `<button type="button" class="bk" data-back>‹ 목록</button><div class="hd">${ed ? `<label class="up">${img(n)}<span>${VER[hex(n)] ? '사진 바꾸기' : '사진 넣기'}</span><input type="file" accept="image/*" aria-label="${E(n)} 사진 고르기"></label>` : img(n)}<div><h2>${E(n)}</h2><p>${E([c, home(c) && home(c) + ' 선생님'].filter(Boolean).join(', ') || '반 없음')}</p>${ed ? `<button type="button" class="lk" data-edit>${PEN}정보 수정하기</button>` : ''}</div></div><p class="er" id="er" role="status" hidden></p>
-    ${s ? `<dl class="bx">${item('학생 전화번호', E(tel(s.phone)), dial(s.phone, '학생'), K('phone'))}</dl><dl class="bx">${s.parents.length ? s.parents.map(p => item(p.rel || '보호자', E([p.name, tel(p.phone)].filter(Boolean).join(' · ')), dial(p.phone, p.rel || '보호자'))).join('') : item('보호자', '', '', K('parents'))}</dl>${s.note ? `<dl class="bx">${item('비고', E(s.memo), '<p class="d" style="margin:8px 0 0;font-size:13.5px">담임과 전도사님, 부장님만 봐요</p>', K('memo'))}</dl>` : ''}` : ''}
+    ${s ? `<dl class="bx">${item('학생 전화번호', E(tel(s.phone)), dial(s.phone, '학생'), K('phone'))}</dl><dl class="bx">${s.parents.length ? s.parents.map(p => item(p.rel || '보호자', E([p.name, tel(p.phone)].filter(Boolean).join(' · ')), dial(p.phone, p.rel || '보호자'))).join('') : item('보호자', '', '', K('parents'))}</dl>${s.note ? `<dl class="bx">${item('비고', E(s.memo), '<p class="d" style="margin:8px 0 0;font-size:13.5px">다른 반 선생님께는 보이지 않아요</p>', K('memo'))}</dl>` : ''}` : ''}
     <dl class="bx">${item('학년', grade(n))}${item('성별', { '남': '남학생', '여': '여학생', M: '남학생', F: '여학생' }[KIDS[n].gender])}${item('생일', E(birth(n)), '', K('birthday'))}${s ? item('학교', E(s.school), '', K('school')) + item('주소', E(s.address), s.address ? `<div class="ac"><a href="https://map.kakao.com/link/search/${encodeURIComponent(s.address)}" target="_blank" rel="noopener noreferrer">지도 열기</a></div><p class="d" style="margin:8px 0 0;font-size:13.5px">누르면 주소가 카카오맵으로 전달돼요.</p>` : '', K('address')) + item('부모님 교회', E(s.church), '', K('church')) : ''}${item('출석', E(rate(n)) || '이번 학기 기록이 아직 없어요', weeks)}</dl>
     ${nt.length ? `<dl class="bx">${nt.map(x => item(`${md(x.week)}, ${call(x.by)}`, E([LOOK[x.look], x.body].filter(Boolean).join('. ')))).join('')}</dl>` : ''}${s && s.at ? `<p class="d">마지막 수정 ${E(s.at)}${s.by ? ' · ' + E(s.by) : ''}</p>` : ''}${s ? '' : ask()}`;
   const f = M.querySelector('.up input'); if (f) f.onchange = e => { const x = e.target.files[0]; e.target.value = ''; if (x) photo(n, x); };
