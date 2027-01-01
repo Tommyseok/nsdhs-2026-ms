@@ -55,18 +55,17 @@
   // [파일, 이름, 아이콘, 붙일 쿼리 함수]
   var TABS = [
     ['dashboard.html', '홈', 'home'],
-    ['attendance.html', '출석', 'check'],
-    ['students.html', '학생', 'users'],
-    ['prayer.html', '기도', 'pray']
+    ['students.html', '학생', 'cap'],
+    ['teachers.html', '선생님', 'users'],
+    ['calendar.html', '일정', 'cal']
   ];
   var GROUPS = [
     { label: '매주', items: [
       ['pastor.html', '목회자 화면', 'users', null, 'pastor'],
-      ['attendance.html', '출석 입력', 'check'],
       ['prayer.html', '학생상황·기도', 'pray'],
       ['students.html', '학생 정보', 'users'],
       ['lessons.html', '공과공부', 'book'],
-      ['worship-duty.html', '예배위원', 'church']
+      ['worship-duty.html', '주일 섬김표', 'church']
     ] },
     { label: '운영', items: [
       ['council.html', '운영진 포털', 'flag'],
@@ -86,7 +85,7 @@
   var RUN_LOGO = '<span class="ms-logo"><small>내수동 교회 중등부</small><strong>작은예수</strong></span>';
   var RUN_TAB = {
     home: 'M4 11L12 4.5L20 11V20H14.5V14H9.5V20H4Z', check: 'M5 5H19V19H5ZM8.5 12L11 14.5L16 9.5',
-    users: 'M9 11A3.5 3.5 0 1 0 9 4A3.5 3.5 0 1 0 9 11M3 20Q3 14 9 14Q15 14 15 20M16 4.5Q19.5 5 19.5 8Q19.5 11 16 11M21 20Q21 15.5 17.5 14.5',
+    cap: 'M2.5 9.5L12 5L21.5 9.5L12 14ZM6.5 11.5V16.5Q12 20 17.500 16.5V11.5M21.5 9.5V15', cal: 'M4.5 6H19.5V20H4.5ZM4.5 10.5H19.5M8.5 3.5V7.5M15.5 3.5V7.5', users: 'M9 11A3.5 3.5 0 1 0 9 4A3.5 3.5 0 1 0 9 11M3 20Q3 14 9 14Q15 14 15 20M16 4.5Q19.5 5 19.5 8Q19.5 11 16 11M21 20Q21 15.5 17.5 14.5',
     pray: 'M12 20Q4 15 4.5 9.5Q5 5 9 5Q11 5 12 7.5Q13 5 15 5Q19.5 5 19.5 9.5Q20 15 12 20Z', grid: 'M4 7H20M4 12H20M4 17H20'
   };
   var RUN_ICON = { 'pastor.html': 'podium', 'attendance.html': 'watch', 'prayer.html': 'heart', 'students.html': 'shoe', 'lessons.html': 'book', 'worship-duty.html': 'flag', 'council.html': 'whistle', 'menu.html': 'cup',
@@ -133,11 +132,10 @@
           '<button type="button" class="r-avatar" data-r-open aria-label="전체 메뉴">' + (u ? esc(u.name.charAt(0)) : ic('grid', 18)) + '</button></div>') +
       '</div></header>';
 
-    var tabs = '<nav class="r-tabs" aria-label="하단 메뉴">' +
+    var tabs = '<nav class="r-tabs" style="grid-template-columns:repeat(4,1fr)" aria-label="하단 메뉴">' +
       TABS.filter(function (t) { return !off(t); }).map(function (t) {
         return '<a href="' + href(t) + '"' + (on(t[0]) ? ' class="on" aria-current="page"' : '') + '>' + tabIc(t[2]) + t[1] + '</a>';
       }).join('') +
-      '<button type="button" data-r-open' + (tabOnMore ? ' class="on"' : '') + '>' + tabIc('grid') + '전체</button>' +
     '</nav>';
 
     var groups = GROUPS.map(function (g) {

@@ -79,3 +79,8 @@ dashboard(Home) · pastor(담당 교역자·부장) · attendance(출석 입력)
 - 반 이름은 해마다 다른 아이들을 가리킨다. 지난 기록을 볼 때 기록의 `cell`로 판단하지 말고 학생 이름으로 볼 것(`ms-pastor.js` `cellEntered`).
 - 1학년 28명과 도희영(3-8)은 생일·연락처가 없다.
 - 목회자 화면·Home 전체 요약은 담당 교역자와 부장이 본다(`MS.seesPastorView`). 총무는 안 보임. 2027-01-01 사용자 결정, 중등부만.
+
+## 2027-01-01 네 칸 메뉴와 섬김표
+- 아래 메뉴는 홈·학생·선생님·일정. 홈(`dashboard.html`)이 바로 출석 입력이고 `attendance.html`은 홈으로 넘긴다
+- 명단·생일·선생님 섬김·주일 섬김표(`MS.SERVING`)는 `ms-data.js` 한 곳. `worship-duty.html`은 섬김표 화면으로 바뀌었고 `ms_worship_duty` 표와 `assets/ms-duty.js`는 쓰지 않는다
+- 카카오 로그인은 아직 꺼 두었다(`assets/ms-auth.js`의 `has()`). 비고와 연락처는 이 저장소에 적지 않는다

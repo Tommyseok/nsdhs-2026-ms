@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko" data-theme="run">
+<head>
+<meta charset="utf-8">
+<script src="ms-data.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="내수동 작은예수 2027">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF">
+<title>일정 · 작은예수</title>
+<link rel="stylesheet" href="assets/ms.css?v=1">
+<link rel="stylesheet" href="assets/ms-theme.css?v=2">
+<style>
+  [hidden] { display: none !important; }
+  h2.h { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 22px 0 2px; font-size: 18px; font-weight: 700; } h2.h a { padding: 12px 0; font-size: 14.5px; font-weight: 600; color: var(--r-accent-ink); text-decoration: none; }
+  .ev { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 0; border-bottom: 1px solid var(--r-line); } .ev .d { flex: none; width: 50px; text-align: center; line-height: 1.25; } .ev .d small { display: block; font-size: 12.5px; color: var(--r-muted); } .ev .d b { font-size: 22px; } .ev img { flex: none; width: 46px; height: 46px; border-radius: 50%; } .ev p { flex: 1; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; } .ev p small { display: block; font-size: 14px; font-weight: 400; color: var(--r-muted); } .ev em { flex: none; font-style: normal; font-size: 14px; font-weight: 600; color: var(--r-muted); } .ev em.n { color: var(--r-accent-ink); }
+  .no { padding: 16px 0; font-size: 15px; color: var(--r-muted); } .mo { width: 100%; min-height: 48px; border: 0; background: none; color: var(--r-accent-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body class="r-body">
+<div id="app-root">
+  <div data-r-nav></div>
+  <div class="run-hero"><div class="run-hero-in"><h1>일정</h1><p>중등부 일정, 주일 섬김, 생일</p></div></div>
+  <main class="r-wrap">
+    <h2 class="h">다가오는 일정<a href="admin.html" id="add" hidden>일정 올리기</a></h2><div id="ev"><p class="no">불러오는 중이에요.</p></div>
+    <h2 class="h">주일 섬김<a href="worship-duty.html">전체 보기</a></h2><div id="sv"></div>
+    <h2 class="h">생일</h2><div id="bd"></div>
+  </main>
+</div>
+<script src="assets/doodle.js?v=3"></script>
+<script src="assets/ms-nav.js?v=6"></script>
+<script src="assets/ms-auth.js?v=1"></script>
+<script>
+const $ = id => document.getElementById(id), E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const NAME = localStorage.getItem('mock_teacher'), IN = !!NAME && !!localStorage.getItem('access_pin'), MY = MS.TEACHERS.find(t => t.name === NAME) || { name: NAME, cell: null };
+if (!IN) location.replace('dashboard.html?next=' + location.pathname.split('/').pop());
+else RunnersNav.setUser({ name: MY.name, admin: !!MY.admin });
+RunnersNav.onLogout = async () => { try { await MsAuth.signOut(); } catch (e) { console.warn(e); } localStorage.removeItem('mock_teacher'); location.href = 'dashboard.html'; };
+const call = n => { const t = MS.TEACHERS.find(x => x.name === n) || {}; return n + (t.position === '전도사님' ? ' 전도사님' : t.position === '부장' ? ' 부장님' : ' 선생님'); };
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), md = s => +s.slice(5, 7) + '월 ' + +s.slice(8, 10) + '일';
+const T = ymd(new Date()), left = d => Math.round((new Date(d + 'T00:00:00') - new Date(T + 'T00:00:00')) / 864e5), dd = d => { const n = left(d); return `<em class="${n <= 7 ? 'n' : ''}">${!n ? '오늘' : n === 1 ? '내일' : n + '일 뒤'}</em>`; }, day = d => `<span class="d"><small>${+d.slice(5, 7)}월</small><b>${+d.slice(8, 10)}</b></span>`, wd = d => { const w = new Date(d + 'T00:00:00').getDay(); return w ? '일월화수목금토'[w] + '요일' : '주일'; };
+let ALL = false;
+function births() { // 60일 안. 우리 반이 먼저
+  const on = b => { const d = T.slice(0, 4) + '-' + b; return d < T ? (+T.slice(0, 4) + 1) + '-' + b : d; }, l = Object.entries(MS.BIRTHDAYS).filter(x => MS.STUDENT_TO_CELL[x[0]]).map(([n, b]) => ({ n, d: on(b), c: MS.STUDENT_TO_CELL[n] })).concat(Object.entries(MS.TEACHER_BIRTHDAYS).map(([n, b]) => ({ n, d: on(b), t: 1, c: call(n).slice(n.length + 1) }))).filter(x => left(x.d) <= 60).sort((a, b) => (b.c === MY.cell) - (a.c === MY.cell) || (a.d < b.d ? -1 : a.d > b.d ? 1 : a.n.localeCompare(b.n, 'ko')));
+  const g = Object.fromEntries(MS.ALL_STUDENTS.map(s => [s.name, s.gender]));
+  $('bd').innerHTML = (l.length ? (ALL ? l : l.slice(0, 6)).map(x => `<div class="ev"><img src="${RunFaces.by(x.n, g[x.n])}" alt=""><p>${E(x.n)}<small>${E(x.c)}${x.c === MY.cell ? ' · 우리 반' : ''} · ${md(x.d)}</small></p>${dd(x.d)}</div>`).join('') : '<p class="no">60일 안에 생일이 없어요.</p>') + (!ALL && l.length > 6 ? `<button type="button" class="mo" id="mo">${l.length - 6}명 더 보기</button>` : '');
+  if ($('mo')) $('mo').onclick = () => { ALL = true; births(); };
+}
+async function events() {
+  try {
+    const f = fetch('data/schedule.json').then(r => r.ok ? r.json() : {}).then(x => x.items || []).catch(() => []), l = (await f).filter(x => x.active !== false).concat(await MsAuth.rest('ms_schedule?select=date,title,note&active=eq.true')).filter(x => x.date >= T).sort((a, b) => a.date < b.date ? -1 : 1);
+    $('ev').innerHTML = l.length ? l.map(x => `<div class="ev">${day(x.date)}<p>${E(x.title)}<small>${wd(x.date)}${x.note ? ' · ' + E(x.note) : ''}</small></p>${dd(x.date)}</div>`).join('') : '<p class="no">올라온 일정이 아직 없어요.</p>';
+  } catch (e) { console.warn(e); $('ev').innerHTML = '<p class="no">일정을 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.</p>'; }
+}
+const C = MS.STUDENT_TO_CELL, mk = (k, c) => c && c === MY.cell ? `<span style="color:var(--r-accent-ink)">${E(k)}</span>` : E(k);
+function serve() { $('sv').innerHTML = MS.SERVING.filter(r => r[0] >= T).slice(0, 4).map(r => `<div class="ev">${day(r[0])}<p>기도 ${mk(r[1], C[r[1]])}, 봉독 ${mk(r[2], C[r[2]])}<small>헌금위원 ${mk(r[3], r[3])}</small></p></div>`).join('') || '<p class="no">남은 섬김이 없어요.</p>'; }
+if (IN) { $('add').hidden = !MY.admin; births(); events(); serve(); }
+</script>
+</body>
+</html>

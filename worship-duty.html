@@ -1,364 +1,56 @@
 <!doctype html>
-<html lang="ko" data-theme="run" data-page="worship-duty">
+<html lang="ko" data-theme="run">
 <head>
 <meta charset="utf-8">
 <script src="ms-data.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="작은예수">
+<meta name="apple-mobile-web-app-title" content="내수동 작은예수 2027">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>예배위원 · 작은예수</title>
-<meta name="theme-color" content="#F2F9F5">
+<meta name="theme-color" content="#FFFFFF">
+<title>주일 섬김표 · 작은예수</title>
 <link rel="stylesheet" href="assets/ms.css?v=1">
 <link rel="stylesheet" href="assets/ms-theme.css?v=2">
 <style>
-  /* 예배위원 전용 */
-  .pg-desc { margin: 6px 0 0; font-size: 14px; color: var(--r-muted); line-height: 1.55; max-width: 640px; }
-  .w-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .w-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; width: 100%; min-width: 0; padding: 14px; border: 0; border-radius: 16px; background: var(--r-sunken); color: inherit; font: inherit; text-align: left; cursor: pointer; } .w-card.on { box-shadow: inset 0 0 0 2px var(--r-accent); }
-  .w-card .when { display: block; font-size: 13px; font-weight: 600; color: var(--r-muted); } .w-card .cls { display: block; margin: 4px 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1.25; } .w-card.first { background: var(--r-accent); color: #fff; } .w-card.first .when, .w-card.first .who { color: rgba(255,255,255,.86); } .w-card.first.on { box-shadow: inset 0 0 0 2px var(--r-accent), inset 0 0 0 4px #fff; }
-  .w-card .who { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--r-ink2); word-break: keep-all; }
-  .w-sec { margin-top: 26px; scroll-margin-top: 76px; } .w-sec > h2 { margin: 0 0 8px; font-size: 17px; display: flex; align-items: center; gap: 8px; } .w-sec > p { margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: var(--r-muted); word-break: keep-all; }
-  .w-task { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 10px 0; border: 0; border-top: 1px solid var(--r-line); background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.45; text-align: left; word-break: keep-all; cursor: pointer; } .w-task::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 9px; background: var(--run-coral, #E4573D); } .w-task::after { content: "›"; margin-left: auto; color: var(--r-muted); font-size: 20px; }
-  .w-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 18px; padding: 0; list-style: none; } .w-steps li { padding-top: 8px; border-top: 3px solid var(--r-line); font-size: 13px; font-weight: 600; color: var(--r-muted); } .w-steps li.done { border-color: var(--r-accent); color: var(--r-ink); } .w-steps small { display: block; font-size: 12px; font-weight: 400; }
-  .w-role { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--r-line); } .w-role > b { flex: none; width: 44px; font-size: 14px; color: var(--r-muted); } .w-role > span { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; } .w-role .none { font-weight: 400; color: var(--r-muted); font-size: 15px; }
-  .w-who { display: flex; align-items: center; min-height: 40px; } .w-who button { margin-left: auto; min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--r-accent); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-  .duty-role-block { padding: 14px; margin-bottom: 8px; background: var(--r-sunken); border-radius: var(--r-radius-sm); } .duty-role-block h3 { margin: 0 0 10px; font-size: 15px; } .duty-role-block h3 small { font-size: 13px; font-weight: 500; color: var(--r-muted); }
-  .duty-pick-label { margin: 12px 0 6px; font-size: 12.5px; font-weight: 600; color: var(--r-muted); } .duty-pick-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-  .duty-pick-chip { min-height: 40px; padding: 8px 14px; border: 0; border-radius: 99px; background: var(--r-card); box-shadow: inset 0 0 0 1px var(--r-line); color: var(--r-ink2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } .duty-pick-chip.picked { background: var(--r-accent); box-shadow: none; color: #fff; }
-  .edit-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; } .w-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--r-muted); word-break: keep-all; }
-  .w-lead { margin-top: 26px; padding: 18px 16px; border-radius: 18px; background: var(--run-sky, #F2F9F5); } .w-lead h2 { margin: 0 0 4px; font-size: 16px; } .w-lead h2:not(:first-child) { margin-top: 24px; } .w-lead > p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--r-ink2); word-break: keep-all; } .w-lead .r-btn-soft, .w-lead .r-btn-ghost { background: var(--r-card); }
-  .w-lead .r-textarea { width: 100%; min-height: 170px; margin-top: 10px; box-sizing: border-box; background: var(--r-card); font-size: 16px; line-height: 1.6; } .lead-send { display: grid; gap: 8px; margin-top: 10px; }
-  .w-months { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; } .w-months .duty-pick-chip { flex: none; }
-  .w-row { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--r-line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .w-row .d { font-size: 15px; font-weight: 700; } .w-row .c { font-size: 15.5px; font-weight: 700; } .w-row .c small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--r-muted); word-break: keep-all; } .w-row.past { opacity: .55; } .w-row.on .d, .w-row.on .c { color: var(--r-accent); }
-  .empty { padding: 36px 16px; text-align: center; font-size: 14px; color: var(--r-muted); }
-  @media (min-width: 880px) { #app-root .r-wrap { max-width: 760px; } }
+  [hidden] { display: none !important; }
+  .nx { margin: 16px 0 6px; padding: 16px 18px; border-radius: 18px; background: var(--run-sky); } .nx h2 { margin: 0 0 8px; font-size: 18px; font-weight: 700; } .nx p { display: flex; gap: 14px; margin: 0; font-size: 16px; line-height: 1.9; } .nx p span { width: 44px; color: var(--r-muted); } .nx b { font-weight: 600; } .nx small, .sv small { color: var(--r-muted); font-size: 13.5px; font-weight: 400; }
+  .ms { position: relative; margin: 24px 0 2px; font-size: 17px; font-weight: 700; } .sv { display: grid; grid-template-columns: 46px 1fr 1fr 58px; gap: 8px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--r-line); font-size: 15px; line-height: 1.35; } .sv.hd { min-height: 34px; font-size: 13.5px; color: var(--r-muted); } .sv b { font-weight: 600; } .sv small { display: block; } .sv.old { opacity: .5; } .sv .me { color: var(--r-accent-ink); font-weight: 700; } .sv .me small { color: inherit; }
+  .mo { min-height: 46px; padding: 0; border: 0; background: none; color: var(--r-accent-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 </style>
-<link rel="stylesheet" href="assets/ms-pages.css?v=2">
-<script>/* 이미 들어온 분께는 입장 화면을 잠깐도 보이지 않게 한다. 화면 준비가 끝나면 페이지가 스스로 정한다 */
-(function(d){try{if(localStorage.getItem('access_pin')&&localStorage.getItem('mock_teacher')){d.classList.add('r-in');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('r-in')})}}catch(e){}})(document.documentElement)</script>
-<style>html.r-in #gate-root { display: none !important; }</style>
 </head>
 <body class="r-body">
-<script>/* 카톡에서 부탁 링크를 열면 로그인해 둔 휴대폰 브라우저로 넘긴다 */ if (/KAKAOTALK/i.test(navigator.userAgent) && /[?&]id=/.test(location.search)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);</script>
-
-<!-- 로그인 화면 -->
-<div id="gate-root">
-  <div class="r-gate">
-    <div class="r-gate-card">
-      <span class="ms-logo"><small>내수동 교회 중등부</small><strong>작은예수</strong></span>
-      <h1>예배위원</h1>
-      <p class="r-gate-sub">이번 주와 다음 주 예배위원, 한 달 차례를 봅니다.</p>
-      <div class="r-field">
-        <label for="pin-input">접근 코드</label>
-        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="관리자가 카톡으로 안내한 코드">
-      </div>
-      <div class="r-field">
-        <label for="teacher-select">이름</label>
-        <select id="teacher-select" class="r-select"></select>
-      </div>
-      <button class="r-btn r-btn-accent r-btn-block" onclick="mockLogin()">들어가기</button>
-      <div id="gate-err" class="r-err" style="margin-top:10px;text-align:center"></div>
-      <div class="r-gate-note">
-        매주 한 반씩 돌아가며 기도 1명, 헌금 2명을 맡아요.
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- 메인 -->
-<div id="app-root" style="display:none">
+<div id="app-root">
   <div data-r-nav></div>
-  <main class="r-wrap">
-    <div class="r-hello">
-      <div class="r-hello-sub" id="my-badge"></div>
-      <h1>예배위원</h1>
-    </div>
-    <p class="run-desc pg-desc">매주 한 반이 기도 1명, 헌금 2명을 맡아요 · 담당 <span id="lead-name"></span></p>
-    <div id="load" class="empty" role="status">불러오고 있어요.</div>
-    <div id="page" hidden>
-      <div class="w-two" id="two"></div>
-      <section class="w-sec" id="tasks"></section>
-      <section class="w-sec" id="month"></section>
-      <section class="w-sec" id="detail"></section>
-      <section id="lead"></section>
-    </div>
-
-    <footer class="r-foot">내수동교회 중등부 교사용</footer>
-  </main>
+  <div class="run-hero"><div class="run-hero-in"><h1>주일 섬김표</h1><p>기도는 3학년, 봉독은 2학년, 헌금위원은 1학년 반이 맡아요</p></div></div>
+  <main class="r-wrap"><div id="next"></div><div id="all"></div></main>
 </div>
-
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=5"></script>
-<script src="assets/ms-duty.js?v=1"></script>
-
+<script src="assets/ms-nav.js?v=6"></script>
+<script src="assets/ms-auth.js?v=1"></script>
 <script>
-const D = RunnersDuty, $ = id => document.getElementById(id);
-function escapeHtml(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id), E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const NAME = localStorage.getItem('mock_teacher'), IN = !!NAME && !!localStorage.getItem('access_pin'), MY = MS.TEACHERS.find(t => t.name === NAME) || { name: NAME, cell: null };
+if (!IN) location.replace('dashboard.html?next=' + location.pathname.split('/').pop());
+else RunnersNav.setUser({ name: MY.name, admin: !!MY.admin });
+RunnersNav.onLogout = async () => { try { await MsAuth.signOut(); } catch (e) { console.warn(e); } localStorage.removeItem('mock_teacher'); location.href = 'dashboard.html'; };
+const call = n => { const t = MS.TEACHERS.find(x => x.name === n) || {}; return n + (t.position === '전도사님' ? ' 전도사님' : t.position === '부장' ? ' 부장님' : ' 선생님'); };
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), md = s => +s.slice(5, 7) + '월 ' + +s.slice(8, 10) + '일';
+const T = ymd(new Date()), S = MS.SERVING, C = MS.STUDENT_TO_CELL, home = c => (MS.CELL_TEACHERS[c] || {}).homeroom || '', me = c => MY.cell && c === MY.cell ? ' class="me"' : '';
+let OLD = false;
+function draw() {
+  const n = S.find(r => r[0] >= T), who = k => `<b${me(C[k])}>${E(k)}</b> <small>${E(C[k] || '')}</small>`;
+  $('next').innerHTML = n ? `<section class="nx"><h2>${md(n[0])} 주일</h2><p><span>기도</span><i style="font-style:normal">${who(n[1])}</i></p><p><span>봉독</span><i style="font-style:normal">${who(n[2])}</i></p><p><span>헌금</span><i style="font-style:normal"><b${me(n[3])}>${E(n[3])}</b> <small>${E(home(n[3]))} 선생님</small></i></p></section>` : '';
+  const past = S.filter(r => r[0] < T).length, l = OLD ? S : S.slice(past); let m = '';
+  const cell = k => `<span${me(C[k])}><b>${E(k)}</b><small>${E(C[k] || '')}</small></span>`;
+  $('all').innerHTML = (past && !OLD ? `<button type="button" class="mo" id="old">지난 주일 ${past}번 보기</button>` : '') + l.map(r => { const k = r[0].slice(0, 7), h = k === m ? '' : `<h2 class="ms">${+k.slice(5)}월</h2><div class="sv hd"><span>주일</span><span>기도</span><span>봉독</span><span>헌금</span></div>`; m = k; return h + `<div class="sv${r[0] < T ? ' old' : ''}"><span>${+r[0].slice(8)}일</span>${cell(r[1])}${cell(r[2])}<span${me(r[3])}><b>${E(r[3])}</b></span></div>`; }).join('');
+  if ($('old')) $('old').onclick = () => { OLD = true; draw(); };
 }
-
-/* ============================================================
- * 2. 선생님 데이터 (ms-data.js)
- * ============================================================ */
-const TEACHERS = MS.TEACHERS;
-/* ============================================================
- * 2-C. 예배위원 배정 저장 (Supabase REST)
- * ============================================================ */
-const DUTY_REST = 'https://hycwzggbgnimuuhporwf.supabase.co/rest/v1';
-const DUTY_H = { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg', 'Content-Type': 'application/json' };
-const DutyDB = {
-  async list() { const r = await fetch(DUTY_REST + '/ms_worship_duty?select=*&active=eq.true', { headers: DUTY_H }); if (!r.ok) throw new Error('목록 실패 (' + r.status + ')'); return r.json(); },
-  async upsert(row) { const r = await fetch(DUTY_REST + '/ms_worship_duty', { method: 'POST', headers: Object.assign({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }, DUTY_H), body: JSON.stringify(row) }); if (!r.ok) throw new Error('저장 실패 (' + r.status + ')'); }
-};
-let DUTY_MAP = {}; // week -> row
-
-const PRIVATE_KEY = 'ms2026@jesus';
-
-function fillSelect() {
-  const sel = document.getElementById('teacher-select');
-  sel.innerHTML = '<option value="">이름을 고르세요</option>';
-  const groups = [
-    {label:'관리자 (운영진)', filter: t => t.admin},
-    {label:'반 담임', filter: t => !t.admin && t.cell},
-    {label:'그룹 보조·기타', filter: t => !t.admin && !t.cell},
-  ];
-  groups.forEach(g => {
-    const og = document.createElement('optgroup');
-    og.label = g.label;
-    TEACHERS.filter(g.filter).forEach(t => {
-      const opt = document.createElement('option');
-      opt.value = t.name;
-      const cellLabel = t.cell ? ' (' + t.cell + ')' : '';
-      opt.textContent = t.name + cellLabel + ' · ' + t.role;
-      og.appendChild(opt);
-    });
-    if (og.children.length > 0) sel.appendChild(og);
-  });
-  const saved = localStorage.getItem('mock_teacher');
-  if (saved) sel.value = saved;
-}
-function showErr(msg) { const el = document.getElementById('gate-err'); if (el) el.textContent = msg || ''; }
-function mockLogin() {
-  const pin = (document.getElementById('pin-input').value || '').trim();
-  const name = document.getElementById('teacher-select').value;
-  if (pin !== PRIVATE_KEY) { showErr('접근 코드가 맞지 않아요. 다시 확인해 주세요.'); return; }
-  if (!name) { showErr('이름을 골라 주세요.'); return; }
-  showErr('');
-  localStorage.setItem('mock_teacher', name);
-  localStorage.setItem('access_pin', pin);
-  showApp();
-}
-function logout() {
-  localStorage.removeItem('mock_teacher');
-  document.getElementById('app-root').style.display = 'none';
-  document.getElementById('gate-root').style.display = '';
-}
-
-function logAccess(teacher, page) {
-  if (!teacher) return;
-  try { const k = 'lastlog_' + page, n = Date.now(); if (n - (+(localStorage.getItem(k) || 0)) < 1800000) return; localStorage.setItem(k, String(n)); } catch (e) {}
-  fetch('https://hycwzggbgnimuuhporwf.supabase.co/rest/v1/ms_access_log', {
-    method: 'POST',
-    headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-    body: JSON.stringify({ teacher: teacher, page: page })
-  }).catch(function () {});
-}
-
-/* ============================================================
- * 3. 진입
- * ============================================================ */
-let MY = null, WEEK = null, MONTH = null, PICK = null, KIND = null; // PICK: 봉사자를 고르는 중, KIND: 보낼 글의 종류
-const row = week => DUTY_MAP[week] || {}, classesFor = week => D.classes(week, row(week)), lead = () => D.isLead(MY);
-const isMine = week => !!MY && D.teachers(week, row(week)).some(t => t.n === MY.name);
-const canPick = week => lead() || isMine(week);
-const ko = week => { const [y, m, d] = week.split('-').map(Number); return m + '월 ' + d + '일 ' + (new Date(y, m - 1, d).getDay() ? '' : '주일'); };
-const names = (r, f) => Array.isArray(r[f]) ? r[f] : [];
-const tag = r => { const [t, c] = D.status(r); return '<span class="r-tag' + (c ? ' r-tag-' + c : '') + '">' + t + '</span>'; };
-
-async function showApp() {
-  const me = TEACHERS.find(t => t.name === localStorage.getItem('mock_teacher'));
-  if (!me) { logout(); return; }
-  MY = me;
-  logAccess(me.name, 'worship-duty');
-  $('gate-root').style.display = 'none';
-  $('app-root').style.display = '';
-  $('my-badge').textContent = me.name + (MS.isPastor(me) ? ' ' + me.position : ' 선생님');
-  $('lead-name').textContent = D.leads().join(', ') + ' 선생님';
-  if (window.RunnersNav) { RunnersNav.setUser({ name: me.name, admin: !!me.admin }); RunnersNav.onLogout = logout; }
-  try {
-    const rows = await DutyDB.list();
-    DUTY_MAP = {}; rows.forEach(r => { DUTY_MAP[r.week] = r; });
-  } catch (e) { console.warn(e); $('load').textContent = '불러오지 못했어요. 새로고침해 주세요.'; return; }
-  const asked = new URLSearchParams(location.search).get('id') || '', linked = /^\d{4}-\d{2}-\d{2}$/.test(asked) && new Date(asked + 'T00:00:00').getDay() === 0; // 카톡이나 알림으로 받은 주일
-  WEEK = linked ? asked : D.coming(); MONTH = (linked ? asked : D.add(D.coming(), 7)).slice(0, 7);
-  $('load').hidden = true; $('page').hidden = false; draw();
-  if (linked) $('detail').scrollIntoView({ behavior: 'instant' });
-}
-function draw() { drawTwo(); drawTasks(); drawDetail(); drawLead(); drawMonth(); }
-function go(week, kind) { WEEK = week; PICK = null; KIND = kind || null; draw(); $(kind && lead() && kind !== 'short' && !isMine(week) ? 'lead-msg' : 'detail').scrollIntoView({ behavior: 'smooth' }); }
-
-/* 이번 주일과 다음 주일 */
-function drawTwo() {
-  const a = D.coming(), one = (w, label, first) => {
-    const r = row(w), who = D.ROLES.filter(x => names(r, x.field).length).map(x => x.label + ' ' + names(r, x.field).join(', ')).join('<br>');
-    return '<button type="button" class="w-card' + (first ? ' first' : '') + (w === WEEK ? ' on' : '') + '" onclick="go(\'' + w + '\')"><span class="when">' + label + ' ' + D.md(w) + '</span><span class="cls">' + escapeHtml(classesFor(w).join(', ')) + '</span>' + tag(r) + (who ? '<span class="who">' + who.split('<br>').map(escapeHtml).join('<br>') + '</span>' : '') + '</button>';
-  };
-  $('two').innerHTML = one(a, D.days(a) ? '이번 주일' : '오늘', 1) + one(D.add(a, 7), '다음 주일');
-}
-function drawTasks() {
-  const t = D.tasks(DUTY_MAP, MY.name, lead());
-  $('tasks').hidden = !t.length;
-  $('tasks').innerHTML = '<h2>지금 할 일</h2>' + t.map(x => '<button type="button" class="w-task" onclick="' + (x.kind === 'month' ? 'sendMonth(\'' + x.ym + '\')' : 'go(\'' + x.week + '\',\'' + x.kind + '\')') + '">' + escapeHtml(x.text) + '</button>').join('');
-}
-
-/* 고른 주일 */
-function drawDetail() {
-  const w = WEEK, r = row(w), cls = classesFor(w), ts = D.teachers(w, r), left = D.days(w), box = $('detail');
-  const head = '<h2>' + escapeHtml(ko(w)) + ' · ' + escapeHtml(cls.join(', ')) + (isMine(w) ? ' <span class="r-tag r-tag-ok">우리 반</span>' : '') + '</h2>' + (ts.length ? '<p>' + escapeHtml(ts.map(t => t.n).join(', ')) + ' 선생님</p>' : '');
-  if (PICK) { box.innerHTML = head + pickHtml(w); return; }
-  const step = (n, on, by) => '<li' + (on ? ' class="done"' : '') + '>' + n + '<small>' + (on ? '됐어요' : by) + '</small></li>';
-  const steps = '<ol class="w-steps">' + step('부탁', r.asked_at || r.confirmed, D.md(D.add(w, -14)) + '까지') + step('정하기', r.confirmed, D.md(D.add(w, -7)) + '까지') + step('최종 확인', r.final_at, D.md(D.add(w, -7)) + '부터') + step('알리기', r.told_at, '확인 뒤') + '</ol>';
-  const students = new Set(cls.flatMap(c => D.info(c, w).students));
-  const people = D.ROLES.concat(names(r, 'usher_people').length ? [{ label: '안내', field: 'usher_people' }] : []).map(x => {
-    const a = names(r, x.field);
-    return '<div class="w-role"><b>' + x.label + '</b><span>' + (a.length ? a.map(n => '<span class="w-who">' + escapeHtml(n) + (canPick(w) && r.confirmed && left >= 0 && students.has(n) ? '<button type="button" data-n="' + escapeHtml(n) + '" data-r="' + x.label + '" onclick="tellOne(this)">학생에게 알리기</button>' : '') + '</span>').join('') : '<span class="none">아직 안 정했어요</span>') + '</span></div>';
-  }).join('');
-  let act = '';
-  if (left >= 0 && canPick(w)) {
-    act = '<div class="edit-actions">' + (r.confirmed && !r.final_at && left <= 7 ? '<button class="r-btn r-btn-accent" onclick="finalOk(this)">이대로 최종 확인</button>' : '') +
-      '<button class="r-btn ' + (r.confirmed ? 'r-btn-soft' : 'r-btn-accent') + '" onclick="startPick()">' + (r.confirmed ? '봉사자 바꾸기' : '봉사자 정하기') + '</button></div>' +
-      '<p class="w-note">' + (r.final_at ? escapeHtml((r.final_by || '') + ' 선생님이 최종 확인했어요. 바꾸면 다시 확인해야 해요.') : r.confirmed ? (left <= 7 ? '학생들이 그날 올 수 있는지 한 번 더 물어본 뒤 눌러 주세요.' : '최종 확인은 ' + D.md(D.add(w, -7)) + '부터 할 수 있어요.') : D.lacking(r) < 3 ? D.lacking(r) + '명이 모자라요. 담당 선생님이 함께할 반을 더해 줄 거예요.' : '') + '</p>';
-  }
-  box.innerHTML = head + steps + people + act;
-}
-function startPick() { const r = row(WEEK); PICK = {}; D.ROLES.forEach(x => { PICK[x.field] = names(r, x.field).slice(); }); drawDetail(); }
-function pickHtml(w) {
-  const cls = classesFor(w), role = n => (D.ROLES.find(x => PICK[x.field].includes(n)) || {}).field;
-  const chip = (n, f) => '<button type="button" class="duty-pick-chip' + (role(n) === f ? ' picked' : '') + '" aria-pressed="' + (role(n) === f) + '" data-field="' + f + '" data-name="' + escapeHtml(n) + '" onclick="pickOne(this)">' + escapeHtml(n) + '</button>';
-  const alts = (MS.PASTOR ? [MS.PASTOR.name + ' ' + MS.PASTOR.position] : []).concat('최규민 부장').concat(D.teachers(w, row(w)).map(t => t.n + ' (' + t.c + ' 선생님)'));
-  // 반이 바뀌어 명단에 없는 사람도 고른 상태면 보여 준다
-  const known = new Set(cls.flatMap(c => D.info(c, w).students).concat(alts));
-  const short = D.ROLES.reduce((s, x) => s + x.need - PICK[x.field].length, 0);
-  return D.ROLES.map(x => '<div class="duty-role-block"><h3>' + x.label + ' <small>' + PICK[x.field].length + '/' + x.need + '명</small></h3>' +
-      cls.map(c => { const st = D.info(c, w).students; return '<div class="duty-pick-label">' + escapeHtml(c) + ' 학생</div><div class="duty-pick-grid">' + (st.length ? st.map(n => chip(n, x.field)).join('') : '<span class="w-note" style="margin:0">학생 명단이 없어요.</span>') + '</div>'; }).join('') +
-      '<div class="duty-pick-label">학생이 모자랄 때</div><div class="duty-pick-grid">' + alts.concat(PICK[x.field].filter(n => !known.has(n))).map(n => chip(n, x.field)).join('') + '</div></div>').join('') +
-    '<div class="edit-actions"><button class="r-btn r-btn-accent" id="pick-save" onclick="savePick(this)"' + (short === 3 ? ' disabled' : '') + '>' + (short ? '모자란 채로 저장' : '봉사자 정하기 완료') + '</button><button class="r-btn r-btn-ghost" onclick="PICK=null;drawDetail()">취소</button></div>' +
-    '<p class="w-note" id="pick-msg" role="status">' + (short === 3 ? '기도 1명, 헌금 2명을 골라 주세요.' : short ? short + '명이 모자라요. 그대로 저장하면 담당 선생님이 함께할 반을 찾아요.' : '') + '</p>';
-}
-function pickOne(btn) {
-  const n = btn.dataset.name, f = btn.dataset.field, x = D.ROLES.find(r => r.field === f), had = PICK[f].includes(n);
-  if (!had && x.need > 1 && PICK[f].length >= x.need) { $('pick-msg').textContent = x.label + '은 ' + x.need + '명이에요. 고른 사람을 한 번 눌러 뺀 뒤 골라 주세요.'; $('pick-msg').scrollIntoView({ block: 'nearest' }); return; }
-  D.ROLES.forEach(r => { PICK[r.field] = PICK[r.field].filter(y => y !== n); }); // 한 사람은 한 가지만
-  if (!had) PICK[f] = x.need === 1 ? [n] : PICK[f].concat(n);
-  drawDetail();
-}
-const now = () => new Date().toISOString();
-/* 바뀐 칸만 저장한다. 처음 저장하는 주는 그때의 반을 함께 적어 차례가 나중에 바뀌지 않게 한다 */
-async function save(week, patch) {
-  const body = Object.assign({ id: week, week, class: classesFor(week).join(','), updated_by: MY.name, updated_at: now() }, patch);
-  await DutyDB.upsert(body); DUTY_MAP[week] = Object.assign({}, DUTY_MAP[week], body);
-}
-async function act(btn, job) { btn.disabled = true; try { await job(); draw(); return true; } catch (e) { console.error(e); btn.disabled = false; alert('저장하지 못했어요. 다시 눌러 주세요.'); return false; } }
-async function savePick(btn) {
-  const p = PICK, full = D.ROLES.every(x => p[x.field].length === x.need);
-  await act(btn, async () => { await save(WEEK, Object.assign({}, p, { confirmed: full, final_at: null, final_by: null, told_at: null })); PICK = null; });
-  if (!PICK) $('detail').scrollIntoView({ behavior: 'smooth' });
-}
-function finalOk(btn) { return act(btn, () => save(WEEK, { final_at: now(), final_by: MY.name })); }
-
-/* ============================================================
- * 3-B. 담당 메뉴: 섬길 반, 카톡
- * ============================================================ */
-const link = week => location.origin + location.pathname + '?id=' + week;
-const peopleText = r => D.ROLES.map(x => x.label + ': ' + (names(r, x.field).join(', ') || '아직')).join('\n');
-const TEXT = {
-  ask: w => '[작은예수 예배위원]\n' + ko(w) + '은 ' + classesFor(w).join(', ') + ' 차례예요.\n기도 1명, 헌금 2명을 ' + (D.days(w) > 7 ? D.md(D.add(w, -7)) + '까지' : '되도록 빨리') + ' 정해 주세요. 인원이 모자라면 있는 만큼만 골라 저장해 주세요.\n' + link(w),
-  check: w => '[작은예수 예배위원 최종 확인]\n' + ko(w) + ' ' + classesFor(w).join(', ') + '\n' + peopleText(row(w)) + '\n학생들이 그날 올 수 있는지 한 번 더 물어보고, 아래에서 "이대로 최종 확인"을 눌러 주세요.\n' + link(w),
-  tell: w => '[작은예수 예배위원]\n' + ko(w) + ' ' + classesFor(w).join(', ') + '\n' + peopleText(row(w)),
-};
-const KINDS = { ask: '부탁하기', check: '최종 확인 받기', tell: '모두에게 알리기' };
-const kindNow = w => { const r = row(w); return !r.confirmed ? 'ask' : !r.final_at ? 'check' : 'tell'; };
-function drawLead() {
-  const box = $('lead'), w = WEEK, r = row(w);
-  if (!lead() || D.days(w) < 0) { box.innerHTML = ''; return; }
-  const on = classesFor(w), help = D.helper(w), ts = D.teachers(w, r), none = on.filter(c => !D.info(c, w).teachers.length), k = KINDS[KIND] ? KIND : kindNow(w);
-  box.innerHTML = '<div class="w-lead"><h2 id="lead-msg" style="scroll-margin-top:80px">카톡 보내기</h2><p>' + escapeHtml(ko(w)) + '. 누르면 공유 창이 떠요. 카카오톡과 받을 분을 골라 주세요.</p>' +
-    '<div class="duty-pick-grid">' + Object.keys(KINDS).map(x => '<button type="button" class="duty-pick-chip' + (x === k ? ' picked' : '') + '" aria-pressed="' + (x === k) + '" onclick="KIND=\'' + x + '\';drawLead()"' + (x !== 'ask' && !r.confirmed ? ' disabled style="opacity:.45"' : '') + '>' + KINDS[x] + '</button>').join('') + '</div>' +
-    '<textarea class="r-textarea" id="ask-text" aria-label="보낼 글">' + escapeHtml(TEXT[k](w)) + '</textarea>' +
-    '<div class="lead-send">' + (k === 'tell' ? '' : ts.map(t => '<button class="r-btn r-btn-accent r-btn-block" data-to="' + escapeHtml(t.n) + '" onclick="sendAsk(this,\'' + k + '\')">' + escapeHtml(t.n) + ' 선생님에게 (' + escapeHtml(t.c) + ')</button>').join('')) +
-      '<button class="r-btn ' + (k === 'tell' || !ts.length ? 'r-btn-accent' : 'r-btn-soft') + ' r-btn-block" onclick="sendAsk(this,\'' + k + '\')">단톡방에 보내기</button></div>' +
-    (none.length && k !== 'tell' ? '<p class="w-note">' + escapeHtml(none.join(', ')) + ' 담임이 명단에 없어요.</p>' : '') + '<p class="w-note" id="ask-msg" role="status"></p>' +
-    '<h2 id="lead-cls">섬길 반</h2><p>인원이 모자라면 함께할 반을 더하세요.' + (on.includes(help) ? '' : ' 차례가 가장 먼 ' + escapeHtml(help) + '을 추천해요.') + '</p>' +
-    '<div class="duty-pick-grid" id="lead-classes">' + D.list(w).map(c => '<button type="button" class="duty-pick-chip' + (on.includes(c) ? ' picked' : '') + '" aria-pressed="' + on.includes(c) + '" data-name="' + escapeHtml(c) + '" onclick="this.setAttribute(\'aria-pressed\',this.classList.toggle(\'picked\'))">' + escapeHtml(c) + '</button>').join('') + '</div>' +
-    '<div class="edit-actions"><button class="r-btn r-btn-soft" onclick="saveClasses(this)">반 저장</button></div></div>';
-}
-async function saveClasses(btn) {
-  const w = WEEK, old = classesFor(w), picked = Array.from(document.querySelectorAll('#lead-classes .picked')).map(b => b.dataset.name);
-  if (!picked.length) { alert('섬길 반을 하나 이상 골라 주세요'); return; }
-  const first = D.rule(w); picked.sort((a, b) => (b === first) - (a === first)); // 원래 차례인 반을 앞에
-  const gone = old.filter(c => !picked.includes(c)), fresh = picked.filter(c => !old.includes(c));
-  if (!gone.length && !fresh.length) return;
-  const r = row(w), patch = { class: picked.join(',') };
-  if (gone.length) { // 빠진 반의 학생·선생님은 맡은 자리에서도 뺀다
-    let cut = false;
-    D.ROLES.forEach(x => { const keep = names(r, x.field).filter(n => !gone.some(c => D.info(c, w).students.includes(n) || n.endsWith(' (' + c + ' 선생님)'))); if (keep.length !== names(r, x.field).length) cut = true; patch[x.field] = keep; });
-    if (cut) Object.assign(patch, { confirmed: false, final_at: null, final_by: null, told_at: null });
-  }
-  if (fresh.length && !(r.confirmed && !gone.length)) patch.asked_at = null; // 새로 더한 반에도 부탁해야 한다
-  KIND = null; await act(btn, () => save(w, patch));
-}
-/* 공유 창을 띄운다. 없으면 복사. 보냈거나 복사했으면 true */
-async function share(text, say) {
-  if (navigator.share) { try { await navigator.share({ text }); return true; } catch (e) { if (e && e.name === 'AbortError') return false; } }
-  try { await navigator.clipboard.writeText(text); say('글을 복사했어요. 카톡에 붙여 넣어 주세요.'); } catch (e) { prompt('아래 글을 복사해 주세요', text); }
-  return true;
-}
-async function sendAsk(btn, k) {
-  const w = WEEK, to = btn.dataset.to, text = (to ? to + ' 선생님, 안녕하세요.\n' : '') + $('ask-text').value.trim(); let said = '';
-  if (!await share(text, t => { said = t; })) return;
-  const stamp = k === 'ask' ? 'asked_at' : k === 'tell' ? 'told_at' : '';
-  if (stamp) { try { await save(w, { [stamp]: now() }); } catch (e) { console.error(e); said = '보냈지만 표시를 저장하지 못했어요.'; } }
-  const keep = $('ask-text').value; KIND = k; drawTwo(); drawTasks(); drawDetail(); drawLead(); drawMonth(); $('ask-text').value = keep; $('ask-msg').textContent = said;
-}
-function tellOne(btn) {
-  return share(btn.dataset.n + ' 학생, 안녕하세요.\n' + ko(WEEK) + ' 중등부 예배에서 ' + (btn.dataset.r === '기도' ? '기도를' : btn.dataset.r + '을') + ' 맡아 주세요. 못 오게 되면 미리 알려 주세요.', t => alert(t));
-}
-
-/* 한 달 라인업 */
-function drawMonth() {
-  const ms = []; D.months().forEach(x => ms.push(x));
-  $('month').innerHTML = '<h2>한 달 라인업</h2><div class="w-months">' + ms.map(x => '<button type="button" class="duty-pick-chip' + (x === MONTH ? ' picked' : '') + '" aria-pressed="' + (x === MONTH) + '" onclick="MONTH=\'' + x + '\';drawMonth()">' + +x.slice(5) + '월</button>').join('') + '</div>' +
-    D.sundays(MONTH).map(w => { const r = row(w), ts = D.teachers(w, r), who = D.ROLES.flatMap(x => names(r, x.field)).join(', ');
-      return '<button type="button" class="w-row' + (D.days(w) < 0 ? ' past' : '') + (w === WEEK ? ' on' : '') + '" onclick="go(\'' + w + '\')"><span class="d">' + D.md(w) + '</span><span class="c">' + escapeHtml(classesFor(w).join(', ')) + '<small>' + escapeHtml(who || (ts.length ? ts.map(t => t.n).join(', ') + ' 선생님' : '담임 미정')) + '</small></span>' + (D.days(w) < 0 && !r.confirmed ? '' : tag(r)) + '</button>'; }).join('') +
-    (lead() && D.days(D.sundays(MONTH).at(-1)) >= 0 ? '<div class="edit-actions"><button class="r-btn r-btn-soft r-btn-block" onclick="sendMonth(MONTH)">' + +MONTH.slice(5) + '월 라인업 카톡으로 보내기</button></div><p class="w-note" id="month-msg" role="status">' + ((DUTY_MAP['M' + MONTH] || {}).told_at ? '이미 한 번 보냈어요.' : '') + '</p>' : '');
-  const s = document.querySelector('.w-months'), on = s.querySelector('.picked'); s.scrollLeft = on ? on.offsetLeft - s.offsetLeft - 40 : 0;
-}
-async function sendMonth(ym) {
-  const text = '[작은예수 예배위원] ' + +ym.slice(5) + '월 차례\n' + D.sundays(ym).filter(w => D.days(w) >= 0).map(w => { const ts = D.teachers(w, row(w)); return D.md(w) + ' ' + classesFor(w).join(', ') + (ts.length ? ' (' + ts.map(t => t.n).join(', ') + ')' : ''); }).join('\n') + '\n기도 1명, 헌금 2명이에요. 담임 선생님은 차례 한 주 전까지 정해 주세요.\n' + location.origin + location.pathname;
-  let said = '보냈어요.'; if (!await share(text, t => { said = t; })) return;
-  const id = 'M' + ym; try { const b = { id, week: id, class: '라인업', told_at: now(), updated_by: MY.name, updated_at: now() }; await DutyDB.upsert(b); DUTY_MAP[id] = b; } catch (e) { console.error(e); said = '보냈지만 표시를 저장하지 못했어요.'; }
-  MONTH = ym; drawTasks(); drawMonth(); $('month-msg').textContent = said; $('month').scrollIntoView({ behavior: 'smooth' });
-}
-
-/* ============================================================
- * 4. 초기화
- * ============================================================ */
-fillSelect();
-const savedPin = localStorage.getItem('access_pin');
-const savedName = localStorage.getItem('mock_teacher');
-if (savedPin === PRIVATE_KEY && savedName && TEACHERS.find(t => t.name === savedName)) {
-  showApp();
-}
-document.getElementById('pin-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') mockLogin();
-});
+if (IN) draw();
 </script>
-
-
 </body>
 </html>

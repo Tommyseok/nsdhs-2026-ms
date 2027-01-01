@@ -1,0 +1,27 @@
+/* 중등부 선생님 카카오 로그인. ms-data.js 다음에 부른다. 로그인한 적이 있거나 필요할 때만 로그인 부품을 내려받는다
+   누가 무엇을 볼 수 있는지는 저장소가 정한다(ms_private). 이 파일은 받은 것만 넘긴다 */
+window.MsAuth = (function () {
+  var URL_BASE = 'https://hycwzggbgnimuuhporwf.supabase.co', KEY = 'nsdhs-ms-auth', made = null;
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg';
+  function has() { return false; try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
+  function client() {
+    return made = made || new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = 'assets/vendor/supabase-js-2.121.0.js';
+      s.onload = function () { ok(supabase.createClient(URL_BASE, ANON, { auth: { storageKey: KEY, flowType: 'pkce', detectSessionInUrl: false, persistSession: true, autoRefreshToken: true } })); };
+      s.onerror = function () { made = null; s.remove(); no(new Error('load')); }; document.head.append(s);
+    });
+  }
+  async function rpc(name, args) { var r = await (await client()).rpc(name, args || {}); if (r.error) { var e = new Error(r.error.message || 'rpc'); e.code = r.error.code; throw e; } return r.data; }
+  async function session() { var r = await (await client()).auth.getSession(); if (r.error && r.error.name === 'AuthRetryableFetchError') throw r.error; return r.data.session; }
+  /* 연결된 선생님이면 내 정보, 아니면 null. 인터넷이 끊긴 것은 오류로 알린다 */
+  async function who() {
+    if (!has() || !await session()) return null; var m = await rpc('ms_me'); if (!m || !m.linked) return null;
+    try { localStorage.setItem('mock_teacher', m.name); } catch (e) {} return m;
+  }
+  return {
+    has: has, client: client, rpc: rpc, session: session, who: who, me: function () { return rpc('ms_me'); },
+    rest: async function (path) { var r = await fetch(URL_BASE + '/rest/v1/' + path, { headers: { apikey: ANON, Authorization: 'Bearer ' + ANON } }); if (!r.ok) throw new Error('rest ' + r.status); return r.json(); },
+    signIn: async function () { var r = await (await client()).auth.signInWithOAuth({ provider: 'custom:kakao', options: { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, '') + 'login.html' } }); if (r.error) throw r.error; },
+    signOut: async function () { if (has()) await (await client()).auth.signOut({ scope: 'local' }); }
+  };
+})();
