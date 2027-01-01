@@ -83,6 +83,9 @@
   }
   @media (prefers-reduced-motion: reduce) { .at-s button { transition: none; } }
   .ms-yard-wrap { margin: 2px -20px 0; } .ms-yard-wrap .ms-yard { max-width: 470px; margin: 0 auto; } @media (min-width: 880px) { .ms-yard-wrap .ms-yard { margin: 0; } }
+  .ch { position: relative; background: #fff; overflow: hidden; } .ch-in { position: relative; max-width: 1120px; margin: 0 auto; height: min(63.8vw, 300px); } .ch .run-hero-in { position: absolute; z-index: 1; left: 0; top: 0; padding: 8px 20px 0; } .ch img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 470px; height: auto; } .ch p { margin-top: 4px; }
+  @media (min-width: 880px) { .ch-in { height: 290px; } .ch img { left: auto; right: 20px; transform: none; width: 450px; } .ch .run-hero-in { padding-top: 60px; } }
+  @media (max-width: 340px) { .run-hero.ch h1 { font-size: 28px; } }
 </style>
 <script>/* 이미 들어온 분께는 입장 화면을 잠깐도 보이지 않게 한다. 화면 준비가 끝나면 페이지가 스스로 정한다 */
 (function(d){try{if(localStorage.getItem('access_pin')&&localStorage.getItem('mock_teacher')){d.classList.add('r-in');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('r-in')})}}catch(e){}})(document.documentElement)</script>
@@ -114,10 +117,12 @@
 <!-- 메인 -->
 <div id="app-root" style="display:none">
   <div data-r-nav></div>
-  <div class="run-hero"><div class="run-hero-in">
+  <div class="run-hero ch"><div class="ch-in"><div class="run-hero-in">
     <h1 id="att-title">출석</h1>
     <p id="att-sub"></p>
-  </div></div>
+  </div><img id="hero-pic" src="assets/art/hero.webp" width="1170" height="747" alt="교회 앞에 모인 아이들"></div></div>
+  <script>/* 종이 울리고 아이들이 뛰는 그림은 화면이 다 뜬 뒤에. 움직임 줄이기나 데이터 절약을 켠 휴대폰은 멈춘 그림 */
+  addEventListener('load', function () { var c = navigator.connection; if (matchMedia('(prefers-reduced-motion: reduce)').matches || c && c.saveData) return; var m = new Image(); m.onload = function () { document.getElementById('hero-pic').src = m.src; }; m.src = 'assets/art/hero-move.webp'; });</script>
   <main class="r-wrap">
     <div class="cell-tabs" id="cell-tabs"></div>
     <div class="week-bar">
