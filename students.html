@@ -29,6 +29,13 @@
   .bx { margin: 0 0 16px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--r-line); } .it { padding: 14px 16px; } .it + .it { border-top: 1px solid var(--r-line); } .it dt { font-size: 13.5px; color: var(--r-muted); } .it dd { margin: 3px 0 0; font-size: 16.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; } .it dd.e { font-size: 15px; color: var(--r-muted); } .it dd small { display: block; font-size: 13.5px; color: var(--r-muted); } .ac { display: flex; gap: 8px; margin-top: 10px; } .ac a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: var(--r-accent-soft); color: var(--r-accent-ink); font-size: 15.5px; font-weight: 700; text-decoration: none; } .ac a + a { background: var(--r-sunken); color: var(--r-ink); }
   .fm label, .fm legend { display: block; margin: 16px 0 6px; padding: 0; font-size: 14px; font-weight: 700; } .fm fieldset { margin: 0; padding: 0; border: 0; } .fm .r-input, .fm .r-select, .fm textarea { width: 100%; min-height: 48px; font-size: 16px; } .pa { display: grid; grid-template-columns: 108px 1fr; gap: 8px; margin-bottom: 12px; } .pa .r-input:last-child { grid-column: 1 / -1; } .fm .r-btn { width: 100%; margin-top: 18px; } .er { min-height: 22px; margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--r-warn-ink); } .er.ok { color: var(--r-accent-ink); }
   .sw a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; color: var(--r-muted); font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; word-break: keep-all; } .sw [aria-current] { background: #fff; color: var(--r-ink); box-shadow: 0 1px 3px rgba(23,23,26,.12); }
+  /* 누르는 반응: 네 화면이 같다 (guide.py) */
+  .gl { margin: 2px 0 0; font-size: 15px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; color: var(--r-accent-ink); word-break: keep-all; }
+  :is(#app-root, #sh) :is(button, .hb, .qk a, .ac a) { transition: transform .1s ease-out; } :is(#app-root, #sh) :is(.at-s, .kl-w, .pn-m, .pn-f, .all-g, .an, .my, .ft, .sg, .gs, .grp, .ac, .qk) > :is(button, a):active, #sh :is(.gb, .sb):active, #app-root .hb:active { transform: scale(.96); opacity: 1; }
+  :is(#app-root, #sh) :is(.fs, .md, .gr, .yard, .ro) button :is(svg, img) { transition: transform .1s ease-out, box-shadow .1s ease-out; } :is(#app-root, #sh) :is(.fs, .md, .gr, .yard, .ro) button:active :is(svg, img) { transform: scale(.94); opacity: 1; } :is(#app-root, #sh) :is(.fs, .md, .gr, .ro) button:active :is(svg, img) { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--r-accent); } #app-root .tc:active .nm { background: var(--r-accent); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { :is(#app-root, #sh) :is(button, a), :is(#app-root, #sh) button :is(svg, img) { transform: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: no-preference) { .nx { animation: nx .24s ease-out; } @keyframes nx { from { opacity: 0; transform: translateY(8px); } } .at-r.hit .at-l img { animation: hit .36s ease-out; } @keyframes hit { 0% { transform: scale(.88); } 50% { transform: scale(1.1); } } }
+  .gl { margin: 14px 0 2px; }
 </style>
 </head>
 <body class="r-body">
@@ -39,7 +46,7 @@
 </div>
 <script>/* 학생 정보. 반과 이름, 생일(월, 일)은 ms-data.js에서, 연락처와 비고는 카카오로 로그인한 분에게 저장소(ms_students)가 볼 수 있는 학생만 준다. 받은 것은 화면에만 두고 휴대폰에 저장하지 않는다 */</script>
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=8"></script>
+<script src="assets/ms-nav.js?v=9"></script>
 <script src="assets/ms-auth.js?v=2"></script>
 <script>
 const $ = id => document.getElementById(id), E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -64,7 +71,7 @@ function list() {
   dirty = false; const mine = TAB === 'mine', all = MS.ALL_STUDENTS.length; top_('학생', mine ? `${MY.cell} ${MS.CELL_STUDENTS[MY.cell].length}명` : `학생 ${all}명`);
   const grp = (t, side, l) => l.length ? `<h2 class="cl">${E(t)} <span>${E(side)}</span></h2><div class="gr">${l.map(n => `<button type="button" class="k" data-n="${E(n)}">${img(n)}<b>${E(n)}</b>${dots(n)}</button>`).join('')}</div>` : '', hit = s => (!G || String(s.grade) === G) && (!Q || s.name.includes(Q));
   const body = () => MS.CELL_ORDER.map(c => grp(c, home(c) + ' 선생님', MS.CELL_STUDENTS[c].filter(hit).map(s => s.name))).join('') + grp('반 없음', '', MS.UNASSIGNED.filter(hit).map(s => s.name)) || '<p class="d">맞는 학생이 없어요.</p>';
-  M.innerHTML = `<div class="sw" role="group" aria-label="학생 메뉴"><a href="attendance.html">이번 주 출석</a>${MY.cell ? `<button type="button" data-tab="mine" aria-pressed="${mine}">우리 반 정보</button>` : ''}<button type="button" data-tab="all" aria-pressed="${!mine}">전체 구성원</button></div>` + (ERR ? '<p class="er" role="alert">연락처를 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.</p>' : '')
+  M.innerHTML = `<div class="sw" role="group" aria-label="학생 메뉴"><a href="attendance.html">이번 주 출석</a>${MY.cell ? `<button type="button" data-tab="mine" aria-pressed="${mine}">우리 반 정보</button>` : ''}<button type="button" data-tab="all" aria-pressed="${!mine}">전체 구성원</button></div><p class="gl">학생을 누르면 자세히 볼 수 있어요</p>` + (ERR ? '<p class="er" role="alert">연락처를 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.</p>' : '')
     + (mine ? MS.CELL_STUDENTS[MY.cell].map(s => row(s.name)).join('') + ask() : `<div class="gs" role="group" aria-label="학년">${[['', '전체'], ['1', '중1'], ['2', '중2'], ['3', '중3']].map(([v, t]) => `<button type="button" data-g="${v}" aria-pressed="${v === G}">${t}</button>`).join('')}</div><input type="search" id="q" class="r-input" placeholder="이름 검색" aria-label="이름 검색" value="${E(Q)}">${WKS.length ? `<p class="d ky">최근 ${WKS.length}주 <span class="dt"><i class="c"></i>만남</span><span class="dt"><i class="a"></i>못 만남</span></p>` : ''}<div id="ls">${body()}</div>${ask()}`)
     + `<p class="d" style="margin-top:22px">다른 분께 전하거나 캡처해서 올리지 말아 주세요.</p>${PUT ? '<button type="button" class="lk" data-sheet>교적 시트에서 넣기 ›</button><br>' : ''}<a class="lk" href="students-old.html">예전 교적부와 상황 메모 ›</a>`;
   if ($('q')) $('q').oninput = e => { Q = e.target.value.trim(); $('ls').innerHTML = body(); };
@@ -129,6 +136,9 @@ async function start() {
   if (!dirty) draw();
 }
 if (IN) start();
+</script>
+<script>/* 누르면 짧게 떨린다(안드로이드) */
+document.addEventListener('click', e => { if (navigator.vibrate && e.target.closest && e.target.closest('.fs button, .md button, .kl-w button, .pn-f button, .all-g button, .tc, .st, .k, .hb')) try { navigator.vibrate(12); } catch (x) {} }, true);
 </script>
 </body>
 </html>

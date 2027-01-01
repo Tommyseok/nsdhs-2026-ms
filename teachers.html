@@ -40,6 +40,19 @@
   .sh textarea { display: block; width: 100%; height: 104px; margin-top: 8px; padding: 12px 14px; box-sizing: border-box; border: 0; border-radius: 14px; outline: 0; background: var(--r-sunken); color: inherit; font: inherit; font-size: 16px; line-height: 1.55; resize: none; } .sh textarea:focus { box-shadow: inset 0 0 0 2px var(--r-accent); background: #fff; }
   .ft { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; } .sg { display: flex; padding: 3px; border-radius: 13px; background: var(--r-sunken); } .sg button { min-height: 44px; padding: 0 11px; border: 0; border-radius: 10px; background: none; color: var(--r-muted); font: inherit; font-size: 14.5px; letter-spacing: -.03em; white-space: nowrap; cursor: pointer; } .sg [aria-pressed=true] { background: #fff; color: var(--r-ink); font-weight: 700; }
   .gb { min-height: 48px; padding: 0 20px; border: 0; border-radius: 13px; background: var(--r-accent); color: #fff; font: inherit; font-size: 16px; font-weight: 700; white-space: nowrap; cursor: pointer; } .gb.w { width: 100%; margin-top: 14px; } .go[aria-pressed=true] { background: var(--r-accent-soft); color: var(--r-accent-ink); } .go[disabled] { opacity: .55; } .st { min-height: 21px; margin: 10px 0 0; font-size: 14px; color: var(--r-accent-ink); } .st.bad { padding: 0; color: var(--r-warn-ink); }
+  /* 누르는 반응: 네 화면이 같다 (guide.py) */
+  .gl { margin: 2px 0 0; font-size: 15px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; color: var(--r-accent-ink); word-break: keep-all; }
+  :is(#app-root, #sh) :is(button, .hb, .qk a, .ac a) { transition: transform .1s ease-out; } :is(#app-root, #sh) :is(.at-s, .kl-w, .pn-m, .pn-f, .all-g, .an, .my, .ft, .sg, .gs, .grp, .ac, .qk) > :is(button, a):active, #sh :is(.gb, .sb):active, #app-root .hb:active { transform: scale(.96); opacity: 1; }
+  :is(#app-root, #sh) :is(.fs, .md, .gr, .yard, .ro) button :is(svg, img) { transition: transform .1s ease-out, box-shadow .1s ease-out; } :is(#app-root, #sh) :is(.fs, .md, .gr, .yard, .ro) button:active :is(svg, img) { transform: scale(.94); opacity: 1; } :is(#app-root, #sh) :is(.fs, .md, .gr, .ro) button:active :is(svg, img) { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--r-accent); } #app-root .tc:active .nm { background: var(--r-accent); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { :is(#app-root, #sh) :is(button, a), :is(#app-root, #sh) button :is(svg, img) { transform: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: no-preference) { .nx { animation: nx .24s ease-out; } @keyframes nx { from { opacity: 0; transform: translateY(8px); } } .at-r.hit .at-l img { animation: hit .36s ease-out; } @keyframes hit { 0% { transform: scale(.88); } 50% { transform: scale(1.1); } } }
+  .grp.sub { gap: 4px; margin-top: 8px; padding: 4px; border-radius: 14px; background: var(--r-sunken); } .grp.sub button { flex: 1 1 0; background: none; font-size: 14.5px; } .grp.sub [aria-pressed=true] { background: #fff; color: var(--r-accent-ink); box-shadow: 0 1px 4px rgba(23, 23, 26, .12); }
+  .tc .nm small { white-space: nowrap; }
+  #find { margin: 16px 0 0; } #find[hidden] { display: none; } #find input { display: block; width: 100%; min-height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 14px; outline: 0; background: var(--r-sunken); color: var(--r-ink); font: inherit; font-size: 16px; } #find input:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--r-accent); } .grp { margin-top: 10px; } .grp button { position: relative; flex: 1 1 auto; padding: 0 8px; white-space: nowrap; letter-spacing: -.03em; } .grp em { position: absolute; top: -6px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #C5402A; color: #fff; font-size: 12px; font-style: normal; line-height: 20px; }
+  .fr { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--r-line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .fr svg { flex: none; width: 56px; height: 56px; border-radius: 50%; } .fr b { display: block; font-size: 17px; } .fr small { display: block; font-size: 14px; color: var(--r-muted); } .fr i { margin-left: auto; font-style: normal; color: var(--r-accent-ink); font-size: 14.5px; font-weight: 600; white-space: nowrap; } .no { margin: 14px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--r-muted); text-align: center; word-break: keep-all; }
+  #top > .gl { margin: 14px 0 0; } .gm { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin: 14px 0 6px; padding: 7px 14px 7px 10px; border: 0; border-radius: 18px; background: var(--r-accent-soft); color: var(--r-accent-ink); font: inherit; font-size: 16px; font-weight: 700; letter-spacing: -.03em; text-align: left; cursor: pointer; } .gm svg.f { flex: none; width: 46px; height: 46px; border-radius: 50%; } .gm span { flex: 1; } .gm .ar { flex: none; width: 18px; height: 18px; } #app-root .gm:active { transform: scale(.97); } .gb[aria-pressed=true] { background: var(--r-accent-soft); color: var(--r-accent-ink); } .gb[disabled] { opacity: .55; }
+  .md { gap: 0; margin: 18px -4px 0; } .md button { gap: 9px; padding: 4px 0; border: 0; border-radius: 16px; background: none; white-space: nowrap; } .md svg { width: min(100% - 14px, 104px); height: auto; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #CFE3DA; } .md [aria-pressed=true] { background: none; color: var(--r-accent-ink); } .md [aria-pressed=true] svg { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--r-accent); } .md button:focus-visible { outline: 3px solid var(--r-ink); outline-offset: 2px; }
+  .an { display: flex; align-items: center; gap: 12px; margin-top: 16px; word-break: keep-all; } .an > div { flex: 1; min-width: 0; } .an p { margin: 0; font-size: 15.5px; line-height: 1.5; } .sh .an .s { font-size: 14px; } .sb { flex: none; min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--r-accent-soft); color: var(--r-accent-ink); font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; }
 </style>
 </head>
 <body class="r-body">
@@ -47,13 +60,14 @@
   <div data-r-nav></div>
   <div class="run-hero"><div class="run-hero-in"><h1>선생님</h1><p id="sub">서로의 한 주를 나누고 함께 기도해요</p></div></div>
   <main class="r-wrap">
+    <div id="find" hidden><input type="search" id="fq" placeholder="선생님 이름 찾기" aria-label="선생님 이름 찾기" autocomplete="off" enterkeyhint="search"></div>
     <div id="top"></div>
     <details id="dir"><summary>선생님 명단</summary><div id="list"></div></details>
   </main>
 </div>
 <dialog class="sh" id="sh"></dialog>
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=8"></script>
+<script src="assets/ms-nav.js?v=9"></script>
 <script src="assets/ms-auth.js?v=2"></script>
 <script>
 const $ = id => document.getElementById(id), E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -66,7 +80,7 @@ const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 /* 선생님 안부: 고르고, 적고, 서로 기도하고, 한마디 남긴다. 누가 볼 수 있는지는 저장소(ms_notes)가 정한다 */
 const MOOD = { well: '잘 지냈어요', tired: '조금 지쳤어요', pray: '기도가 필요해요' }, BG = ['#DDF1EA', '#FDEBC4', '#FBDDE5', '#E6E0F4', '#DCEAF6', '#E9F3CF'], CAP = ['#4E8FC7', '#D9564C', '#6FA98B', '#8E7CC3', '#F0865E', '#F4B942'], TOPC = ['#7FB6D9', '#F4B942', '#7DBE8C', '#F0865E', '#8E7CC3', '#E9707A'];
 const SEEN = 'teacher_words', WEEK = (() => { const d = new Date(); d.setDate(d.getDate() - d.getDay()); return ymd(d) < MS.TERM_START ? MS.TERM_START : ymd(d); })();
-let ME = null, L = [], G = 1, CUR = '', FAM = true, TXT = null;
+let ME = null, L = [], G = '', Q = '', CUR = '', FAM = true, TXT = null;
 /* 모두 같은 모자 그림. 아직 안 적은 분은 선만 있는 그림 */
 function face(name, look) {
   let v = 0; [...String(name)].forEach(c => { v = (v * 31 + c.charCodeAt(0)) >>> 0; });
@@ -77,8 +91,22 @@ function face(name, look) {
 const mine = w => L.find(n => n.mine && n.week === w), of = n => L.find(x => !x.mine && x.by === n && x.week === WEEK), seen = () => { try { return JSON.parse(localStorage.getItem(SEEN)) || []; } catch (e) { return []; } };
 const words = n => L.filter(x => x.mine).flatMap(x => x.replies.filter(r => !r.mine && (!n || r.by === n)).map(r => Object.assign({ week: x.week }, r))), fresh = n => words(n).filter(r => !seen().includes(r.id)).length;
 function around() { // 전도사님, 부장님, 같은 그룹. 나를 위해 기도하거나 말을 남긴 분은 그룹이 달라도 나온다
-  const g = ME.all ? G : ME.fam, s = new Set(MS.TEACHERS.filter(t => MS.seesPastorView(t)).map(t => t.name)); MS.TEACHERS.filter(t => g && t.family === g).forEach(t => s.add(t.name));
-  const m = mine(WEEK); if (m) m.prays.forEach(n => s.add(n)); words().forEach(r => s.add(r.by)); s.delete(ME.name); return [...s];
+  const s = new Set(MS.TEACHERS.filter(t => MS.seesPastorView(t)).map(t => t.name)); MS.TEACHERS.filter(t => part(t) === G).sort((a, b) => ord(a) - ord(b)).forEach(t => s.add(t.name)); s.delete(ME.name); return [...s];
+}
+// 팀: 학년 안에서 일곱 명 이하. 2, 3학년은 남자반과 여자반, 함께 섬기는 분은 맡은 일로 나눔
+const no = t => +t.cell.match(/-(\d+)/)[1], TEAMS = [
+  { id: '1a', t: '1~7반', in: t => t.cell[0] === '1' },
+  { id: '2a', t: '1~5반', in: t => t.cell[0] === '2' && no(t) <= 5 }, { id: '2b', t: '6~10반', in: t => t.cell[0] === '2' && no(t) > 5 },
+  { id: '3a', t: '1~3반', in: t => t.cell[0] === '3' && no(t) <= 3 }, { id: '3b', t: '4~8반', in: t => t.cell[0] === '3' && no(t) > 3 },
+  { id: 'wl', t: '운영진', who: [] }, { id: 'wa', t: '찬양·예배', who: ['김광일', '김예영', '정원웅', '이예림', '김무진', '정찬미'] },
+  { id: 'wb', t: '보조·간식', who: ['홍수민', '서영석', '류혜승', '신동근', '김유민', '박유선', '이일한'] },
+  { id: 'wc', t: '보조·선교', who: ['두일형', '백인주', '이상현', '최서영', '김하진', '박종식', '이승엽'] }], LEAD = t => MS.seesPastorView(t) || t.position === '총무', myTeam = () => part(MS.TEACHERS.find(t => t.name === ME.name) || {});
+const ord = t => t.cell ? MS.CELL_ORDER.indexOf(t.cell) : 99, part = t => t.name === 'Tommy' ? '' : LEAD(t) ? 'wl' : t.cell ? (TEAMS.find(x => x.in && x.in(t)) || {}).id : (TEAMS.find(x => x.who && x.who.includes(t.name)) || { id: 'wc' }).id, job = t => t.cell || ((t.position && !/그룹장/.test(t.position) ? t.position : t.role) || '').replace(/^\d그룹\s*|\s*\(.*\)/g, ''); // 담임은 반의 학년, 나머지는 함께 섬기는 분
+const tab = (k, v, t, on, has) => { const c = MS.TEACHERS.filter(x => has(part(x) || ' ')).reduce((a, x) => a + fresh(x.name), 0); return `<button type="button" ${k}="${v}" aria-pressed="${on}">${t}${c ? `<em>${c}<span class="sr">개의 새 말</span></em>` : ''}</button>`; };
+const sees = n => { const t = MS.TEACHERS.find(x => x.name === n) || {}; return ME.all || (!!ME.team && part(t) === ME.team); };
+function found() { // 이름으로 찾은 분들
+  const l = MS.TEACHERS.filter(t => t.name !== 'Tommy' && (t.name + job(t)).includes(Q)).sort((a, b) => ord(a) - ord(b));
+  return l.length ? l.map(t => { const q = t.name === ME.name ? mine(WEEK) : of(t.name); return `<button type="button" class="fr" ${t.name === ME.name ? 'data-me' : `data-who="${E(t.name)}"`}>${face(t.name, q && (q.look || 'pray'))}<span><b>${E(call(t.name))}</b><small>${E(job(t))}</small></span>${q ? `<i>${E(MOOD[q.look] || '기도제목')}</i>` : ''}</button>`; }).join('') : '<p class="no">찾는 이름이 없어요</p>';
 }
 /* 교회 계단에 모인 모습. 그림은 가운데를 맞추고 화면이 좁으면 양옆이 잘린다 */
 function church(H, base, rows, pitch) {
@@ -98,35 +126,38 @@ function stand(name, look) { // face()와 같은 색, 몸까지
   return `<svg viewBox="-54 -46 108 150" aria-hidden="true">${look === 'well' ? `<g class="hop" style="animation-delay:-${[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 15 / 10}s">${k}</g>` : k}</svg>`;
 }
 function draw() {
-  const box = $('top'); if (!ME) return; const l = around(), m = mine(WEEK), P = m ? m.prays : [], back = l.slice(2), pitch = 112, rows = Math.ceil(back.length / 4), base = 232, t0 = base - 32, front = t0 + rows * pitch + 8, H = front + 196;
-  const one = (n, x, y, f) => { const q = of(n), on = P.includes(n), k = fresh(n); return `<button type="button" class="tc${f ? ' f' : ''}${on ? ' on' : ''}" style="left:${x}%;top:${y}px" data-who="${E(n)}">${stand(n, q && (q.look || 'pray'))}${k ? `<em>${k}<span class="sr">개의 새 말</span></em>` : ''}<span class="nm">${E(call(n))}${on ? '<small>나를 위해 기도</small>' : ''}</span></button>`; };
+  const box = $('top'); if (!ME) return; $('find').hidden = false; $('dir').hidden = true; if (!G) G = myTeam() || '1a'; if (Q) return box.innerHTML = found(); const l = around(), m = mine(WEEK), P = m ? m.prays : [], back = l.slice(2), pitch = 128, rows = Math.ceil(back.length / 4), base = 232, t0 = base - 32, front = t0 + rows * pitch + 8, H = front + 196;
+  const one = (n, x, y, f) => { const q = of(n), on = P.includes(n), k = fresh(n); return `<button type="button" class="tc${f ? ' f' : ''}${on ? ' on' : ''}" style="left:${x}%;top:${y}px" data-who="${E(n)}">${stand(n, q && (q.look || 'pray'))}${k ? `<em>${k}<span class="sr">개의 새 말</span></em>` : ''}<span class="nm">${E(call(n))}${on ? '<small>나를 위해 기도</small>' : f ? '' : `<small>${E(job(MS.TEACHERS.find(t => t.name === n) || {}))}</small>`}</span></button>`; };
   let h = '', i = 0; for (let r = 0; r < rows; r++) { const c = Math.ceil((back.length - i) / (rows - r)); for (let j = 0; j < c; j++) h += one(back[i++], (j + .5) * 100 / c, t0 + r * pitch); }
   const wrote = m && (m.look || m.body);
-  box.innerHTML = (ME.all ? `<div class="grp" role="group" aria-label="그룹">${MS.FAMILY_IDS.map(g => `<button type="button" data-g="${g}" aria-pressed="${g === G}">${g}그룹</button>`).join('')}</div>` : '') +
-    `<div class="yard" style="height:${H}px"><div class="wk">${md(WEEK)}</div>${church(H, base, rows, pitch)}${h}${l.slice(0, 2).map((n, j) => one(n, j ? 84 : 16, front + 26, 1)).join('')}<button type="button" class="tc me" style="left:50%;top:${front}px" data-me>${stand(ME.name, wrote ? m.look || 'pray' : '')}<span class="nm">나<small>${wrote ? E(MOOD[m.look] || '기도제목') : '안부를 남겨 주세요'}</small></span></button></div>`;
+  box.innerHTML = `<div class="grp" role="group" aria-label="학년">${[['1', '1학년'], ['2', '2학년'], ['3', '3학년'], ['w', '함께 섬기는 분']].map(([g, t]) => tab('data-g', g, t, G[0] === g, x => x[0] === g)).join('')}</div>` + (TEAMS.filter(x => x.id[0] === G[0]).length < 2 ? '' : `<div class="grp sub" role="group" aria-label="팀">${TEAMS.filter(x => x.id[0] === G[0]).map(x => tab('data-k', x.id, x.t, G === x.id, k => k === x.id)).join('')}</div>`) +
+    `${!ME.team ? '<p class="gl">관리자로 보고 있어요</p>' : wrote ? '<p class="gl">선생님을 누르면 안부를 보고 함께 기도할 수 있어요</p>' : `<button type="button" class="gm" data-me>${face(ME.name, 'well')}<span>이번 주 안부를 남겨 주세요</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button>`}<div class="yard" style="height:${H}px"><div class="wk">${md(WEEK)}</div>${church(H, base, rows, pitch)}${h}${l.slice(0, 2).map((n, j) => one(n, j ? 84 : 16, front + 26, 1)).join('')}${!ME.team ? '' : `<button type="button" class="tc me" style="left:50%;top:${front}px" data-me>${stand(ME.name, wrote ? m.look || 'pray' : '')}<span class="nm">나<small>${wrote ? E(MOOD[m.look] || '기도제목') : '안부를 남겨 주세요'}</small></span></button>`}</div>${ME.all || !ME.team ? '' : '<p class="no">흐린 그림은 아직 안부를 안 남겼거나, 나와 나누지 않은 분이에요</p>'}`;
 }
-const say = r => `<div class="bd">${E(r.body)}<small>${E(call(r.by))}, ${E(r.at)}</small></div>`, who = () => FAM ? '전도사님, 부장님과 우리 그룹 선생님들이 함께 봐요' : '전도사님과 부장님만 보실 수 있어요';
+const ASKS = { well: ['감사한 일이 있으면 나눠 주세요.', '감사한 일 적기', '감사한 일을 적어 주세요'], tired: ['어떤 일이 힘드셨어요?', '힘든 일 적기', '힘드셨던 일을 적어 주세요'], pray: ['무엇을 두고 기도하면 좋을까요?', '기도제목 적기', '함께 기도하고 싶은 것을 적어 주세요'] }, TINT = { well: '#DDF1EA', tired: '#FDEBC4', pray: '#E6E0F4' }; // 홈의 안부와 같은 말, 같은 색
+const say = r => `<div class="bd">${E(r.body)}<small>${E(call(r.by))}, ${E(r.at)}</small></div>`, who = () => FAM ? '전도사님, 부장님과 ' + (ME.team === 'wl' ? '총무님이' : '우리 팀 선생님들이') + ' 함께 봐요' : '전도사님과 부장님만 보실 수 있어요';
 function paint(msg, bad) {
   const sh = $('sh'), top = sh.scrollTop; let h = '<button type="button" class="x" data-x>닫기</button>';
   if (CUR === ME.name) {
     const m = mine(WEEK) || { look: '', body: '', prays: [], replies: [] }, old = L.filter(n => n.mine && n.week < WEEK && (n.look || n.body));
-    h += `<h2>이번 주 어떠셨어요?</h2><div class="md" role="group" aria-label="이번 주 안부">${Object.keys(MOOD).map(k => `<button type="button" data-mood="${k}" aria-pressed="${m.look === k}">${face(ME.name, k)}${MOOD[k]}</button>`).join('')}</div>
-      <h3>기도제목</h3><p class="s">함께 기도하고 싶은 것이 있으면 적어 주세요. 없으면 안 적으셔도 돼요.</p><textarea maxlength="1000" aria-label="기도제목">${E(TXT ?? m.body)}</textarea><p class="s" id="see">${who()}</p>
-      <div class="ft">${ME.fam ? `<span class="sg" role="group" aria-label="누가 볼까요"><button type="button" data-fam="1" aria-pressed="${FAM}">그룹까지</button><button type="button" data-fam="0" aria-pressed="${!FAM}">전도사님·부장님만</button></span>` : '<span></span>'}<button type="button" class="gb" data-save>저장</button></div><p class="st${bad ? ' bad' : ''}" role="status">${E(msg || '')}</p>` +
+    const A = ASKS[m.look], wr = TXT != null;
+    h += `<h2>이번 주 어떠셨어요?</h2><p class="s">${wr || m.body || A ? '' : '얼굴을 눌러 한 주를 살짝 나눠 주세요.'}</p><div class="md" role="group" aria-label="이번 주 안부">${Object.keys(MOOD).map(k => `<button type="button" data-mood="${k}" aria-pressed="${m.look === k}">${face(ME.name, k).replace(/(<rect[^>]*fill=")[^"]+/, '$1' + TINT[k])}${MOOD[k]}</button>`).join('')}</div>
+      ` + (!wr ? (m.body ? `<div class="an nx"><div><p>${E(m.body)}</p><p class="s">${who()}</p></div><button type="button" class="sb" data-wr>고치기</button></div>` : A ? `<div class="an nx"><div><p>${A[0]}</p><p class="s">${who()}</p></div><button type="button" class="sb" data-wr>${A[1]}</button></div>` : `<p class="s" style="margin-top:14px">누르시면 ${who()}</p>`) + `<p class="st${bad ? ' bad' : ''}" role="status">${E(msg || '')}</p>` : `<textarea maxlength="1000" aria-label="나눌 이야기" placeholder="${A ? A[2] : '나누고 싶은 이야기를 적어 주세요'}" style="margin-top:18px">${E(TXT)}</textarea><p class="s" id="see">${who()}</p>
+      <div class="ft">${ME.team ? `<span class="sg" role="group" aria-label="누가 볼까요"><button type="button" data-fam="1" aria-pressed="${FAM}">${ME.team === 'wl' ? '운영진까지' : '우리 팀까지'}</button><button type="button" data-fam="0" aria-pressed="${!FAM}">전도사님·부장님만</button></span>` : '<span></span>'}<button type="button" class="gb" data-save>저장</button></div><p class="st${bad ? ' bad' : ''}" role="status">${E(msg || '')}</p>`) +
       (m.prays.length ? `<h3>나를 위해 기도하는 분</h3><p class="s">${m.prays.map(n => E(call(n))).join(', ')}</p>` : '') + (m.replies.length ? '<h3>나에게 온 말</h3>' + m.replies.map(say).join('') : '') +
       (old.length ? '<h3>지난 안부</h3>' + old.map(n => `<div class="bd">${E([MOOD[n.look], n.body].filter(Boolean).join('. '))}<small>${md(n.week)}${n.prays.length ? `, ${n.prays.length}분이 기도했어요` : ''}</small></div>${n.replies.map(say).join('')}`).join('') : '');
   } else {
     const n = of(CUR), t = MS.TEACHERS.find(x => x.name === CUR) || {}, w = words(CUR), m = mine(WEEK);
-    h += `<h2>${E(call(CUR))}</h2>${t.cell ? `<p class="s">${E(t.cell)}</p>` : ''}${m && m.prays.includes(CUR) ? '<p class="bd">나를 위해 기도하고 있어요</p>' : ''}<div class="big">${face(CUR, n && (n.look || 'pray'))}<b>${n ? E(MOOD[n.look] || '기도제목') : '이번 주에 나눈 안부가 아직 없어요'}</b></div>${n && n.body ? `<div class="bd">${E(n.body)}</div>` : ''}` +
+    h += `<h2>${E(call(CUR))}</h2><p class="s">${E(job(t))}</p>${m && m.prays.includes(CUR) ? '<p class="bd">나를 위해 기도하고 있어요</p>' : ''}<div class="big">${face(CUR, n && (n.look || 'pray'))}<b>${n ? E(MOOD[n.look] || '기도제목') : sees(CUR) ? '이번 주에 나눈 안부가 아직 없어요' : (ME.team ? '안부는 같은 팀 선생님끼리 볼 수 있어요' : '관리자는 안부를 볼 수 없어요')}</b></div>${n && n.body ? `<div class="bd">${E(n.body)}</div>` : ''}` +
       (n ? `<button type="button" class="gb w" data-pray="${n.id}" aria-pressed="${n.prays.includes(ME.name)}">${n.prays.includes(ME.name) ? '기도하고 있어요' : '기도할게요'}</button><h3>한마디</h3><p class="s">${E(call(CUR))}께만 보여요. 안 적으셔도 돼요.</p>${n.replies.map(r => `<div class="bd">${E(r.body)}<small>내가 전한 말, ${E(r.at)} <button type="button" data-un="${r.id}">지우기</button></small></div>`).join('')}<textarea maxlength="500" aria-label="한마디">${E(TXT ?? '')}</textarea><div class="ft"><span></span><button type="button" class="gb" data-tell="${n.id}">보내기</button></div><p class="st${bad ? ' bad' : ''}" role="status">${E(msg || '')}</p>` : '') +
       (w.length ? '<h3>나에게 온 말</h3>' + w.map(say).join('') : '');
   }
   sh.innerHTML = h; sh.scrollTop = top;
 }
-function open(n) { CUR = n; TXT = null; const m = mine(WEEK); FAM = ME.fam ? (m ? m.fam : true) : false; paint(); $('sh').showModal(); history.pushState({ sh: 1 }, ''); const ids = words(n === ME.name ? '' : n).map(r => r.id); if (ids.length) localStorage.setItem(SEEN, JSON.stringify([...new Set(seen().concat(ids))].slice(-400))); }
+function open(n) { CUR = n; TXT = null; const m = mine(WEEK); FAM = ME.team ? (m ? m.fam : true) : false; paint(); $('sh').showModal(); history.pushState({ sh: 1 }, ''); const ids = words(n === ME.name ? '' : n).map(r => r.id); if (ids.length) localStorage.setItem(SEEN, JSON.stringify([...new Set(seen().concat(ids))].slice(-400))); }
 const shut = () => { if (history.state && history.state.sh) history.back(); else $('sh').close(); };
 addEventListener('popstate', () => { if ($('sh').open) $('sh').close(); });
 $('sh').addEventListener('cancel', e => { e.preventDefault(); shut(); }); $('sh').addEventListener('close', () => { CUR = ''; draw(); });
+$('fq').addEventListener('input', e => { Q = e.target.value.trim(); draw(); });
 $('sh').addEventListener('input', e => { TXT = e.target.value; });
 const load = async () => { L = (await MsAuth.rpc('ms_notes', { since: MS.TERM_START })).filter(n => !n.student); };
 let BUSY = false;
@@ -138,13 +169,15 @@ $('sh').addEventListener('click', e => {
   if (e.target === $('sh')) { const r = $('sh').getBoundingClientRect(); if (e.clientY < r.top) shut(); return; }
   const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-x')) return shut(); const m = mine(WEEK) || { look: null, body: '' }, self = (look, txt) => ({ kid: null, room: null, wk: WEEK, look: look || null, txt: txt, to_fam: FAM });
   if (b.dataset.fam) { FAM = b.dataset.fam === '1'; $('sh').querySelectorAll('[data-fam]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.fam === '1') === FAM)); $('see').textContent = who(); return; }
+  if (b.hasAttribute('data-wr')) { TXT = m.body || ''; paint(); const t = $('sh').querySelector('textarea'); t.focus(); return t.setSelectionRange(t.value.length, t.value.length); }
+  if (b.dataset.mood) $('sh').querySelectorAll('[data-mood]').forEach(x => x.setAttribute('aria-pressed', x === b && m.look !== b.dataset.mood)); // 저장을 기다리지 않고 바로 보인다
   if (b.dataset.mood) return act('ms_note_save', self(m.look === b.dataset.mood ? null : b.dataset.mood, m.body), '저장했어요');
   if (b.hasAttribute('data-save')) return act('ms_note_save', self(m.look, TXT ?? m.body), '저장했어요', true);
   if (b.dataset.pray) return act('ms_note_pray', { note: +b.dataset.pray, yes: b.getAttribute('aria-pressed') !== 'true' }, '');
   if (b.dataset.tell) { if (!(TXT || '').trim()) return $('sh').querySelector('textarea').focus(); return act('ms_note_tell', { note: +b.dataset.tell, txt: TXT }, '보냈어요', true); }
   if (b.dataset.un) return act('ms_note_untell', { reply: +b.dataset.un }, '지웠어요');
 });
-$('top').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g) { G = +b.dataset.g; draw(); } else if (b.hasAttribute('data-me')) open(ME.name); else if (b.dataset.who) open(b.dataset.who); else if (b.id === 'retry') start(); });
+$('top').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g) { const m = myTeam(); G = m && m[0] === b.dataset.g ? m : TEAMS.find(x => x.id[0] === b.dataset.g).id; draw(); } else if (b.dataset.k) { G = b.dataset.k; draw(); } else if (b.hasAttribute('data-me')) open(ME.name); else if (b.dataset.who) open(b.dataset.who); else if (b.id === 'retry') start(); });
 const line = t => `<div class="tr"><b>${E(t.name)}</b><small>${E(t.position && !/그룹장/.test(t.position) ? t.position : t.role)}</small></div>`, rest = MS.TEACHERS.filter(t => !t.cell && t.name !== 'Tommy');
 $('list').innerHTML = '<h3 class="tg">전도사님, 부장, 총무</h3>' + rest.filter(t => t.position).map(line).join('') + [1, 2, 3].map(g => `<h3 class="tg">${g}학년</h3>` + MS.CELL_ORDER.filter(c => c[0] === String(g)).map(c => `<div class="tr"><span>${c}</span><b>${E((MS.TEACHERS.find(t => t.cell === c) || {}).name || '')}</b><small>${MS.CELL_STUDENTS[c].length}명</small></div>`).join('')).join('') + '<h3 class="tg">함께 섬기는 분</h3>' + rest.filter(t => !t.position).map(line).join('');
 async function start() {
@@ -156,6 +189,9 @@ async function start() {
 const bad = () => { $('top').innerHTML = '<div class="bad">선생님들 안부를 불러오지 못했어요. 인터넷을 확인해 주세요.</div><button type="button" class="gb" id="retry">다시 불러오기</button>'; };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ME && !BUSY) load().then(() => { if (!CUR) draw(); }).catch(e => console.warn(e)); });
 if (IN) start();
+</script>
+<script>/* 누르면 짧게 떨린다(안드로이드) */
+document.addEventListener('click', e => { if (navigator.vibrate && e.target.closest && e.target.closest('.fs button, .md button, .kl-w button, .pn-f button, .all-g button, .tc, .st, .k, .hb')) try { navigator.vibrate(12); } catch (x) {} }, true);
 </script>
 </body>
 </html>

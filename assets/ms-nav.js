@@ -130,7 +130,7 @@
           }).join('') +
           '<button type="button" data-r-open' + (tabOnMore ? ' class="on"' : '') + '>전체 메뉴</button>' +
         '</nav>' +
-        '<div class="r-me">' + (RUN ? (u ? '<button type="button" class="run-me" data-r-open aria-label="전체 메뉴">' + (isPastor() ? esc(MS.PASTOR.position) : esc(u.name) + ' 쌤') + '</button>' : '') + '</div>' : (u ? '<span class="r-me-name">' + esc(u.name) + (isPastor() ? ' ' + esc(MS.PASTOR.position) : ' 선생님') + '</span>' : '') +
+        '<div class="r-me">' + (RUN ? (u ? '<button type="button" class="run-me" data-r-open aria-label="전체 메뉴">' + (isPastor() ? esc(MS.PASTOR.position) : u.name === 'Tommy' ? '관리자' : esc(u.name) + ' 쌤') + '</button>' : '') + '</div>' : (u ? '<span class="r-me-name">' + esc(u.name) + (isPastor() ? ' ' + esc(MS.PASTOR.position) : ' 선생님') + '</span>' : '') +
           '<button type="button" class="r-avatar" data-r-open aria-label="전체 메뉴">' + (u ? esc(u.name.charAt(0)) : ic('grid', 18)) + '</button></div>') +
       '</div></header>';
 
