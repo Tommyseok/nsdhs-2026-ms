@@ -1,5 +1,5 @@
 /* 전도사님, 부장님 화면 미리보기. 카카오로 확인된 관리자만 전체 메뉴에서 연다(dashboard.html?as=pastor, ?as=lead). 이 창에서만 켜지고 끝내기를 누르면 돌아온다.
-   모양만 그분들 것이다. 자료는 관리자가 받을 수 있는 것 그대로라 아이들 이야기, 연락처, 두 분께만 남긴 안부는 저장소가 주지 않는다.
+   모양만 그분들 것이다. 자료는 관리자가 받을 수 있는 것 그대로라 아이들 이야기, 비고, 두 분께만 남긴 안부는 저장소가 주지 않는다.
    누른 것은 저장소로 보내지 않고, 이 기기에 남기는 값도 섞이지 않게 따로 둔다. ms-data.js 바로 다음, 다른 스크립트보다 먼저 부른다 */
 (function () {
   var KEY = 'ms_look', q = (/[?&]as=(pastor|lead)(&|$)/.exec(location.search) || [])[1], v = '';
@@ -19,7 +19,7 @@
   P.removeItem = function (k) { if (!mine(this, k)) return del.call(this, k); mem[k] = null; };
 
   /* 저장소: 읽기만 지나간다. 모르는 요청은 막는다 */
-  var real = window.fetch.bind(window), READ = /^ms_(me|notes|students)$/;
+  var real = window.fetch.bind(window), READ = /^ms_(me|notes|students|faces)$/;
   var json = function (x, r) { return new Response(JSON.stringify(x), { status: r.status, headers: { 'content-type': 'application/json' } }); };
   window.fetch = async function (i, o) {
     var u = new URL(typeof i === 'string' ? i : i.url || String(i), location.href), m = ((o && o.method) || (i && i.method) || 'GET').toUpperCase(), p = u.pathname, n = (/\/rest\/v1\/rpc\/(\w+)$/.exec(p) || [])[1];
@@ -30,6 +30,7 @@
     var x = await r.json();
     if (hidden) { if (Array.isArray(x)) x.forEach(function (y) { if (y.share !== true && 'text' in y) y.text = '함께 나누지 않은 글이라 미리보기에는 나오지 않아요'; }); return json(x, r); }
     if (n === 'ms_me') { if (!x || !x.invite) { end(); return json({ linked: false }, r); } seen(); return json({ linked: true, name: T.name, role: T.position, cell: null, fam: null, team: 'wl', all: true, invite: false }, r); }
+    if (n === 'ms_faces') return json(Object.assign({}, x, { me: null }), r);
     if (n === 'ms_notes') return json(x.filter(function (y) { return !y.mine; }), r);
     return json(Object.assign({}, x, { put: false }), r);
   };
@@ -37,7 +38,7 @@
   if (!sure) document.addEventListener('DOMContentLoaded', function () { if (!window.MsAuth) return end(); MsAuth.me().then(function () { if (!sure) end(); }, end); });
 
   /* 맨 위 알림 줄 */
-  var NOTE = '아이들 이야기, 연락처, 두 분께만 남긴 안부는 빠져 있어요', bar, t;
+  var NOTE = '아이들 이야기, 비고, 두 분께만 남긴 안부는 빠져 있어요', bar, t;
   function said() { if (!bar || (navigator.userActivation && !navigator.userActivation.isActive)) return; var s = bar.querySelector('small'); clearTimeout(t); s.textContent = '미리보기라서 저장되지 않아요'; t = setTimeout(function () { s.textContent = NOTE; }, 3500); }
   function draw() {
     bar = document.createElement('div'); bar.id = 'ml-bar'; bar.innerHTML = '<span><b>' + LABEL + ' 화면 미리보기</b><small role="status">' + NOTE + '</small></span><button type="button">끝내기</button>';
