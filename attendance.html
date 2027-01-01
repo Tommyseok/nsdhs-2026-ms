@@ -264,7 +264,7 @@ const PRIVATE_KEY = 'ms2026@jesus';
 /* =========================================================
  * 데이터 — 선생님, 반, 학생 (ms-data.js 단일 원본에서 파생)
  * ========================================================= */
-// 출석 입력: 담당 반 교사(본인 반 + 같은 그룹 반) + 교역자·부장·총무(반 없어도 전체 23반 입력)
+// 출석 입력: 담당 반 교사(본인 반 + 같은 그룹 반) + 교역자·부장·총무(반 없어도 전체 반 입력)
 const ALL_ACCESS = new Set(MS.TEACHERS.filter(t => MS.isPastor(t) || ['부장', '총무'].includes(t.position)).map(t => t.name));
 const TEACHERS = MS.TEACHERS.filter(t => t.cell || ALL_ACCESS.has(t.name));
 function homeCell() { return MY && (MY.cell || (ALL_ACCESS.has(MY.name) ? MS.CELL_ORDER[0] : null)); }
@@ -415,7 +415,7 @@ function renderWeek() {
   const label = document.getElementById('week-label');
   const sub = document.getElementById('week-sub');
   const isHistorical = HISTORICAL_WEEKS.includes(CURRENT_WEEK);
-  const term = CURRENT_WEEK < MS.TERM_START ? '도입 전' : '';
+  const term = CURRENT_WEEK < MS.TERM_START ? '지난해' : '';
   const diff = Math.round((d - getSundayOf(new Date())) / 86400000 / 7);
   label.textContent = `${d.getMonth()+1}월 ${d.getDate()}일 주일`;
   sub.textContent = (diff === 0 ? '이번 주' : diff < 0 ? `${-diff}주 전` : `${diff}주 후`) + (term ? ' · ' + term : '');

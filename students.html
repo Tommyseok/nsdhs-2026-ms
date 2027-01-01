@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="내수동 작은예수 2026">
+<meta name="apple-mobile-web-app-title" content="내수동 작은예수 2027">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>학생 정보 · 작은예수</title>
@@ -241,8 +241,13 @@ MS.ALL_STUDENTS.forEach(x => {
 // 누적 출석률 — ms_attendance(MS.TERM_START 이후)에서 계산. 상세 패널과 같은 기준(결석 외 = 출석)
 async function loadRates() {
   try {
-    const r = await fetch(REST + `/ms_attendance?select=student,status&week=gte.${MS.TERM_START}`, { headers: H });
-    const rows = r.ok ? await r.json() : [];
+    const rows = []; // 서버가 한 번에 1000줄까지만 보내므로 나눠서 끝까지 받는다
+    for (let off = 0; off < 100000; off += 1000) {
+      const r = await fetch(REST + `/ms_attendance?select=student,status&week=gte.${MS.TERM_START}&order=week.asc,student.asc&limit=1000&offset=${off}`, { headers: H });
+      const part = r.ok ? await r.json() : [];
+      rows.push(...part);
+      if (part.length < 1000) break;
+    }
     const agg = {};
     rows.forEach(x => {
       if (!x.status || !STUDENTS[x.student]) return;

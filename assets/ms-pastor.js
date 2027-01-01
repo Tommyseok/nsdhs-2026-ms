@@ -22,17 +22,15 @@
     for (var i = n - 1; i >= 0; i--) out.push(addDays(base, -7 * i));
     return out;
   }
-  function cellEntered(att, cell, week) {
+  // 그 주에 이 아이들 기록이 하나라도 있나. 반 이름은 해마다 다른 아이들을 가리키므로 기록의 반 이름이 아니라 지금 반 아이들로 본다
+  function cellEntered(att, names, week) {
     var wk = att[week];
-    if (!wk) return false;
-    for (var k in wk) if (wk[k] && wk[k].status && wk[k].cell === cell) return true;
-    return false;
+    return !!wk && names.some(function (n) { return wk[n] && wk[n].status; });
   }
-  function absentStreak(att, student, cell, weeks) {
+  function absentStreak(att, student, weeks) {
     var n = 0;
     for (var i = weeks.length - 1; i >= 0; i--) {
       var w = weeks[i];
-      if (!cellEntered(att, cell, w)) continue;
       var rec = (att[w] || {})[student];
       if (!rec || !rec.status) continue;
       if (rec.status === 'absent') n++;
@@ -63,7 +61,7 @@
 
     Object.keys(roster).forEach(function (name) {
       if (seen[name] || roster[name].la) return;
-      var w = absentStreak(att, name, roster[name].c, weeks6);
+      var w = absentStreak(att, name, weeks6);
       if (w >= 2) { seen[name] = 1; absent.push({ name: name, cell: roster[name].c, reason: 'absent', weeks: w }); }
     });
 
@@ -88,7 +86,7 @@
     var weeks4 = recentWeeks(base, 4);
     return Object.keys(cells).sort(function (a, b) { return cellRank(a) - cellRank(b) || (a < b ? -1 : 1); }).map(function (cell) {
       var names = cells[cell];
-      var entered = cellEntered(att, cell, base);
+      var entered = cellEntered(att, names, base);
       var present = null, absentNames = [];
       if (entered) {
         present = 0;
@@ -101,7 +99,7 @@
       }
       var sum = 0, cnt = 0;
       weeks4.forEach(function (w) {
-        if (!cellEntered(att, cell, w)) return;
+        if (!cellEntered(att, names, w)) return;
         names.forEach(function (n) {
           var r = (att[w] || {})[n];
           if (!r || !r.status) return;
@@ -124,7 +122,7 @@
   }
 
   // 유학 중인 학생은 매주 결석이라 장결처럼 '챙길 아이' 결석 계산에서 뺀다
-  function careRoster(roster) { var o = {}; Object.keys(roster).forEach(function (n) { o[n] = { c: roster[n].c || '', la: roster[n].la || roster[n].ov ? 1 : 0 }; }); return o; }
+  function careRoster(roster) { var o = {}; Object.keys(roster).forEach(function (n) { o[n] = { c: roster[n].c || '미배정', la: roster[n].la || roster[n].ov ? 1 : 0 }; }); return o; }
 
   function longAbsentCount(roster) {
     return Object.keys(roster).filter(function (n) { return roster[n].la; }).length;

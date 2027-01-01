@@ -155,8 +155,8 @@
 <div class="r-top"><div class="r-wrap"><a class="r-brand" href="dashboard.html" aria-label="내수동 교회 중등부 작은예수, 홈으로"><span class="ms-logo"><small>내수동 교회 중등부</small><strong>작은예수</strong></span></a><button class="run-me print-btn" onclick="window.print()">인쇄 · PDF 저장</button></div></div>
 <main class="r-wrap">
   <header class="pg-head">
-    <h1>2026 하반기 편성표 <span class="r-tag r-tag-ok badge-public">공개용</span></h1>
-    <div class="pg-sub subtitle" id="subtitle">2026년 하반기</div>
+    <h1>2027 편성표 <span class="r-tag r-tag-ok badge-public">공개용</span></h1>
+    <div class="pg-sub subtitle" id="subtitle">2027년</div>
   </header>
 
   <section class="r-tile pg-info">
@@ -173,7 +173,7 @@
 
   <footer class="r-foot">
     <div class="church">내수동교회 중등부</div>
-    <div>2026년 하반기 (11월~) 편성 · 공개용</div>
+    <div>2027년 편성 · 공개용</div>
   </footer>
 </main>
 
@@ -326,7 +326,7 @@ function familyHtml(family) {
 }
 
 document.getElementById('subtitle').textContent =
-  `2026년 하반기 · ${FAMILY_GROUPS.length}개 그룹 · ${MS.CELL_ORDER.length}개 반 · 총 ${FAMILY_GROUPS.reduce((a, f) => a + f.cells.reduce((b, c) => b + c.students.length, 0), 0)}명 · 학생·학부모 공유용`;
+  `2027년 · ${FAMILY_GROUPS.length}개 그룹 · ${MS.CELL_ORDER.length}개 반 · 총 ${FAMILY_GROUPS.reduce((a, f) => a + f.cells.reduce((b, c) => b + c.students.length, 0), 0)}명 · 학생·학부모 공유용`;
 document.getElementById('root').innerHTML =
   FAMILY_GROUPS.map(familyHtml).join('');
 </script>
