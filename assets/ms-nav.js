@@ -79,7 +79,7 @@
       ['assignments.html', '공개용 편성표', 'table']
     ] }
   ];
-  var ADMIN = ['admin.html', '관리자', 'key'];
+  var ADMIN = ['admin.html', '관리자', 'key'], LOOK = [['dashboard.html?as=pastor', '전도사님 화면 보기', 'users'], ['dashboard.html?as=lead', '부장님 화면 보기', 'users']];
 
   /* ---- 새 테마(<html data-theme="run">)일 때만 쓰는 모양 ---- */
   var RUN = document.documentElement.getAttribute('data-theme') === 'run' && !!window.RunIcons;
@@ -90,7 +90,7 @@
     pray: 'M12 20Q4 15 4.5 9.5Q5 5 9 5Q11 5 12 7.5Q13 5 15 5Q19.5 5 19.5 9.5Q20 15 12 20Z', grid: 'M4 7H20M4 12H20M4 17H20'
   };
   var RUN_ICON = { 'pastor.html': 'podium', 'attendance.html': 'watch', 'prayer.html': 'heart', 'students.html': 'shoe', 'lessons.html': 'book', 'worship-duty.html': 'flag', 'council.html': 'whistle', 'menu.html': 'cup',
-    'attendance-overview.html': 'oval', 'photos.html': 'camera', 'outings.html': 'map', 'assignments.html': 'table', 'admin.html': 'key' };
+    'attendance-overview.html': 'oval', 'photos.html': 'camera', 'outings.html': 'map', 'assignments.html': 'table', 'admin.html': 'key', 'dashboard.html?as=pastor': 'podium', 'dashboard.html?as=lead': 'podium' };
   function tabIc(k) { return RUN ? '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + RUN_TAB[k] + '"/></svg>' : ic(k); }
   function menuIc(it) { return RUN ? RunIcons.svg(RUN_ICON[it[0]] || 'flag', 28) : '<span class="r-sq">' + ic(it[2]) + '</span>'; }
 
@@ -109,6 +109,10 @@
     var u = readUser(); if (!u || !u.name || typeof MS === 'undefined') return false;
     return MS.TEACHERS.some(function (t) { return t.name === u.name && MS.isPastor(t); });
   }
+  function noAdmin() { document.querySelectorAll('#teacher-select option').forEach(function (o) { if (o.value === 'Tommy') o.remove(); }); }
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(noAdmin, 0); }); window.addEventListener('load', noAdmin);
+  function isBoss() { var u = readUser(), v = ''; try { v = localStorage.getItem('nav_boss') || ''; } catch (e) {} return !!u && v === u.name + '|1'; } // 카카오로 확인된 관리자(ms-auth.js가 적는다). 단추만 가리는 것이고 여는 것은 저장소에 물어 확인한다(ms-look.js)
+  try { if (!window.MsLook) sessionStorage.removeItem('ms_look'); } catch (e) {} // 미리보기가 안 되는 화면으로 나가면 끝난다
   function href(it) { return BASE + it[0] + (it[3] ? it[3]() : ''); }
   function on(file) { return CUR === file; }
   function onTab(t) { return on(t[0]) || t[0] === 'attendance.html' && on('students.html'); } // 학생 탭은 출석과 학생 정보
@@ -149,13 +153,14 @@
           return '<a href="' + href(it) + '"' + (on(it[0]) ? ' class="on"' : '') + '>' + menuIc(it) + it[1] + '</a>';
         }).join('') + '</div>';
     }).join('');
-    if (u && u.admin && !off(ADMIN)) {
-      groups += '<div class="r-sheet-g">관리</div><div class="r-sheet-grid"><a href="' + href(ADMIN) + '"' + (on(ADMIN[0]) ? ' class="on"' : '') + '>' + menuIc(ADMIN) + ADMIN[1] + '</a></div>';
+    var mg = (isBoss() ? LOOK : []).concat(u && u.admin && !off(ADMIN) ? [ADMIN] : []);
+    if (mg.length) {
+      groups += '<div class="r-sheet-g">관리</div><div class="r-sheet-grid">' + mg.map(function (it) { return '<a href="' + href(it) + '"' + (on(it[0]) ? ' class="on"' : '') + '>' + menuIc(it) + it[1] + '</a>'; }).join('') + '</div>';
     }
     var sheet = '<div class="r-sheet-bg" data-r-close></div>' +
       '<div class="r-sheet" role="dialog" aria-modal="true" aria-label="전체 메뉴">' +
         '<div class="r-sheet-grip"></div>' +
-        '<div class="r-sheet-head"><b>전체 메뉴</b>' + (u ? '<span class="r-sheet-who">' + esc(u.name) + (isPastor() ? ' ' + esc(MS.PASTOR.position) : ' 선생님') + '</span>' : '') +
+        '<div class="r-sheet-head"><b>전체 메뉴</b>' + (u ? '<span class="r-sheet-who">' + esc(u.name) + (isPastor() ? ' ' + esc(MS.PASTOR.position) : u.name === 'Tommy' ? ' 관리자' : ' 선생님') + '</span>' : '') +
           '<button type="button" class="r-sheet-close" data-r-close aria-label="닫기">' + ic('close', 18) + '</button></div>' +
         groups +
         ((u || !STANDALONE) ? '<div class="r-sheet-foot r-sheet-foot-wrap">' +
@@ -322,7 +327,7 @@
   window.RunnersNav = {
     isPastor: isPastor,
     setUser: function (u) { state.user = u ? { name: u.name || '', admin: !!u.admin } : null; render(); if (state.user) pushState(); },
-    open: open, close: close, icon: ic, base: BASE, onLogout: null
+    redraw: render, open: open, close: close, icon: ic, base: BASE, onLogout: null
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();

@@ -3,15 +3,16 @@
    - 디자인 파일·그림·아이콘·글꼴: 저장본을 바로 쓰고 뒤에서 새로 받아 둔다
    - 명단(ms-data.js): 고치면 바로 보이도록 인터넷 먼저
    - 데이터 요청(Supabase·Apps Script 등 다른 주소, GET 아닌 요청)은 건드리지 않는다 */
-var VERSION = 'littlejesus-v14';
+var VERSION = 'littlejesus-v15';
 var SHELL = [
   'offline.html',
   'ms-data.js',
   'assets/ms.css?v=1',
   'assets/ms-theme.css?v=2',
   'assets/ms-pages.css?v=2',
-  'assets/ms-nav.js?v=9',
-  'assets/ms-auth.js?v=2',
+  'assets/ms-nav.js?v=10',
+  'assets/ms-look.js?v=1',
+  'assets/ms-auth.js?v=3',
   'assets/doodle.js?v=3',
   'assets/ms-pastor.js?v=2',
   'assets/art/hero.webp',

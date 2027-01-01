@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="ms-data.js"></script>
+<script src="assets/ms-look.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
@@ -97,6 +98,10 @@
   .me .ta { display: block; margin-top: 16px; padding: 12px 14px; border: 2px solid var(--r-accent); border-radius: 16px; background: #fff; } .me .ta small { display: block; font-size: 13.5px; color: var(--r-muted); } .me textarea { display: block; width: 100%; min-height: 104px; margin-top: 4px; padding: 0; border: 0; outline: 0; background: none; color: var(--r-ink); font: inherit; font-size: 16.5px; line-height: 1.6; resize: none; } .me h3 { margin: 16px 0 2px; font-size: 16px; } .me .ft { display: flex; gap: 8px; margin-top: 12px; } .me .sg { flex: 1; display: flex; padding: 4px; border-radius: 15px; background: var(--r-sunken); } .me .sg button { flex: 1; min-height: 44px; padding: 0 4px; border: 0; border-radius: 12px; background: none; color: var(--r-muted); font: inherit; font-size: 14px; font-weight: 600; letter-spacing: -.03em; cursor: pointer; } .me .sg [aria-pressed=true] { background: #fff; color: var(--r-accent-ink); box-shadow: 0 1px 3px rgba(23,23,26,.12); } .me .sv { flex: none; min-width: 78px; min-height: 52px; margin-left: auto; border: 0; border-radius: 15px; background: var(--r-accent); color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
   .up-h { display: flex; align-items: center; justify-content: space-between; margin: 30px 0 4px; font-size: 18px; } .up-h a { padding: 10px 0; color: var(--r-accent-ink); font-size: 14.5px; font-weight: 600; text-decoration: none; } .up-l div { display: flex; gap: 14px; align-items: center; min-height: 58px; border-top: 1px solid var(--r-line); } .up-l time { flex: none; width: 62px; color: var(--r-accent-ink); font-size: 15px; font-weight: 700; } .up-l span { font-size: 16px; line-height: 1.4; word-break: keep-all; } .up-l p { margin: 0; padding: 16px 0; border-top: 1px solid var(--r-line); color: var(--r-muted); font-size: 15px; }
   #cell-tabs, .week-bar, #yard, #summary, #student-list, #cell-more, .pn-none { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ot { position: relative; display: flex; align-items: center; gap: 12px; min-height: 76px; margin: 0 0 12px; padding: 10px 36px 10px 14px; box-sizing: border-box; border-radius: 20px; background: #F1F5F4; color: var(--r-ink); text-decoration: none; transition: transform .1s ease-out; } .ot[hidden] { display: none; } .ot:active { transform: scale(.96); } .ot:focus-visible { outline: 3px solid var(--r-ink); outline-offset: 2px; }
+  .ot .pl { flex: none; display: flex; } .ot .pl svg { width: 46px; height: 46px; box-sizing: border-box; border: 2.5px solid #F1F5F4; border-radius: 50%; } .ot .pl svg + svg { margin-left: -20px; } .ot .tx { min-width: 0; word-break: keep-all; } .ot b { display: block; font-size: 16.5px; font-weight: 700; line-height: 1.35; letter-spacing: -.04em; } .ot small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; letter-spacing: -.02em; color: var(--r-ink2); }
+  .ot em { position: absolute; top: 6px; left: 92px; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; border: 2px solid #F1F5F4; border-radius: 12px; background: #C5402A; color: #fff; font-size: 12px; font-style: normal; font-weight: 700; line-height: 18px; text-align: center; } .ot .ar { position: absolute; right: 11px; top: 50%; margin-top: -9px; } @media (max-width: 359px) { .ot { gap: 8px; padding: 10px 28px 10px 10px; } .ot .pl svg { width: 36px; height: 36px; } .ot em { left: 60px; } .ot .ar { right: 7px; } .ot b { font-size: 15px; letter-spacing: -.055em; white-space: nowrap; } .ot small { font-size: 13px; letter-spacing: -.04em; } }
   .hb { position: relative; display: flex; align-items: center; gap: 6px; height: 96px; margin: 4px 0 0; padding: 0 34px 0 16px; box-sizing: border-box; border-radius: 20px; overflow: hidden; background: #CBE8DB; color: var(--r-ink); text-decoration: none; } .hb .w { flex: none; } .hb b { display: block; font-size: 17.5px; font-weight: 700; line-height: 1.35; letter-spacing: -.04em; white-space: nowrap; } .hb small { display: block; margin-top: 2px; font-size: 14px; letter-spacing: -.02em; color: var(--r-ink2); white-space: nowrap; } .hb .kd { flex: 1; min-width: 0; align-self: flex-end; display: flex; justify-content: flex-end; } .hb .kd svg { display: block; width: 100%; max-width: 196px; height: auto; } .hb .ar { position: absolute; right: 11px; top: 39px; } .hb:active { opacity: .75; }
   /* 누르는 반응: 네 화면이 같다 (guide.py) */
   .gl { margin: 2px 0 0; font-size: 15px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; color: var(--r-accent-ink); word-break: keep-all; }
@@ -144,6 +149,7 @@
   addEventListener('load', function () { var c = navigator.connection; if (matchMedia('(prefers-reduced-motion: reduce)').matches || c && c.saveData) return; var m = new Image(); m.onload = function () { document.getElementById('hero-pic').src = m.src; }; m.src = 'assets/art/hero-move.webp'; });</script>
   <main class="r-wrap">
     <section class="me" id="me" aria-label="이번 주 안부" hidden></section>
+    <a class="ot" id="ot" href="teachers.html" hidden></a>
     <a class="hb" id="go" href="attendance.html"></a>
     <div class="cell-tabs" id="cell-tabs"></div>
     <div class="week-bar">
@@ -166,8 +172,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=9"></script>
-<script src="assets/ms-auth.js?v=2"></script>
+<script src="assets/ms-nav.js?v=10"></script>
+<script src="assets/ms-auth.js?v=3"></script>
 <script>
 /* ============================================================
  * 학생 사진 헬퍼 (Supabase Storage, SDK 없이 REST · 표시 전용)
@@ -530,7 +536,7 @@ const C = { well: '#DDF1EA', tired: '#FDEBC4', pray: '#E6E0F4' }; return (n, v) 
 let SELF = null, WR = null; // WR: 적고 있는 글 { t, fam }
 const ASKS = { well: ['잘 지냈어요', '감사한 일이 있으면 나눠 주세요.', '감사한 일 적기', '감사한 일을 적어 주세요'], tired: ['조금 지쳤어요', '어떤 일이 힘드셨어요?', '힘든 일 적기', '힘드셨던 일을 적어 주세요'], pray: ['기도가 필요해요', '무엇을 두고 기도하면 좋을까요?', '기도제목 적기', '함께 기도하고 싶은 것을 적어 주세요'] };
 const selfWeek = () => { const t = new Date(); t.setDate(t.getDate() - t.getDay()); const k = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); return k < MS.TERM_START ? MS.TERM_START : k; };
-const selfSee = fam => ME.team && fam ? '전도사님, 부장님과 ' + (ME.team === 'wl' ? '총무님이' : '우리 팀 선생님이') + ' 함께 봐요' : '전도사님과 부장님만 보실 수 있어요';
+const selfSee = fam => ME.team && fam ? (ME.team === 'wl' ? '운영진과 나눠요' : '우리 팀과 나눠요. 전도사님, 부장님도 보세요') : '전도사님과 부장님만 보실 수 있어요';
 function drawMe() {
   const el = document.getElementById('me'); el.hidden = !ME || !ME.team; if (!ME || !ME.team) return;
   const role = (MS.TEACHERS.find(x => x.name === ME.name) || {}).position, who = role === '전도사님' ? '전도사님' : role === '부장' ? '부장님' : '선생님', look = SELF && SELF.look, body = SELF && SELF.body || '', fam = SELF ? SELF.fam : true, E = escapeHtml, A = ASKS[look];
@@ -554,9 +560,19 @@ document.getElementById('me').addEventListener('click', e => {
   if ('mf' in d) { WR.fam = !!d.mf; return drawMe(); }
   if ('ms' in d) keepSelf({ body: WR.t.trim(), fam: WR.fam }, true);
 });
+/* 다른 선생님들: 얼굴은 이번 주에 나눈 안부 가운데 셋(모자라면 이름 없는 표정 그림), 숫자는 나에게 새로 온 말. 선생님 탭과 같은 기록을 본다 */
+let FOLK = [];
+function drawOthers() {
+  const el = document.getElementById('ot'); el.hidden = !ME; if (!ME) return;
+  const l = FOLK.filter(n => !n.mine && n.week === selfWeek() && (n.look || n.body)), pray = SELF ? SELF.prays.length : 0, t = MS.TEACHERS.find(x => x.name === ME.name) || {};
+  let seen = []; try { seen = JSON.parse(localStorage.getItem('teacher_words')) || []; } catch (e) {}
+  const nu = FOLK.filter(n => n.mine).flatMap(n => n.replies).filter(r => !r.mine && !seen.includes(r.id)).length;
+  const faces = l.slice(0, 3).map(n => meFace(n.by, n.look || 'pray')).concat([['가', 'well'], ['다', 'tired'], ['나', 'pray']].map(x => meFace(...x))).slice(0, 3).join('');
+  el.innerHTML = `<span class="pl" aria-hidden="true">${faces}</span>${nu ? `<em>${nu}<span class="sr">개의 새 말</span></em>` : ''}<span class="tx"><b>${ME.team && t.position !== '전도사님' ? '다른 선생님들은' : '선생님들은'} 어떠실까요?</b>${pray ? `<small>${pray}분이 나를 위해 기도하고 있어요</small>` : l.length ? `<small>${l.length}분이 안부를 나눴어요</small>` : ''}</span><svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>`;
+}
 async function loadNotes() {
   const l = await MsAuth.rpc('ms_notes', { since: MS.TERM_START }), a = {}, o = {};
-  SELF = l.find(n => n.mine && !n.student && n.week === selfWeek()) || null;
+  SELF = l.find(n => n.mine && !n.student && n.week === selfWeek()) || null; FOLK = l.filter(n => !n.student); drawOthers();
   l.filter(n => n.student).forEach(n => { const k = n.week + '|' + n.student; if (n.mine) a[k] = { look: n.look || '', body: n.body, fam: n.fam }; else (o[k] = o[k] || []).push(n); });
   Object.keys(KQ).forEach(k => { if (KQ[k].busy && KID[k]) a[k] = KID[k]; }); KID = a; OTH = o; // 저장하는 중인 것은 지킨다
 }
@@ -709,7 +725,7 @@ function serving() { // 다가오는 일정 셋: 중등부 일정, 2주 안에 �
 async function kakao() { // 카카오로 연결한 분이면 상태와 이야기를 켠다
   try { ME = await MsAuth.who(); if (ME && ME.name !== MY.name) { MY = TEACHERS.find(t => t.name === ME.name) || { name: ME.name, cell: null }; return showApp(); } if (ME) await loadNotes(); }
   catch (e) { console.warn(e); ME = null; if (MsAuth.has()) showToast('아이들 이야기를 불러오지 못했어요'); }
-  document.getElementById('k-go').hidden = !!ME || MsAuth.has(); drawMe(); if (ME && !EDIT) renderStudents();
+  document.getElementById('k-go').hidden = !!ME || MsAuth.has(); drawMe(); drawOthers(); if (ME && !EDIT) renderStudents();
 }
 async function notice() {
   try { const l = await MsAuth.rest('ms_notices?select=title,body,date&active=eq.true&show_home=eq.true&order=date.desc&limit=3'); document.getElementById('home-notice').innerHTML = l.map(n => `<div class="h-nt"><b>공지</b> ${escapeHtml(n.title)}${n.body ? `<p>${escapeHtml(n.body)}</p>` : ''}</div>`).join(''); } catch (e) { console.warn(e); }
@@ -745,7 +761,7 @@ fillSelect();
 checkAutoLogin();
 </script>
 <script>/* 누르면 짧게 떨린다(안드로이드) */
-document.addEventListener('click', e => { if (navigator.vibrate && e.target.closest && e.target.closest('.fs button, .md button, .kl-w button, .pn-f button, .all-g button, .tc, .st, .k, .hb')) try { navigator.vibrate(12); } catch (x) {} }, true);
+document.addEventListener('click', e => { if (navigator.vibrate && e.target.closest && e.target.closest('.fs button, .md button, .kl-w button, .pn-f button, .all-g button, .tc, .st, .k, .hb, .ot')) try { navigator.vibrate(12); } catch (x) {} }, true);
 </script>
 </body>
 </html>

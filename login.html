@@ -34,7 +34,7 @@
   <button class="r-btn r-btn-ghost l-b" id="out" type="button" hidden>로그아웃</button>
   <div class="r-gate-note" id="note" hidden>카카오에서 별명과 프로필 사진만 받아요. 이메일, 전화번호, 친구 목록은 받지 않아요.</div>
 </div></div>
-<script src="assets/ms-auth.js?v=2"></script>
+<script src="assets/ms-auth.js?v=3"></script>
 <script>
 const $ = id => document.getElementById(id), A = MsAuth, JOIN = 'ms_join', NEXT = 'ms_next', call = n => { const t = MS.TEACHERS.find(x => x.name === n) || {}; return n + (t.position === '전도사님' ? ' 전도사님' : t.position === '부장' ? ' 부장님' : ' 선생님'); };
 const put = (k, v) => localStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })), del = k => localStorage.removeItem(k), get = k => { try { const o = JSON.parse(localStorage.getItem(k)); if (o && Date.now() - o.t < 36e5) return o.v; } catch (e) {} del(k); return ''; }; // 카카오에 다녀오는 동안만 둔다 (1시간)
