@@ -83,9 +83,9 @@
   }
   @media (prefers-reduced-motion: reduce) { .at-s button { transition: none; } }
   .ms-yard-wrap { margin: 2px -20px 0; } .ms-yard-wrap .ms-yard { max-width: 470px; margin: 0 auto; } @media (min-width: 880px) { .ms-yard-wrap .ms-yard { margin: 0; } }
-  .ch { position: relative; background: #fff; overflow: hidden; } .ch-in { position: relative; max-width: 1120px; margin: 0 auto; height: min(63.8vw, 300px); } .ch .run-hero-in { position: absolute; z-index: 1; left: 0; top: 0; padding: 8px 20px 0; } .ch img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 470px; height: auto; } .ch p { margin-top: 4px; }
-  @media (min-width: 880px) { .ch-in { height: 290px; } .ch img { left: auto; right: 20px; transform: none; width: 450px; } .ch .run-hero-in { padding-top: 60px; } }
-  @media (max-width: 340px) { .run-hero.ch h1 { font-size: 28px; } }
+  .ch { position: relative; background: #fff; overflow: hidden; } .ch-in { position: relative; max-width: 1120px; margin: 0 auto; height: min(calc(63.8vw + 42px), 342px); } .ch .run-hero-in { position: absolute; z-index: 1; left: 0; top: 0; padding: 10px 20px 0; } .run-hero.ch h1 { font-size: 34px; line-height: 1.04; } .ch img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 470px; height: auto; } .ch p { margin-top: 4px; }
+  @media (min-width: 880px) { .ch-in { height: 300px; } .run-hero.ch h1 { font-size: 46px; } .ch img { left: auto; right: 20px; transform: none; width: 450px; } .ch .run-hero-in { padding-top: 60px; } }
+  @media (max-width: 359px) { .run-hero.ch h1 { font-size: 30px; } .ch-in { height: calc(63.8vw + 84px); } }
 </style>
 <script>/* 이미 들어온 분께는 입장 화면을 잠깐도 보이지 않게 한다. 화면 준비가 끝나면 페이지가 스스로 정한다 */
 (function(d){try{if(localStorage.getItem('access_pin')&&localStorage.getItem('mock_teacher')){d.classList.add('r-in');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('r-in')})}}catch(e){}})(document.documentElement)</script>
@@ -517,8 +517,8 @@ function renderStudents() {
     if (ga !== gb) return gb - ga;
     return a.localeCompare(b, 'ko');
   });
-  document.getElementById('att-title').textContent = SELECTED_CELL + ' 출석';
-  document.getElementById('att-sub').innerHTML = `${students.length}명 · 누르면 바로 저장돼요`;
+  document.getElementById('att-title').innerHTML = '작은예수 중등부<br>다 모였나요?';
+  document.getElementById('att-sub').textContent = `${SELECTED_CELL} ${students.length}명 · 누르면 바로 저장돼요`;
   document.getElementById('student-list').innerHTML = sorted.map(rowHtml).join('');
   renderSummary();
 }
@@ -531,12 +531,23 @@ function paintStudent(name) {
   if (a) n.querySelector(`[data-st="${a}"]`).focus({ preventScroll: true });
   renderSummary(); renderCellTabs();
 }
+/* 누른 학생을 화면 위쪽으로 올려 아래 내용이 바로 보이게 한다. 이미 위쪽에 있으면 움직이지 않는다 */
+let RISING = false;
+function rise(name, box) {
+  const row = [...document.querySelectorAll('.at-r')].find(x => x.dataset.name === name); if (!row) return;
+  const H = innerHeight, Y = scrollY, top = x => x.getBoundingClientRect().top, a = top(row), h = Math.max(row.offsetHeight, 150); if (!box && a >= 0 && a + h <= H * .62) return;
+  const sum = top(document.getElementById('summary')), to = Math.max(0, Math.round(Y + (box ? top(box) - 12 : a - sum + h <= H * .62 ? sum - 8 : a - 12))), m = document.querySelector('#app-root main'); // 앞쪽 학생이면 '몇 명 남았어요'부터 보인다
+  m.style.minHeight = Math.max(parseFloat(m.style.minHeight) || 0, to + H - (top(m) + Y)) + 'px';
+  if (Math.abs(to - Y) > 40) { RISING = true; setTimeout(() => { RISING = false; }, 450); } scrollTo({ top: to, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+// 올라가는 동안 누른 것은 다른 학생에게 갈 수 있어 받지 않는다
+document.querySelector('#app-root main').addEventListener('click', e => { if (RISING) { e.preventDefault(); e.stopPropagation(); } }, true);
 document.getElementById('student-list').addEventListener('click', e => {
   const row = e.target.closest('.at-r'), b = e.target.closest('button'); if (!row || !b) return; const name = row.dataset.name;
-  if (b.dataset.st) return setStatus(name, b.dataset.st);
-  if (b.hasAttribute('data-fold')) return openKid(OPEN === name ? '' : name);
+  if (b.dataset.st) { const r = setStatus(name, b.dataset.st); rise(name); return r; }
+  if (b.hasAttribute('data-fold')) { const on = OPEN !== name; openKid(on ? name : ''); if (on) rise(name); return; }
   if (b.dataset.look) return void keepKid(name, { look: kidOf(name).look === b.dataset.look ? '' : b.dataset.look });
-  if (b.hasAttribute('data-memo')) { if (OPEN !== name) openKid(name); EDIT = name; FAM = kidOf(name).fam; paintStudent(name); const t = document.querySelector('.wr textarea'); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); t.closest('.wr').scrollIntoView({ block: 'end' }); return; }
+  if (b.hasAttribute('data-memo')) { if (OPEN !== name) openKid(name); EDIT = name; FAM = kidOf(name).fam; paintStudent(name); const t = document.querySelector('.wr textarea'); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); rise(name, t.closest('.wr')); return; }
   if (b.dataset.fam) { FAM = b.dataset.fam === '1'; row.querySelectorAll('[data-fam]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.fam === '1') === FAM)); row.querySelector('.wr p').textContent = seeText(FAM); return; }
   if (b.hasAttribute('data-x')) { delete DRAFT[CURRENT_WEEK + '|' + name]; EDIT = ''; return paintStudent(name); }
   if (b.hasAttribute('data-ok')) {
@@ -560,7 +571,7 @@ function pickCell(c) { OPEN = ''; EDIT = ''; SELECTED_CELL = c; scrollTo(0, 0); 
 function renderAll() {
   const g = MS.CELL_ORDER.map(c => { const l = cellRoster(c), a = l.filter(n => shownRec(n).status), m = a.filter(n => shownRec(n).status !== 'absent'); return { c, n: l.length, a: a.length, m: m.length, done: l.length && a.length === l.length }; }), sum = k => g.reduce((x, y) => x + y[k], 0), E = escapeHtml, rank = ['worry', 'tired', 'silent', 'sick'];
   const say = !ME || !ME.all ? [] : Object.keys(OTH).filter(k => k.startsWith(CURRENT_WEEK + '|')).flatMap(k => OTH[k]).filter(n => n.body || rank.includes(n.look)).sort((a, b) => (rank.indexOf(a.look) + 9) % 9 - (rank.indexOf(b.look) + 9) % 9); // 걱정되는 아이부터. '괜찮아 보여요'만 누른 것은 빼고
-  document.getElementById('att-title').textContent = '전체 출석'; document.getElementById('att-sub').textContent = canPick() ? '반을 누르면 대신 적을 수 있어요' : '반마다 적은 수예요';
+  document.getElementById('att-title').innerHTML = '작은예수 중등부<br>다 모였나요?'; document.getElementById('att-sub').textContent = canPick() ? '반을 누르면 대신 적을 수 있어요' : '반마다 적은 수예요';
   document.getElementById('yard').style.display = document.getElementById('summary').style.display = 'none';
   document.getElementById('student-list').style.display = 'block';
   document.getElementById('student-list').innerHTML = `<div class="all-h"><b>${g.filter(x => x.done).length}반 입력 · ${25 - g.filter(x => x.done).length}반 남음</b><span>만났어요 ${sum('m')} / ${sum('n')}명</span></div>${say.length ? `<a class="all-j" href="#says">아이들 이야기 ${say.length}개 보기 ↓</a>` : ''}<div class="all-g">${g.map(x => { const h = `<b>${x.c}</b><small>${x.done ? x.m + ' / ' + x.n + '명' : x.a ? x.a + '명 적음' : '아직 없음'}</small>`, k = x.done ? 'ok' : ''; return canPick() ? `<button type="button" class="${k}" onclick="pickCell('${x.c}')">${h}</button>` : `<div class="${k}">${h}</div>`; }).join('')}</div>${say.length ? `<section class="all-s" id="says"><h2>이번 주 아이들 이야기</h2>${say.map(n => `<button type="button" onclick="pickCell('${E(n.cls)}')"><b>${E(n.student)}</b> <small>${E(n.cls)} · ${E(call(n.by))}</small> ${n.look ? `<em>${LOOK[n.look]}</em>` : ''}${n.body ? `<p>${E(n.body)}</p>` : ''}</button>`).join('')}</section>` : ''}`;
@@ -576,7 +587,7 @@ function renderSummary() {
   const students = cellRoster(SELECTED_CELL), n = { full: 0, partial: 0, absent: 0, '': 0 };
   students.forEach(s => { n[shownRec(s).status]++; });
   const left = n[''], met = n.full + n.partial;
-  document.getElementById('summary').innerHTML = `<b>${!left ? '모두 적었어요' : left + '명 남았어요'}</b><span>만났어요 ${met} · 못 만났어요 ${n.absent}</span>`;
+  document.getElementById('summary').innerHTML = `<b>${escapeHtml(SELECTED_CELL)} ${!left ? '모두 적었어요' : left + '명 남았어요'}</b><span>만났어요 ${met} · 못 만났어요 ${n.absent}</span>`;
 }
 
 function showToast(msg) {
