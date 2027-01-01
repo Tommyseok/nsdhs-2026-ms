@@ -55,7 +55,7 @@
   // [파일, 이름, 아이콘, 붙일 쿼리 함수]
   var TABS = [
     ['dashboard.html', '홈', 'home'],
-    ['students.html', '학생', 'cap'],
+    ['attendance.html', '학생', 'cap'],
     ['teachers.html', '선생님', 'users'],
     ['calendar.html', '일정', 'cal']
   ];
@@ -63,6 +63,7 @@
     { label: '매주', items: [
       ['pastor.html', '목회자 화면', 'users', null, 'pastor'],
       ['prayer.html', '학생상황·기도', 'pray'],
+      ['attendance.html', '출석 입력', 'check'],
       ['students.html', '학생 정보', 'users'],
       ['lessons.html', '공과공부', 'book'],
       ['worship-duty.html', '주일 섬김표', 'church']
@@ -110,6 +111,7 @@
   }
   function href(it) { return BASE + it[0] + (it[3] ? it[3]() : ''); }
   function on(file) { return CUR === file; }
+  function onTab(t) { return on(t[0]) || t[0] === 'attendance.html' && on('students.html'); } // 학생 탭은 출석과 학생 정보
   function inGroups(file) { return GROUPS.some(function (g) { return g.items.some(function (it) { return it[0] === file; }); }) || file === ADMIN[0]; }
   function off(it) { return !!state.disabled[it[0]]; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -117,7 +119,7 @@
   function render() {
     var m = state.mount; if (!m) return;
     var u = readUser();
-    var tabOnMore = !TABS.some(function (t) { return on(t[0]); });
+    var tabOnMore = !TABS.some(onTab);
 
     var top = state.tabsOnly ? '' :
       '<header class="r-top"><div class="r-wrap">' +
@@ -132,10 +134,11 @@
           '<button type="button" class="r-avatar" data-r-open aria-label="전체 메뉴">' + (u ? esc(u.name.charAt(0)) : ic('grid', 18)) + '</button></div>') +
       '</div></header>';
 
-    var tabs = '<nav class="r-tabs" style="grid-template-columns:repeat(4,1fr)" aria-label="하단 메뉴">' +
+    var tabs = '<nav class="r-tabs" style="grid-template-columns:repeat(5,1fr)" aria-label="하단 메뉴">' +
       TABS.filter(function (t) { return !off(t); }).map(function (t) {
-        return '<a href="' + href(t) + '"' + (on(t[0]) ? ' class="on" aria-current="page"' : '') + '>' + tabIc(t[2]) + t[1] + '</a>';
+        return '<a href="' + href(t) + '"' + (onTab(t) ? ' class="on" aria-current="page"' : '') + '>' + tabIc(t[2]) + t[1] + '</a>';
       }).join('') +
+      '<button type="button" data-r-open' + (tabOnMore ? ' class="on"' : '') + '>' + tabIc('grid') + '전체 메뉴</button>' +
     '</nav>';
 
     var groups = GROUPS.map(function (g) {

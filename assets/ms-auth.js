@@ -3,7 +3,7 @@
 window.MsAuth = (function () {
   var URL_BASE = 'https://hycwzggbgnimuuhporwf.supabase.co', KEY = 'nsdhs-ms-auth', made = null;
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg';
-  function has() { return false; try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
+  function has() { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
   function client() {
     return made = made || new Promise(function (ok, no) {
       var s = document.createElement('script'); s.src = 'assets/vendor/supabase-js-2.121.0.js';
@@ -21,6 +21,9 @@ window.MsAuth = (function () {
   return {
     has: has, client: client, rpc: rpc, session: session, who: who, me: function () { return rpc('ms_me'); },
     rest: async function (path) { var r = await fetch(URL_BASE + '/rest/v1/' + path, { headers: { apikey: ANON, Authorization: 'Bearer ' + ANON } }); if (!r.ok) throw new Error('rest ' + r.status); return r.json(); },
+    on: true, // 카카오 로그인을 열었는지
+    photos: async function (bucket) { var r = await fetch(URL_BASE + '/storage/v1/object/list/' + bucket, { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ prefix: '', limit: 1000 }) }); if (!r.ok) throw new Error('photos ' + r.status); return r.json(); },
+    photo: async function (bucket, name, blob) { var r = await fetch(URL_BASE + '/storage/v1/object/' + bucket + '/' + name, { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'image/jpeg', 'x-upsert': 'true', 'cache-control': '60' }, body: blob }); if (!r.ok) throw new Error('photo ' + r.status); },
     signIn: async function () { var r = await (await client()).auth.signInWithOAuth({ provider: 'custom:kakao', options: { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, '') + 'login.html' } }); if (r.error) throw r.error; },
     signOut: async function () { if (has()) await (await client()).auth.signOut({ scope: 'local' }); }
   };
