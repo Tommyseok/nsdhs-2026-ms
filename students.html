@@ -139,7 +139,7 @@ M.addEventListener('click', e => { const b = e.target.closest('button'); if (!b)
 document.addEventListener('error', e => { const i = e.target; if (i.dataset && i.dataset.f) { const f = i.dataset.f; delete i.dataset.f; i.src = f; } }, true);
 async function info() { const d = await MsAuth.rpc('ms_students'); INFO = Object.fromEntries(d.list.map(s => [s.name, Object.assign(s, { parents: s.parents || [] })])); PUT = d.put; }
 async function start() {
-  history.replaceState(null, ''); list(); const draw = () => { if (!at) list(); else if (at.v === 'one') one(at.n); };
+  history.replaceState(null, ''); list(); const from = sessionStorage.getItem('ms:kid'); sessionStorage.removeItem('ms:kid'); if (from && KIDS[from]) go({ v: 'one', n: from }); const draw = () => { if (!at) list(); else if (at.v === 'one') one(at.n); };
   await Promise.all([MsAuth.photos(BUCKET).then(l => l.forEach(o => { VER[o.name.replace(/\.jpg$/, '')] = o.updated_at || '1'; })).catch(e => console.warn(e)),
     (async () => { for (let o = 0, l; !o || l.length === 1000; o += 1000) { l = await MsAuth.rest(`ms_attendance?select=week,student,status&week=gte.${MS.TERM_START}&order=week.asc,student.asc&limit=1000&offset=${o}`); l.filter(x => x.status).forEach(x => { (ATT[x.student] = ATT[x.student] || {})[x.week] = x.status; }); } WKS = [...new Set(Object.values(ATT).flatMap(Object.keys))].sort().slice(-4); })().catch(e => console.warn(e)),
     (async () => { const m = await MsAuth.who(); if (!m) return; await Promise.all([info(), MsAuth.rpc('ms_notes', { since: MS.TERM_START }).then(l => { NOTES = l.filter(x => x.student); })]); })().catch(e => { console.warn(e); ERR = true; })]);

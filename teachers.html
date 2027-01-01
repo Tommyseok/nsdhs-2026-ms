@@ -61,6 +61,11 @@
   .tl { margin: 6px 0 0; padding: 0; list-style: none; } .tl .mo { margin: 14px 0 8px; font-size: 14px; font-weight: 700; color: var(--r-muted); } .tl .en { position: relative; min-height: 62px; box-sizing: border-box; padding: 0 0 20px 56px; } .tl .en::before { content: ""; position: absolute; left: 20px; top: 42px; bottom: 0; width: 2px; background: var(--r-line); } .tl .en.z::before { display: none; } .tl .en > svg { position: absolute; left: 0; top: 0; width: 42px; height: 42px; border-radius: 50%; } .tl .en b { display: block; font-size: 16px; line-height: 1.4; } .tl .en b small { margin-left: 7px; font-size: 14px; font-weight: 500; color: var(--r-muted); } .tl .en p { margin: 3px 0 0; font-size: 16px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; } .tl .en p.q { font-size: 14px; color: var(--r-muted); } .tl .en.on > svg { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--r-accent); }
   @media (max-width: 340px) { #sh .ft .sg button { padding: 0 7px; } }
 </style>
+<style>/* 선생님 한 분은 전체 화면으로 (inline.py) */
+  html:has(dialog[open]) { overflow: hidden; }
+  #sh { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; inset: 0; padding: calc(18px + env(safe-area-inset-top)) max(20px, calc(50vw - 260px)) calc(32px + env(safe-area-inset-bottom)); box-sizing: border-box; border: 0; border-radius: 0; background: #fff; color: var(--r-ink); overflow-y: auto; overscroll-behavior: contain; } #sh[open] { animation: full .2s ease-out; } @keyframes full { from { opacity: 0; transform: translateY(12px); } } @media (prefers-reduced-motion: reduce) { #sh[open] { animation: none; } }
+  #sh .tw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; } #sh .tw button { width: 100%; min-height: 54px; margin: 0; } #sh .tw + textarea, #sh .tw + .s { margin-top: 14px; } #sh .st:empty { display: none; }
+</style>
 </head>
 <body class="r-body">
 <div id="app-root">
@@ -168,7 +173,7 @@ function paint(msg, bad) {
   } else {
     const n = of(CUR), t = MS.TEACHERS.find(x => x.name === CUR) || {}, w = words(CUR), m = mine(WEEK);
     h += `<h2>${E(call(CUR))}</h2><p class="s">${E(job(t))}</p>${m && m.prays.includes(CUR) ? '<p class="bd">나를 위해 기도하고 있어요</p>' : ''}<div class="big">${MsFaces.svg(CUR) || face(CUR, n && (n.look || 'pray'))}<b>${n ? E(MOOD[n.look] || '기도제목') : sees(CUR) ? '이번 주에 나눈 안부가 아직 없어요' : (ME.team ? '안부는 같은 팀 선생님끼리 볼 수 있어요' : '안부를 볼 수 없어요')}</b></div>${n && n.body ? `<div class="bd">${E(n.body)}</div>` : ''}` +
-      (n && !ME.admin ? `<button type="button" class="gb w" data-pray="${n.id}" aria-pressed="${n.prays.includes(ME.name)}">${n.prays.includes(ME.name) ? '기도하고 있어요' : '기도할게요'}</button><h3>한마디</h3><p class="s">${E(call(CUR))}께만 보여요. 안 적으셔도 돼요.</p>${n.replies.map(r => `<div class="bd">${E(r.body)}<small>내가 전한 말, ${E(r.at)} <button type="button" data-un="${r.id}">지우기</button></small></div>`).join('')}<textarea maxlength="500" aria-label="한마디">${E(TXT ?? '')}</textarea><div class="ft"><span></span><button type="button" class="gb" data-tell="${n.id}">보내기</button></div><p class="st${bad ? ' bad' : ''}" role="status">${E(msg || '')}</p>` : '') +
+      (n && !ME.admin ? `<div class="tw"><button type="button" class="gb w" data-pray="${n.id}" aria-pressed="${n.prays.includes(ME.name)}">${n.prays.includes(ME.name) ? '기도하고 있어요' : '기도할게요'}</button><button type="button" class="sb" data-say aria-expanded="${TXT != null}">한마디 적기</button></div>${TXT != null ? `<textarea maxlength="500" aria-label="${E(call(CUR))}께 한마디">${E(TXT)}</textarea><p class="s">${E(call(CUR))}께만 보여요.</p><div class="ft"><span></span><button type="button" class="gb" data-tell="${n.id}">보내기</button></div>` : ''}<p class="st${bad ? ' bad' : ''}" role="status">${E(msg || '')}</p>${n.replies.map(r => `<div class="bd">${E(r.body)}<small>내가 전한 말, ${E(r.at)} <button type="button" data-un="${r.id}">지우기</button></small></div>`).join('')}` : '') +
       (w.length ? '<h3>나에게 온 말</h3>' + w.map(say).join('') : '') + past(CUR);
   }
   sh.innerHTML = h; sh.scrollTop = top;
@@ -189,6 +194,7 @@ $('sh').addEventListener('click', e => {
   if (e.target === $('sh')) { const r = $('sh').getBoundingClientRect(); if (e.clientY < r.top) shut(); return; }
   const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-x')) return shut(); const m = mine(WEEK) || { look: null, body: '' }, self = (look, txt) => ({ kid: null, room: null, wk: WEEK, look: look || null, txt: txt, to_fam: FAM });
   if (b.dataset.fam) { FAM = b.dataset.fam === '1'; $('sh').querySelectorAll('[data-fam]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.fam === '1') === FAM)); $('see').textContent = who() + moved(); return; }
+  if (b.hasAttribute('data-say')) { TXT = TXT == null ? '' : null; paint(); const t = $('sh').querySelector('textarea'); if (t) t.focus(); return; }
   if (b.hasAttribute('data-wr')) { TXT = m.body || ''; paint(); const t = $('sh').querySelector('textarea'); t.focus(); return t.setSelectionRange(t.value.length, t.value.length); }
   if (b.dataset.mood) $('sh').querySelectorAll('[data-mood]').forEach(x => x.setAttribute('aria-pressed', x === b && m.look !== b.dataset.mood)); // 저장을 기다리지 않고 바로 보인다
   if (b.dataset.mood) return act('ms_note_save', self(m.look === b.dataset.mood ? null : b.dataset.mood, m.body), '저장했어요');

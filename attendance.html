@@ -87,10 +87,6 @@
   .ch { position: relative; background: #fff; overflow: hidden; } .ch-in { position: relative; max-width: 1120px; margin: 0 auto; height: min(calc(63.8vw + 42px), 342px); } .ch .run-hero-in { position: absolute; z-index: 1; left: 0; top: 0; padding: 10px 20px 0; } .run-hero.ch h1 { font-size: 34px; line-height: 1.04; } .ch img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 470px; height: auto; } .ch p { margin-top: 4px; }
   @media (min-width: 880px) { .ch-in { height: 300px; } .run-hero.ch h1 { font-size: 46px; } .ch img { left: auto; right: 20px; transform: none; width: 450px; } .ch .run-hero-in { padding-top: 60px; } }
   @media (max-width: 359px) { .run-hero.ch h1 { font-size: 30px; } .ch-in { height: calc(63.8vw + 84px); } }
-  .pn { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: #fff; box-shadow: 0 -10px 40px rgba(24,32,27,.18), 0 0 0 1px var(--r-line); animation: pn .22s var(--r-ease); } @keyframes pn { from { transform: translateY(40px); opacity: 0; } } @media (prefers-reduced-motion: reduce) { .pn { animation: none; } }
-  .pn.ed { top: 0; bottom: auto; border-radius: 0 0 24px 24px; box-shadow: 0 0 0 200vmax rgba(24,32,27,.4); } .pn .wr { margin: 0; padding: 0; background: none; } body:has(.pn) .r-tabs, body:has(.pn) .toast { display: none; } .pn.still { animation: none; }
-  .pn-h { display: flex; align-items: center; gap: 12px; } .pn-h img.stu-photo { width: 52px !important; height: 52px !important; border-radius: 50% !important; } .pn-h div { flex: 1; min-width: 0; } .pn-h b { display: block; font-size: 19px; } .pn-h small { font-size: 14.5px; color: var(--r-muted); } .pn .kl-w { margin-top: 16px; } .pn .kl-w button { min-height: 52px; }
-  .pn-f { display: flex; gap: 8px; margin-top: 12px; } .pn-f button { flex: 1; min-width: 0; min-height: 52px; padding: 0 12px; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pn-f [data-memo] { background: var(--run-sky); color: var(--r-accent-ink); } .pn-f [data-shut] { background: var(--r-accent); color: #fff; }
   .at-r.open { padding-bottom: 11px; background: linear-gradient(var(--r-accent-soft), var(--r-accent-soft)) center / calc(100% + 24px) 100% no-repeat; box-shadow: -12px 0 0 var(--r-accent-soft), 12px 0 0 var(--r-accent-soft); }
   .me { margin: 20px 0 18px; scroll-margin-top: 72px; } .me[hidden] { display: none; } .me h2 { margin: 0; font-size: 24px; line-height: 1.35; letter-spacing: -.04em; word-break: keep-all; } .me .gd { margin: 5px 0 0; font-size: 15px; color: var(--r-ink2); } .me .fs { scroll-margin-top: 70px; display: grid; grid-template-columns: repeat(3, 1fr); margin: 16px -4px 0; } .me .fs button { display: grid; justify-items: center; gap: 9px; padding: 4px 0; border: 0; background: none; color: var(--r-ink); font: inherit; font-size: clamp(14px, 4.1vw, 16.5px); font-weight: 600; letter-spacing: -.04em; white-space: nowrap; cursor: pointer; } .me svg.f { width: min(100% - 14px, 104px); height: auto; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #CFE3DA; } .me .fs [aria-pressed=true] { color: var(--r-accent-ink); } .me .fs [aria-pressed=true] svg.f { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--r-accent); } .me .fs button:focus-visible { outline: 3px solid var(--r-ink); outline-offset: 2px; border-radius: 16px; }
   .me .an { display: flex; align-items: center; gap: 12px; margin-top: 14px; word-break: keep-all; } .me .an > div { flex: 1; min-width: 0; } .me .an p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--r-ink); } .me p.se { margin: 0; font-size: 14px; line-height: 1.5; color: var(--r-muted); word-break: keep-all; } .me > p.se { margin-top: 14px; } .me .sb { flex: none; min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--r-accent-soft); color: var(--r-accent-ink); font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; }
@@ -110,10 +106,6 @@
   .summary { flex-wrap: wrap; } .summary .gl { flex: 0 0 100%; margin: -6px 0 0; } .summary b { font-size: 16px; font-weight: 700; }
   .at-r.open .at-s.new button { background: #fff; }
   .at-s.new { gap: 6px; padding: 0; background: none; } .at-s.new button { background: var(--r-accent-soft); color: var(--r-accent-ink); font-weight: 600; } .at-l img.stu-photo { cursor: pointer; }
-  .pn-x { align-self: flex-start; min-width: 52px; min-height: 44px; margin: -8px -10px 0 0; border: 0; background: none; color: var(--r-muted); font: inherit; font-size: 15px; cursor: pointer; } .pn-h div i { display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 8px; background: var(--r-accent); color: #fff; font-size: 13.5px; font-style: normal; font-weight: 600; } .pn-h div i.no { background: #46535D; }
-  .pn-q { margin: 16px 0 0; font-size: 17px; font-weight: 700; letter-spacing: -.03em; } .pn .pn-q + .kl-w { margin-top: 10px; } .pn .kl-w [aria-pressed=false] { background: var(--r-accent-soft); color: var(--r-accent-ink); font-weight: 600; } .pn .kl-w:has([aria-pressed=true]) [aria-pressed=false] { background: var(--r-sunken); color: var(--r-ink2); font-weight: 500; } .pn .kl-w [aria-pressed=true] { background: var(--r-accent); color: #fff; box-shadow: none; }
-  .pn-m { display: flex; gap: 9px; margin-top: 12px; } .pn-m button { flex: 1; min-height: 72px; border: 0; border-radius: 18px; background: var(--r-accent-soft); color: var(--r-accent-ink); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; } .pn-l { display: block; min-height: 46px; margin: 6px auto -8px; padding: 0 12px; border: 0; background: none; color: var(--r-accent-ink); font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-  .pn-f [data-next] { flex: 1.4; background: var(--r-accent); color: #fff; } .pn button:focus-visible { outline: 3px solid var(--r-ink); outline-offset: 2px; } body:has(.pn:not(.ed)) .toast { display: block; top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
 </style>
 <script>/* 이미 들어온 분께는 입장 화면을 잠깐도 보이지 않게 한다. 화면 준비가 끝나면 페이지가 스스로 정한다 */
 (function(d){try{if(localStorage.getItem('access_pin')&&localStorage.getItem('mock_teacher')){d.classList.add('r-in');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('r-in')})}}catch(e){}})(document.documentElement)</script>
@@ -122,6 +114,22 @@
   .r-kk { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 0; border-radius: 14px; background: #FEE500; color: rgba(0,0,0,.85); font-size: 16px; font-weight: 700; text-decoration: none; transition: transform .1s ease-out; } .r-kk:active { transform: scale(.96); }
   .r-pin { margin-top: 10px; } .r-pin summary { display: flex; align-items: center; justify-content: center; min-height: 44px; list-style: none; cursor: pointer; font-size: 13.5px; color: var(--r-muted); text-decoration: underline; text-underline-offset: 3px; } .r-pin summary::-webkit-details-marker { display: none; } .r-pin[open] summary { margin-bottom: 8px; }
   @media (prefers-reduced-motion: reduce) { .r-kk { transition: none; } .r-kk:active { transform: none; } }
+</style>
+<style>/* 출석은 누른 자리에서, 학생은 전체 화면으로 (inline.py) */
+  html { overflow-anchor: none; }
+  .kl { padding: 2px 0 4px; } .kl-q { margin: 10px 0 0; font-size: 15px; font-weight: 600; color: var(--r-ink2); } 
+  .kl .kl-m, #kf .kl-m { grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 12px 0 0; } .kl .kl-m button, #kf .kl-m button { display: grid; justify-items: center; gap: 9px; min-height: 0; padding: 4px 0; background: none; color: var(--r-ink); font-size: clamp(13.5px, 3.9vw, 15.5px); font-weight: 600; } .kl-m svg { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #CFE3DA; } #kf .kl-m { margin: 14px 0 0; } #kf .kl-m svg { width: 78px; height: 78px; } .kl .kl-m [aria-pressed=true], #kf .kl-m [aria-pressed=true] { background: none; box-shadow: none; color: var(--r-accent-ink); font-weight: 700; } .kl-m [aria-pressed=true] svg { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--r-accent); } .kl-m:has([aria-pressed=true]) [aria-pressed=false] svg { opacity: .6; } body:has(.kl) .toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; }
+  .kl-a i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--r-accent-soft); } #kf .kl-a i { background: #fff; } .kl-a i svg { width: 18px; height: 18px; } .kl-a b { display: block; color: var(--r-accent-ink); font-size: 16px; } .kl-a:not(.on) { font-size: 13.5px; word-break: keep-all; }
+  .wr h4 { margin: 14px 2px 8px; font-size: 15.5px; font-weight: 700; } .wr-g { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 15px; background: #fff; } #kf .wr-g { background: var(--r-sunken); } .wr .wr-g button { min-height: 46px; padding: 0 4px; border-radius: 12px; background: none; color: var(--r-muted); font-size: 14.5px; font-weight: 600; letter-spacing: -.03em; white-space: nowrap; } .wr .wr-g [aria-pressed=true] { background: var(--r-accent); color: #fff; font-weight: 700; } @media (max-width: 340px) { .wr .wr-g button { font-size: 13px; } }
+  .kl-a { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; margin-top: 16px; padding: 10px 14px; border: 0; border-radius: 13px; background: #fff; color: var(--r-muted); font: inherit; font-size: 15px; line-height: 1.5; text-align: left; overflow-wrap: anywhere; cursor: pointer; } .kl-a.on { color: var(--r-ink); } .kl-a svg { flex: none; width: 15px; height: 15px; color: var(--r-accent); } .kl-a span { min-width: 0; }
+  .kl .wr { margin-top: 16px; } #kf .wr { margin-top: 0; } .kl .wr, #kf .wr { padding: 0; background: none; } .kl .wr textarea, #kf .wr textarea { margin-top: 0; } .wr-c { min-height: 48px; padding: 0 12px; background: none; color: var(--r-muted); font-size: 15px; } .wr-f { flex-wrap: wrap; } .wr-f div { display: flex; margin-left: auto; }
+  @media (prefers-reduced-motion: no-preference) { .kl.nw { animation: kl .2s ease-out; } @keyframes kl { from { opacity: 0; transform: translateY(-6px); } } }
+  html:has(dialog[open]) { overflow: hidden; }
+  #kf { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; inset: 0; padding: calc(18px + env(safe-area-inset-top)) max(20px, calc(50vw - 260px)) calc(32px + env(safe-area-inset-bottom)); box-sizing: border-box; border: 0; border-radius: 0; background: #fff; color: var(--r-ink); overflow-y: auto; overscroll-behavior: contain; } #kf[open] { animation: full .2s ease-out; } @keyframes full { from { opacity: 0; transform: translateY(12px); } } @media (prefers-reduced-motion: reduce) { #kf[open] { animation: none; } }
+  .kf-h { display: flex; align-items: center; gap: 14px; } .kf-h img.stu-photo { width: 68px !important; height: 68px !important; border-radius: 50% !important; cursor: default; } .kf-h div { flex: 1; min-width: 0; } .kf-h b { display: block; font-size: 23px; letter-spacing: -.03em; } .kf-h small { font-size: 15px; color: var(--r-muted); } .kf-x { align-self: flex-start; min-width: 52px; min-height: 48px; margin: -6px -10px 0 0; border: 0; background: none; color: var(--r-muted); font: inherit; font-size: 16px; cursor: pointer; }
+  #kf h3 { margin: 26px 0 10px; font-size: 17px; font-weight: 700; letter-spacing: -.03em; } #kf .at-s { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; background: none; } #kf .at-s button { min-height: 54px; border-radius: 14px; background: var(--r-sunken); font-size: 16.5px; } #kf .at-s.new button { background: var(--r-accent-soft); color: var(--r-accent-ink); } #kf .at-s [aria-pressed=true] { background: var(--r-accent); color: #fff; } #kf .at-s [data-st=absent][aria-pressed=true] { background: #46535D; }
+  #kf .kl-a { min-height: 54px; margin: 0; background: var(--run-sky); } #kf .kl-a.on { font-size: 16px; } #kf .at-o, #kf .at-t { width: auto; margin: 10px 0 0; } #kf ol { margin: 0; padding: 0; list-style: none; } #kf li { padding: 13px 0; border-top: 1px solid var(--r-line); font-size: 15.5px; line-height: 1.55; overflow-wrap: anywhere; } #kf li > b { display: block; font-size: 14px; font-weight: 600; color: var(--r-muted); } #kf li p { margin: 2px 0 0; }
+  .kf-g { height: 22px; } .kf-i { display: block; width: 100%; min-height: 52px; margin-top: 26px; padding: 0; border: 0; border-top: 1px solid var(--r-line); background: none; color: var(--r-accent-ink); font: inherit; font-size: 15.5px; font-weight: 600; text-align: left; cursor: pointer; } .kf-t { position: sticky; bottom: 0; width: max-content; max-width: 100%; margin: 14px auto 0; padding: 10px 16px; border-radius: 12px; background: var(--r-ink); color: #fff; font-size: 14px; word-break: keep-all; } .kf-t:empty { display: none; } #kf button:focus-visible { outline: 3px solid var(--r-ink); outline-offset: 2px; } #kf :is(.at-s, .kl-w, .wr-f) button:active, .kl-a:active { transform: scale(.96); }
 </style>
 </head>
 <body class="r-body">
@@ -175,6 +183,7 @@
   </main>
 </div>
 
+<dialog id="kf" aria-label="학생"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/doodle.js?v=3"></script>
@@ -436,7 +445,8 @@ function put(week, name, rec) { (ATTENDANCE[week] = ATTENDANCE[week] || {})[name
 function setStatus(name, status) {
   const now = shownRec(name);
   if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
-  const next = now.status === status ? '' : status; const old = OPEN; OPEN = next ? name : ''; EDIT = ''; if (old && old !== name) paintStudent(old);
+  if (now.status === status && !FULL && OPEN !== name && (can() || status === 'absent')) return openKid(name); // 접힌 학생은 펼치기만 한다
+  const next = now.status === status ? '' : status; const old = OPEN; OPEN = next && !FULL ? name : ''; EDIT = ''; if (old && old !== name) paintStudent(old);
   save(name, next, now.note);
   if (can() && kidOf(name).look && !kinds(next).includes(kidOf(name).look)) keepKid(name, { look: '' }); // 출석과 맞지 않는 상태는 지운다
 }
@@ -512,25 +522,50 @@ const kinds = st => st === 'absent' ? ['sick', 'busy', 'silent'] : st ? ['well',
 const kidOf = name => KID[CURRENT_WEEK + '|' + name] = KID[CURRENT_WEEK + '|' + name] || { look: '', body: '', fam: true };
 const teamName = c => { const [g, n] = c.replace('반', '').split('-').map(Number); return g + '학년 ' + (g === 1 ? '' : g === 2 ? (n <= 5 ? '1~5반 ' : '6~10반 ') : n <= 3 ? '1~3반 ' : '4~8반 '); };
 const seeText = fam => fam ? '전도사님, 부장님과 ' + teamName(SELECTED_CELL) + '담임 선생님이 함께 봐요. 반이 바뀌면 새 담임 선생님도 봐요' : '전도사님과 부장님만 보실 수 있어요';
-function rowHtml(name) {
-  const rec = shownRec(name), E = escapeHtml, ok = can(), key = CURRENT_WEEK + '|' + name, cum = cumulativeRate(name), st = rec.status, came = st === 'full' || st === 'partial', k = kidOf(name), open = OPEN === name && (!st || ok || !came), text = ok ? k.body : rec.note;
-  const look = ok && kinds(st).includes(k.look) ? `<small class="lk">${LOOK[k.look]}</small>` : '';
-  const sub = look || (MS.JANGGYEOL.includes(name) ? '<small class="q">장결</small>' : MS.ABROAD.includes(name) ? '<small class="q">유학</small>' : !st ? '<small>아직 안 적음</small>' : cum ? `<small>출석률 ${cum.rate}%</small>` : '');
-  const btn = (v, on, t) => `<button type="button" data-st="${v}" aria-pressed="${on}">${t}</button>`, who = `<b>${E(name)}</b>${sub}`;
-  const looks = !open || !ok || !st ? '' : `<div class="kl-w" role="group" aria-label="${E(name)} ${came ? '상태' : '못 온 이유'}">${kinds(st).map(v => `<button type="button" data-look="${v}" aria-pressed="${k.look === v}">${LOOK[v]}</button>`).join('')}</div>`;
-  const write = EDIT === name && !ok ? `<div class="wr"><div class="wr-h"><i>${PEN}</i><b>${E(name)} 못 온 이유</b><button type="button" class="wr-x" data-x>닫기</button></div><textarea maxlength="200" aria-label="${E(name)} 못 온 이유" placeholder="예: 가족 여행">${E(DRAFT[key] ?? rec.note)}</textarea><div class="wr-f"><span></span><button type="button" class="wr-s" data-ok>저장</button></div></div>` : EDIT === name ? `<div class="wr"><div class="wr-h"><i>${PEN}</i><b>${E(name)} 이야기</b><button type="button" class="wr-x" data-x>닫기</button></div><textarea maxlength="1000" aria-label="${E(name)} 이야기" placeholder="${came ? '오늘 나눈 이야기나 기도제목이 있으시면' : '들은 소식이나 기도제목이 있으시면'}&#10;편하게 들려주세요">${E(DRAFT[key] ?? k.body)}</textarea><p role="status">${seeText(FAM)}</p><div class="wr-f"><span role="group" aria-label="누가 볼까요"><button type="button" data-fam="1" aria-pressed="${FAM}">담임까지</button><button type="button" data-fam="0" aria-pressed="${!FAM}">전도사님·부장님만</button></span><button type="button" class="wr-s" data-ok>저장</button></div></div>`
-    : ''; const line = text ? `<button type="button" class="at-t" data-memo>${PEN}<span>${E(text)}</span></button>` : ''; const old = 0 ? `<button type="button" class="kl-b" data-memo><i>${PEN}</i><span>${ok ? '이야기 적기' : '이유 적기'}<small>${!ok ? '못 온 이유를 알고 있으면 적어 주세요.' : came ? '나눈 이야기나 기도제목이 있으면 적어 주세요.' : '들은 소식이나 기도제목이 있으면 적어 주세요.'}<br>없으면 안 적으셔도 돼요.</small></span></button>` : '';
-  return `<div class="at-r${open ? ' open' : ''}" data-name="${E(name)}"><div class="at-l">${Photos.avatarImg(name, (STUDENT_INFO[name] || {}).s, 48)}<button type="button" class="at-n f" data-fold aria-expanded="${!!open}">${who}</button><div class="at-s${st ? '' : ' new'}" role="group" aria-label="${E(name)} 출석">${btn('full', came, '만났어요')}${btn('absent', st === 'absent', '못 만났어요')}</div></div>${ok && rec.note ? `<p class="at-t"><span>${E(rec.note)}</span></p>` : ''}${ok ? (OTH[key] || []).map(n => `<p class="at-o"><b>${E(call(n.by))}</b> ${E([LOOK[n.look], n.body].filter(Boolean).join('. '))}</p>`).join('') : ''}${line}${open ? panel(name, looks, write, came, text, ok, rec.note, st) : ''}</div>`;
+// 상태 그림: 그 학생의 캐릭터가 표정만 바뀐다. 못 온 이유는 아픈 얼굴, 달력, 전화
+const moodPic = (name, v) => { const D = Doodle, INK = D.INK, dot = { well: '#DDF1EA', tired: '#FDEBC4', worry: '#FBDDE5', sick: '#DCEAF6', busy: '#FDEBC4', silent: '#E6E0F4' }[v], drop = '<path d="M31-16C37-7 38-2 33 0C28 1 26-5 31-16Z" fill="#8CC4E6" stroke="#1B1B1D" stroke-width="1.8"/>';
+  const face = v === 'busy' ? D.both('M-22-17L23-18L22 22L-23 21Z', '#fff', 3, 3).replace(/stroke-dasharray="[^"]+"/g, '') + D.both('M-22-17L23-18L22-6L-22-5Z', '#EE8A68', 1, 1).replace(/stroke-dasharray="[^"]+"/g, '') + D.line('M-11-24L-11-13M12-25L12-14', 3) + D.line('M-9 8L-2 14L11 1', 3)
+    : v === 'silent' ? '<g transform="rotate(8)">' + D.both('M-13-26L14-27L15 25L-14 26Z', '#fff', 3, 3).replace(/stroke-dasharray="[^"]+"/g, '') + D.line('M-4 20L5 20', 2.4) + '</g>' + '<g transform="rotate(8)" fill="#1B1B1D"><circle cx="-6" cy="-2" r="2.3"/><circle cx="1" cy="-2" r="2.3"/><circle cx="8" cy="-2" r="2.3"/></g>'
+    : D.head(Object.assign({}, D.look(name, (STUDENT_INFO[name] || {}).s), { face: v === 'well' ? 'laugh' : 'calm' }));
+  const sad = v === 'worry' || v === 'sick' ? face.replace('M-5 11C-2 13 3 13 6 11', 'M-6 14C-2 9 3 9 7 14') : face;
+  const more = v === 'tired' ? drop : v === 'worry' ? D.line('M-15-4C-12-7-9-8-6-9M6-9C9-8 12-7 15-4', 2.2) : v === 'sick' ? '<path d="M-17-27C-20-37-8-42 1-41C12-42 22-37 18-27C10-21-9-21-17-27Z" fill="#8CC4E6" stroke="#1B1B1D" stroke-width="2"/><path d="M-4-41L-6-47L7-47L5-41" fill="#fff" stroke="#1B1B1D" stroke-width="2" stroke-linejoin="round"/><ellipse cx="-16" cy="9" rx="5" ry="3.4" fill="#E9707A" opacity=".55"/><ellipse cx="16" cy="9" rx="5" ry="3.4" fill="#E9707A" opacity=".55"/>' : '';
+  return `<svg viewBox="-54 -54 108 108" aria-hidden="true"><circle r="54" fill="${dot}"/><g transform="translate(0 ${v === 'sick' ? 6 : v === 'busy' || v === 'silent' ? 0 : 4}) scale(1.08)">${sad}${more}</g></svg>`; };
+// 한 학생에게 적는 것들. 줄 밑에 펼칠 때와 전체 화면에서 함께 쓴다
+function kidParts(name) {
+  const rec = shownRec(name), E = escapeHtml, ok = can(), st = rec.status, came = st === 'full' || st === 'partial', k = kidOf(name), key = CURRENT_WEEK + '|' + name, text = ok ? k.body : rec.note;
+  const mark = `<div class="at-s${st ? '' : ' new'}" role="group" aria-label="${E(name)} 출석">${[['full', came, '만났어요'], ['absent', st === 'absent', '못 만났어요']].map(([v, on, t]) => `<button type="button" data-st="${v}" aria-pressed="${on}">${t}</button>`).join('')}</div>`;
+  const looks = !st || (!ok && came) ? '' : `<div class="kl-w kl-m" role="group" aria-label="${E(name)} ${came ? '상태' : '못 온 이유'}">${kinds(st).map(v => ok ? `<button type="button" data-look="${v}" aria-pressed="${k.look === v}">${moodPic(name, v)}<span>${LOOK[v]}</span></button>` : `<button type="button" data-note="${LOOK[v]}" aria-pressed="${rec.note === LOOK[v]}">${moodPic(name, v)}<span>${LOOK[v]}</span></button>`).join('')}</div>`;
+  const ask = came ? '어때 보였나요?' : '왜 못 왔는지 아시면 눌러 주세요', hint = !ok ? '다른 이유가 있으면 적어 주세요.' : (st === 'absent' ? '들은 소식이나 기도제목이 있으시면' : '오늘 나눈 이야기나 기도제목이 있으시면') + '<br>편하게 들려주세요. 안 적으셔도 돼요.', end = '<div><button type="button" class="wr-c" data-x>취소</button><button type="button" class="wr-s" data-ok>저장</button></div>';
+  const story = !ok && st !== 'absent' ? '' : EDIT !== name ? (text ? `<button type="button" class="kl-a on" data-memo>${PEN}<span>${E(text)}</span></button>` : `<button type="button" class="kl-a" data-memo><i>${PEN}</i><span><b>${ok ? '이야기 적기' : '이유 적기'}</b>${hint}</span></button>`)
+    : `<div class="wr"><textarea maxlength="${ok ? 1000 : 200}" aria-label="${E(name)} ${ok ? '이야기' : '못 온 이유'}" placeholder="${ok ? '학교, 가정, 건강, 기도제목 등&#10;요즘 상황을 적어 주세요' : '예: 가족 여행'}">${E(DRAFT[key] ?? text)}</textarea>${ok ? `<h4>어디까지 함께 볼까요?</h4><div class="wr-g" role="group" aria-label="어디까지 함께 볼까요"><button type="button" data-fam="1" aria-pressed="${FAM}">우리 팀 선생님까지</button><button type="button" data-fam="0" aria-pressed="${!FAM}">전도사님·부장님만</button></div><p role="status">${seeText(FAM)}</p>` : ''}<div class="wr-f">${end}</div></div>`;
+  const said = (ok && rec.note ? `<p class="at-t"><span>${E(rec.note)}</span></p>` : '') + (ok ? (OTH[key] || []).map(n => `<p class="at-o"><b>${E(call(n.by))}</b> ${E([LOOK[n.look], n.body].filter(Boolean).join('. '))}</p>`).join('') : '');
+  return { st, came, ok, k, text, mark, looks, ask, story, said };
 }
-// 누른 학생 한 명만 보는 판. 적을 때는 자판에 가리지 않게 화면 맨 위로 옮긴다
-let PANEL = '';
+let SHOWN = '', FULL = '';
+function rowHtml(name) {
+  const E = escapeHtml, p = kidParts(name), cum = cumulativeRate(name), open = OPEN === name && !!p.st && (p.ok || !p.came), fresh = open && SHOWN !== name; if (open) SHOWN = name; else if (SHOWN === name) SHOWN = '';
+  const look = p.ok && kinds(p.st).includes(p.k.look) ? `<small class="lk">${LOOK[p.k.look]}</small>` : '';
+  const sub = open ? '' : look || (MS.JANGGYEOL.includes(name) ? '<small class="q">장결</small>' : MS.ABROAD.includes(name) ? '<small class="q">유학</small>' : !p.st ? '<small>아직 안 적음</small>' : cum ? `<small>출석률 ${cum.rate}%</small>` : '');
+  return `<div class="at-r${open ? ' open' : ''}" data-name="${E(name)}"><div class="at-l">${Photos.avatarImg(name, (STUDENT_INFO[name] || {}).s, 48)}<button type="button" class="at-n f" data-full aria-haspopup="dialog"><b>${E(name)}</b>${sub}</button>${p.mark}</div>${p.said}${open ? `<div class="kl${fresh ? ' nw' : ''}"><p class="kl-q">${p.ask}</p>${p.looks}${p.story}</div>` : p.text ? `<button type="button" class="at-t" data-memo>${PEN}<span>${E(p.text)}</span></button>` : ''}</div>`;
+}
 const listed = () => [...document.querySelectorAll('.at-r')].map(x => x.dataset.name);
 const nextKid = name => { const l = listed(), i = l.indexOf(name); return l.slice(i + 1).concat(l.slice(0, Math.max(i, 0))).find(n => !shownRec(n).status) || ''; };
-function panel(name, looks, write, came, text, ok, note, st) {
-  const E = escapeHtml, still = PANEL === name ? ' still' : ''; PANEL = name; if (write) return `<div class="pn ed still" role="dialog" aria-label="${E(name)}">${write}</div>`;
-  const nx = nextKid(name), pick = !st ? `<div class="pn-m" role="group" aria-label="${E(name)} 출석"><button type="button" data-st="full">만났어요</button><button type="button" data-st="absent">못 만났어요</button></div>${ok ? `<button type="button" class="pn-l" data-memo>${text ? '이야기 고치기' : '이야기만 먼저 적기'}</button>` : ''}` : looks || (came ? '' : `<div class="kl-w" role="group" aria-label="${E(name)} 못 온 이유">${kinds('absent').map(v => `<button type="button" data-note="${LOOK[v]}" aria-pressed="${note === LOOK[v]}">${LOOK[v]}</button>`).join('')}</div>`);
-  return `<div class="pn${still}" role="dialog" aria-label="${E(name)}"><div class="pn-h">${Photos.avatarImg(name, (STUDENT_INFO[name] || {}).s, 52)}<div><b>${E(name)}</b>${st ? `<i class="${came ? '' : 'no'}">${came ? '만났어요' : '못 만났어요'}</i>` : ''}</div><button type="button" class="pn-x" data-shut>닫기</button></div><h3 class="pn-q">${!st ? `${+CURRENT_WEEK.slice(5, 7)}월 ${+CURRENT_WEEK.slice(8)}일 주일에 만났나요?` : came ? '어때 보였나요?' : '왜 못 왔는지 아시면 눌러 주세요'}</h3>${pick}${!st ? '' : `<div class="pn-f"><button type="button" data-memo>${ok ? (text ? '이야기 고치기' : '이야기 적기') : '직접 적기'}</button>${nx ? `<button type="button" data-next="${E(nx)}">다음 ${E(nx)}</button>` : '<button type="button" data-shut>다 적었어요</button>'}</div>`}</div>`;
+/* 얼굴이나 이름을 누르면 학생 한 명을 전체 화면으로. 지난 이야기는 있을 때만 나온다 */
+const kf = document.getElementById('kf'), dayOf = w => `${+w.slice(5, 7)}월 ${+w.slice(8)}일`;
+function pastHtml(name) {
+  const E = escapeHtml, weeks = [...new Set([...Object.keys(ATTENDANCE), ...Object.keys(KID).concat(Object.keys(OTH)).filter(k => k.endsWith('|' + name)).map(k => k.split('|')[0])])].filter(w => w < CURRENT_WEEK && w >= MS.TERM_START).sort().reverse();
+  return weeks.map(w => { const r = (ATTENDANCE[w] || {})[name] || {}, key = w + '|' + name, k = can() && KID[key], o = can() && OTH[key] || [], met = { full: '만났어요', partial: '만났어요', absent: '못 만났어요' }[r.status] || '', head = [met, k && LOOK[k.look]].filter(Boolean).join(', '); return !head && !o.length && !(k && k.body) ? '' : `<li><b>${dayOf(w)}</b>${E(head)}${[r.note, k && k.body].filter(Boolean).map(x => `<p>${E(x)}</p>`).join('')}${o.map(n => `<p>${E(call(n.by))}: ${E([LOOK[n.look], n.body].filter(Boolean).join('. '))}</p>`).join('')}</li>`; }).join('');
 }
+function paintFull() {
+  if (!FULL) return; const E = escapeHtml, name = FULL, p = kidParts(name), i = STUDENT_INFO[name] || {}, top = kf.scrollTop, past = pastHtml(name), said = (kf.querySelector('.kf-t') || {}).textContent || '', a = kf.contains(document.activeElement) && document.activeElement, key = a && ['data-st', 'data-look', 'data-note'].find(k => a.hasAttribute(k)), val = key && a.getAttribute(key);
+  kf.innerHTML = `<div data-name="${E(name)}"><div class="kf-h">${Photos.avatarImg(name, i.s, 68)}<div><b>${E(name)}</b><small>${[i.g ? '중' + i.g : '', STUDENT_TO_CELL[name]].filter(Boolean).join(' · ')}</small></div><button type="button" class="kf-x" data-shut>닫기</button></div><h3>${dayOf(CURRENT_WEEK)} 주일${p.st ? '' : '에 만났나요?'}</h3>${p.mark}${p.looks ? `<h3>${p.ask}</h3>${p.looks}` : ''}${p.story ? (p.text || EDIT === name ? `<h3>${p.ok ? '이야기' : '이유'}</h3>` : '<div class="kf-g"></div>') + p.story : ''}${p.said}${past ? `<h3>지난 이야기</h3><ol>${past}</ol>` : ''}<button type="button" class="kf-i" data-info>학생 정보 보기 ›</button><p class="kf-t" role="status">${E(said)}</p></div>`;
+  kf.setAttribute('aria-label', name); kf.scrollTop = top; const b = key && kf.querySelector(`[${key}="${val}"]`); if (b) b.focus({ preventScroll: true });
+}
+function openFull(name) { if (OPEN) openKid(''); EDIT = ''; FULL = name; paintFull(); kf.showModal(); kf.scrollTop = 0; history.pushState({ kf: 1 }, ''); }
+const shutFull = () => { if (history.state && history.state.kf) history.back(); else kf.close(); };
+addEventListener('popstate', () => { if (kf.open) kf.close(); });
+kf.addEventListener('cancel', e => { e.preventDefault(); shutFull(); });
+kf.addEventListener('close', () => { const n = FULL; FULL = EDIT = ''; kf.innerHTML = ''; paintStudent(n); const r = [...document.querySelectorAll('.at-r')].find(x => x.dataset.name === n); if (r) r.querySelector('[data-full]').focus({ preventScroll: true }); });
 const call = n => { const t = MS.TEACHERS.find(x => x.name === n) || {}; return n + (t.position === '전도사님' ? ' 전도사님' : t.position === '부장' ? ' 부장님' : ' 선생님'); };
 const meFace = (() => { const BG = ['#DDF1EA', '#FDEBC4', '#FBDDE5', '#E6E0F4', '#DCEAF6', '#E9F3CF'], CAP = ['#4E8FC7', '#D9564C', '#6FA98B', '#8E7CC3', '#F0865E', '#F4B942'], TOPC = ['#7FB6D9', '#F4B942', '#7DBE8C', '#F0865E', '#8E7CC3', '#E9707A'];
 function face(name, look) {
@@ -601,9 +636,11 @@ function renderStudents() {
   document.getElementById('att-sub').textContent = `${SELECTED_CELL} ${students.length}명 · 누르면 바로 저장돼요`;
   document.getElementById('student-list').innerHTML = sorted.map(rowHtml).join('');
   renderSummary();
+  paintFull();
 }
 // 한 학생 줄만 새로 그린다. 누르던 단추는 그대로 잡고 있는다
 function paintStudent(name) {
+  if (FULL === name) paintFull();
   const el = [...document.querySelectorAll('.at-r')].find(x => x.dataset.name === name);
   if (!el) return;
   const a = el.contains(document.activeElement) && document.activeElement.dataset.st, t = document.createElement('template');
@@ -611,35 +648,37 @@ function paintStudent(name) {
   if (a) n.querySelector(`[data-st="${a}"]`).focus({ preventScroll: true });
   renderSummary(); renderCellTabs();
 }
-/* 누른 학생을 화면 위쪽으로 올려 아래 내용이 바로 보이게 한다. 이미 위쪽에 있으면 움직이지 않는다 */
+/* 펼친 자리가 아래 메뉴에 가릴 때만 올린다. 적을 때는 자판에 가리지 않게 맨 위로 */
 let RISING = false;
-function rise(name, box) {
+function rise(name, write) {
   const row = [...document.querySelectorAll('.at-r')].find(x => x.dataset.name === name); if (!row) return;
-  const H = innerHeight, Y = scrollY, top = x => x.getBoundingClientRect().top, a = top(row), h = row.offsetHeight + 8, low = row.querySelector('.pn') ? H - row.querySelector('.pn').offsetHeight : H * .62; if (a >= 0 && a + h <= low) return;
-  const sum = top(document.getElementById('summary')), to = Math.max(0, Math.round(Y + (box ? top(box) - 12 : a - sum + h <= low - 8 ? sum - 8 : a - 12))), m = document.querySelector('#app-root main'); // 앞쪽 학생이면 '몇 명 남았어요'부터 보인다
-  m.style.minHeight = Math.max(parseFloat(m.style.minHeight) || 0, to + H - (top(m) + Y)) + 'px';
+  const H = innerHeight, Y = scrollY, a = row.getBoundingClientRect().top, bar = document.querySelector('.r-tabs'), low = H - (bar && bar.offsetHeight || 0) - 8, over = a + row.offsetHeight - low; if (!write && a >= 0 && over <= 0) return;
+  const to = Math.max(0, Math.round(Y + (write || a < 0 ? a - 12 : Math.min(over, a - 12)))), m = document.querySelector('#app-root main');
+  m.style.minHeight = Math.max(parseFloat(m.style.minHeight) || 0, to + H - (m.getBoundingClientRect().top + Y)) + 'px';
   if (Math.abs(to - Y) > 40) { RISING = true; setTimeout(() => { RISING = false; }, 450); } scrollTo({ top: to, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 // 올라가는 동안 누른 것은 다른 학생에게 갈 수 있어 받지 않는다
-document.querySelector('#app-root main').addEventListener('click', e => { if (RISING && !e.target.closest('.pn')) { e.preventDefault(); e.stopPropagation(); } }, true);
-document.getElementById('student-list').addEventListener('click', e => {
-  const row = e.target.closest('.at-r'), b = e.target.closest('button'); if (!row) return; const name = row.dataset.name;
-  if (e.target.closest('.at-l img')) { e.stopPropagation(); openKid(name); return rise(name); } // 얼굴을 눌러도 이름과 같다
-  if (!b) return; if (b.dataset.next) { PANEL = ''; openKid(b.dataset.next); return rise(b.dataset.next); }
-  if (b.dataset.st) { const r = setStatus(name, b.dataset.st), el = [...document.querySelectorAll('.at-r')].find(x => x.dataset.name === name); if (el && shownRec(name).status) el.classList.add('hit'); rise(name); return r; }
-  if (b.hasAttribute('data-fold')) { const on = OPEN !== name; openKid(on ? name : ''); if (on) rise(name); return; }
-  if (b.hasAttribute('data-shut')) { PANEL = ''; return openKid(''); }
+document.querySelector('#app-root main').addEventListener('click', e => { if (RISING) { e.preventDefault(); e.stopPropagation(); } }, true);
+// 위에 펼쳐져 있던 학생이 접혀도 누른 학생은 제자리에 있게 한다
+function hold(name, fn) { const f = () => [...document.querySelectorAll('.at-r')].find(x => x.dataset.name === name), y = f().getBoundingClientRect().top, r = fn(), d = f().getBoundingClientRect().top - y; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }); return r; }
+function tapKid(e) {
+  const row = e.target.closest('[data-name]'), b = e.target.closest('button'); if (!row) return; const name = row.dataset.name, full = !!FULL;
+  if (e.target.closest('img')) { e.stopPropagation(); if (!full) openFull(name); return; } // 얼굴을 눌러도 이름과 같다
+  if (!b) return; if (b.hasAttribute('data-full')) return openFull(name); if (b.hasAttribute('data-shut')) return shutFull();
+  if (b.hasAttribute('data-info')) { sessionStorage.setItem('ms:kid', name); location.href = 'students.html'; return; }
+  if (b.dataset.st) { if (full) return setStatus(name, b.dataset.st); hold(name, () => setStatus(name, b.dataset.st)); const el = [...document.querySelectorAll('.at-r')].find(x => x.dataset.name === name); if (el && shownRec(name).status) el.classList.add('hit'); return rise(name); }
   if (b.dataset.note) return void save(name, shownRec(name).status, shownRec(name).note === b.dataset.note ? '' : b.dataset.note);
   if (b.dataset.look) return void keepKid(name, { look: kidOf(name).look === b.dataset.look ? '' : b.dataset.look });
-  if (b.hasAttribute('data-memo')) { if (OPEN !== name) openKid(name); EDIT = name; FAM = kidOf(name).fam; paintStudent(name); const t = document.querySelector('.wr textarea'); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); return; }
+  if (b.hasAttribute('data-memo')) { const go = () => { if (!full && OPEN !== name) openKid(name); EDIT = name; FAM = kidOf(name).fam; paintStudent(name); }; if (full) go(); else hold(name, go); const t = document.querySelector('.wr textarea'); t.focus({ preventScroll: !full }); t.setSelectionRange(t.value.length, t.value.length); if (!full) rise(name, true); return; }
   if (b.dataset.fam) { FAM = b.dataset.fam === '1'; row.querySelectorAll('[data-fam]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.fam === '1') === FAM)); row.querySelector('.wr p').textContent = seeText(FAM); return; }
   if (b.hasAttribute('data-x')) { delete DRAFT[CURRENT_WEEK + '|' + name]; EDIT = ''; return paintStudent(name); }
   if (b.hasAttribute('data-ok')) {
-    const t = row.querySelector('textarea').value.trim(), key = CURRENT_WEEK + '|' + name, rec = shownRec(name); DRAFT[key] = t; EDIT = ''; PANEL = '';
-    (can() ? keepKid(name, { body: t, fam: FAM }) : save(name, rec.status, t)).then(ok => { if (ok) delete DRAFT[key]; else if (!EDIT && can()) { EDIT = OPEN = name; paintStudent(name); } }); // 못 보냈으면 쓴 글을 그대로 둔다
+    const t = row.querySelector('textarea').value.trim(), key = CURRENT_WEEK + '|' + name, rec = shownRec(name); DRAFT[key] = t; EDIT = '';
+    (can() ? keepKid(name, { body: t, fam: FAM }) : save(name, rec.status, t)).then(ok => { if (ok) delete DRAFT[key]; else if (!EDIT && can() && (!FULL || FULL === name)) { EDIT = name; if (!FULL) OPEN = name; paintStudent(name); } }); // 못 보냈으면 쓴 글을 그대로 둔다
   }
-});
-document.getElementById('student-list').addEventListener('input', e => { const row = e.target.closest('.at-r'); if (row) DRAFT[CURRENT_WEEK + '|' + row.dataset.name] = e.target.value; });
+}
+const typed = e => { const row = e.target.closest('[data-name]'); if (row) DRAFT[CURRENT_WEEK + '|' + row.dataset.name] = e.target.value; };
+[document.getElementById('student-list'), kf].forEach(x => { x.addEventListener('click', tapKid); x.addEventListener('input', typed); });
 const cellDone = c => { const a = cellRoster(c); return !!a.length && a.every(n => shownRec(n).status); };
 
 const isAll = () => !MY.cell, canPick = () => ALL_ACCESS.has(MY.name);
@@ -671,14 +710,14 @@ function renderSummary() {
   const students = cellRoster(SELECTED_CELL), n = { full: 0, partial: 0, absent: 0, '': 0 };
   students.forEach(s => { n[shownRec(s).status]++; });
   const left = n[''], met = n.full + n.partial;
-  document.getElementById('summary').innerHTML = `<b>${escapeHtml(SELECTED_CELL)} ${!left ? '모두 적었어요' : left === students.length ? left + '명' : `${students.length}명 중 ${students.length - left}명 적었어요`}</b><span>만났어요 ${met} · 못 만났어요 ${n.absent}</span><p class="gl">${!left ? '고치려면 학생을 눌러 주세요' : left === students.length ? '학생마다 만났는지 눌러 주세요' : `이어서 ${escapeHtml(nextKid(''))} 학생을 눌러 주세요`}</p>`;
+  document.getElementById('summary').innerHTML = `<b>${escapeHtml(SELECTED_CELL)} ${!left ? '모두 적었어요' : left === students.length ? left + '명' : `${students.length}명 중 ${students.length - left}명 적었어요`}</b><span>만났어요 ${met} · 못 만났어요 ${n.absent}</span><p class="gl">${!left ? '고치려면 만났어요나 못 만났어요를 다시 눌러 주세요' : left === students.length ? '학생마다 만났는지 눌러 주세요' : `이어서 ${escapeHtml(nextKid(''))} 학생을 눌러 주세요`}</p>`;
 }
 
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
+  t.textContent = msg; const q = document.querySelector('.kf-t'); if (q) q.textContent = msg; // 전체 화면 위에서도 보이게
   t.classList.add('show');
-  clearTimeout(showToast.t); showToast.t = setTimeout(() => t.classList.remove('show'), 1800);
+  clearTimeout(showToast.t); showToast.t = setTimeout(() => { t.classList.remove('show'); const q = document.querySelector('.kf-t'); if (q) q.textContent = ''; }, 1800);
 }
 
 function escapeHtml(s) {
@@ -755,7 +794,7 @@ fillSelect();
 checkAutoLogin();
 </script>
 <script>/* 누르면 짧게 떨린다(안드로이드) */
-document.addEventListener('click', e => { if (navigator.vibrate && e.target.closest && e.target.closest('.fs button, .md button, .kl-w button, .pn-f button, .all-g button, .tc, .st, .k, .hb')) try { navigator.vibrate(12); } catch (x) {} }, true);
+document.addEventListener('click', e => { if (navigator.vibrate && e.target.closest && e.target.closest('.fs button, .md button, .kl-w button, .all-g button, .tc, .st, .k, .hb')) try { navigator.vibrate(12); } catch (x) {} }, true);
 </script>
 </body>
 </html>
