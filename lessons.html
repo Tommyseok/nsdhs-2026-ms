@@ -88,6 +88,11 @@
   }
 </style>
 <link rel="stylesheet" href="assets/ms-pages.css?v=2">
+<style>
+  .r-kk { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 0; border-radius: 14px; background: #FEE500; color: rgba(0,0,0,.85); font-size: 16px; font-weight: 700; text-decoration: none; transition: transform .1s ease-out; } .r-kk:active { transform: scale(.96); }
+  .r-pin { margin-top: 10px; } .r-pin summary { display: flex; align-items: center; justify-content: center; min-height: 44px; list-style: none; cursor: pointer; font-size: 13.5px; color: var(--r-muted); text-decoration: underline; text-underline-offset: 3px; } .r-pin summary::-webkit-details-marker { display: none; } .r-pin[open] summary { margin-bottom: 8px; }
+  @media (prefers-reduced-motion: reduce) { .r-kk { transition: none; } .r-kk:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 
@@ -98,9 +103,11 @@
       <span class="ms-logo"><small>내수동 교회 중등부</small><strong lang="en">Little Jesus</strong></span>
       <h1>공과공부</h1>
       <p class="r-gate-sub">이번 주 공과와 전체 일정을 봅니다.</p>
+      <a class="r-kk" id="r-kk" href="login.html?next=lessons.html">카카오로 로그인</a>
+      <details class="r-pin"><summary>아직 연결하지 않았다면 접근 코드로 들어가기</summary>
       <div class="r-field">
         <label for="pin-input">접근 코드</label>
-        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="관리자가 카톡으로 안내한 코드">
+        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="안내받은 코드">
       </div>
       <div class="r-field">
         <label for="teacher-select">이름</label>
@@ -108,6 +115,7 @@
       </div>
       <button class="r-btn r-btn-accent r-btn-block" onclick="mockLogin()">들어가기</button>
       <div id="gate-err" class="r-err" style="margin-top:10px;text-align:center"></div>
+      </details>
       <div class="r-gate-note">
         모든 선생님이 볼 수 있어요. 내용 입력·수정과 파일 첨부는 운영진만 할 수 있어요.
       </div>
@@ -138,7 +146,7 @@
 </div>
 
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=11"></script>
+<script src="assets/ms-nav.js?v=12"></script>
 
 <script>
 /* ============================================================
@@ -186,13 +194,13 @@ function fillSelect() {
   const sel = document.getElementById('teacher-select');
   sel.innerHTML = '<option value="">이름을 고르세요</option>';
   const groups = [
-    {label:'관리자 (운영진)', filter: t => t.admin},
+    {label:'운영진', filter: t => t.admin},
     {label:'교사', filter: t => !t.admin},
   ];
   groups.forEach(g => {
     const og = document.createElement('optgroup');
     og.label = g.label;
-    TEACHERS.filter(g.filter).forEach(t => {
+    TEACHERS.filter(t => t.name !== 'Tommy' && g.filter(t)).forEach(t => {
       const opt = document.createElement('option');
       opt.value = t.name;
       const cellLabel = t.cell ? ' (' + t.cell + ')' : '';

@@ -136,6 +136,11 @@
 <script>/* 이미 들어온 분께는 입장 화면을 잠깐도 보이지 않게 한다. 화면 준비가 끝나면 페이지가 스스로 정한다 */
 (function(d){try{if(localStorage.getItem('access_pin')&&localStorage.getItem('mock_teacher')){d.classList.add('r-in');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('r-in')})}}catch(e){}})(document.documentElement)</script>
 <style>html.r-in #gate-root { display: none !important; }</style>
+<style>
+  .r-kk { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 0; border-radius: 14px; background: #FEE500; color: rgba(0,0,0,.85); font-size: 16px; font-weight: 700; text-decoration: none; transition: transform .1s ease-out; } .r-kk:active { transform: scale(.96); }
+  .r-pin { margin-top: 10px; } .r-pin summary { display: flex; align-items: center; justify-content: center; min-height: 44px; list-style: none; cursor: pointer; font-size: 13.5px; color: var(--r-muted); text-decoration: underline; text-underline-offset: 3px; } .r-pin summary::-webkit-details-marker { display: none; } .r-pin[open] summary { margin-bottom: 8px; }
+  @media (prefers-reduced-motion: reduce) { .r-kk { transition: none; } .r-kk:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 
@@ -146,9 +151,11 @@
       <span class="ms-logo"><small>내수동 교회 중등부</small><strong lang="en">Little Jesus</strong></span>
       <h1>아웃팅 기록</h1>
       <p class="r-gate-sub">매달 반 모임 사진과 이야기를 남겨요.</p>
+      <a class="r-kk" id="r-kk" href="login.html?next=outings.html">카카오로 로그인</a>
+      <details class="r-pin"><summary>아직 연결하지 않았다면 접근 코드로 들어가기</summary>
       <div class="r-field">
         <label for="pin-input">접근 코드</label>
-        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="관리자가 카톡으로 안내한 코드">
+        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="안내받은 코드">
       </div>
       <div class="r-field">
         <label for="teacher-select">이름</label>
@@ -156,9 +163,9 @@
       </div>
       <button class="r-btn r-btn-accent r-btn-block" onclick="mockLogin()">들어가기</button>
       <div class="r-err" id="gate-err" style="margin-top:10px;text-align:center"></div>
+      </details>
       <div class="r-gate-note">
-        접근 코드는 관리자가 카톡으로 알려줘요 (학기마다 바뀜).<br>
-        선생님은 본인 반(그룹 보조는 그룹 안의 반), 관리자는 모든 반 아웃팅을 올릴 수 있어요.<br>
+        선생님은 본인 반(그룹 보조는 그룹 안의 반), 운영진은 모든 반 아웃팅을 올릴 수 있어요.<br>
         올린 기록은 모든 선생님이 함께 봐요.
       </div>
     </div>
@@ -213,7 +220,7 @@
       <div id="gallery"></div>
       <p class="o-note">
         사진은 중등부 전용 저장소(Supabase Storage)에 보관돼요. 모임 기록 용도로만 써 주세요.<br>
-        삭제는 올린 본인이나 관리자만 할 수 있어요. 문제가 있으면 총무(박두태)에게 알려 주세요.
+        삭제는 올린 본인이나 운영진만 할 수 있어요. 문제가 있으면 총무(박두태)에게 알려 주세요.
       </p>
     </section>
   </main>
@@ -232,7 +239,7 @@
 </div>
 
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=11"></script>
+<script src="assets/ms-nav.js?v=12"></script>
 <script>
 /* ============================================================
  * 0. Supabase 헬퍼 (SDK 없이 REST) — 아웃팅 전용
@@ -337,14 +344,14 @@ function fillSelect() {
   const sel = document.getElementById('teacher-select');
   sel.innerHTML = '<option value="">— 본인 이름 선택 —</option>';
   const groups = [
-    {label:'관리자 (운영진)', filter: t => t.admin},
+    {label:'운영진', filter: t => t.admin},
     {label:'반 담임', filter: t => !t.admin && t.cell},
     {label:'그룹 보조·기타', filter: t => !t.admin && !t.cell},
   ];
   groups.forEach(g => {
     const og = document.createElement('optgroup');
     og.label = g.label;
-    TEACHERS.filter(g.filter).forEach(t => {
+    TEACHERS.filter(t => t.name !== 'Tommy' && g.filter(t)).forEach(t => {
       const opt = document.createElement('option');
       opt.value = t.name;
       const cellLabel = t.cell ? ' (' + t.cell + ')' : '';

@@ -134,6 +134,11 @@
 <script>/* 이미 들어온 분께는 입장 화면을 잠깐도 보이지 않게 한다. 화면 준비가 끝나면 페이지가 스스로 정한다 */
 (function(d){try{if(localStorage.getItem('access_pin')&&localStorage.getItem('mock_teacher')){d.classList.add('r-in');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('r-in')})}}catch(e){}})(document.documentElement)</script>
 <style>html.r-in #gate-root { display: none !important; }</style>
+<style>
+  .r-kk { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 0; border-radius: 14px; background: #FEE500; color: rgba(0,0,0,.85); font-size: 16px; font-weight: 700; text-decoration: none; transition: transform .1s ease-out; } .r-kk:active { transform: scale(.96); }
+  .r-pin { margin-top: 10px; } .r-pin summary { display: flex; align-items: center; justify-content: center; min-height: 44px; list-style: none; cursor: pointer; font-size: 13.5px; color: var(--r-muted); text-decoration: underline; text-underline-offset: 3px; } .r-pin summary::-webkit-details-marker { display: none; } .r-pin[open] summary { margin-bottom: 8px; }
+  @media (prefers-reduced-motion: reduce) { .r-kk { transition: none; } .r-kk:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 
@@ -144,9 +149,11 @@
       <span class="ms-logo"><small>내수동 교회 중등부</small><strong lang="en">Little Jesus</strong></span>
       <h1>운영진 포털</h1>
       <p class="r-gate-sub">회의록, 공지, 투표를 한곳에서 봅니다.</p>
+      <a class="r-kk" id="r-kk" href="login.html?next=council.html">카카오로 로그인</a>
+      <details class="r-pin"><summary>아직 연결하지 않았다면 접근 코드로 들어가기</summary>
       <div class="r-field">
         <label for="pin-input">접근 코드</label>
-        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="관리자가 카톡으로 안내한 코드">
+        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="안내받은 코드">
       </div>
       <div class="r-field">
         <label for="teacher-select">이름</label>
@@ -154,6 +161,7 @@
       </div>
       <button class="r-btn r-btn-accent r-btn-block" onclick="mockLogin()">들어가기</button>
       <div id="gate-err" class="r-err" style="margin-top:10px;text-align:center"></div>
+      </details>
       <div class="r-gate-note">
         회의록·공지 작성과 안건 개설은 운영진만 할 수 있어요. 열람과 투표는 모든 선생님이 할 수 있어요.<br>
         회의록은 작성할 때 정한 공개범위(운영진 전용 / 전체 공개)에 따라 보입니다.
@@ -291,7 +299,7 @@
 </div>
 
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=11"></script>
+<script src="assets/ms-nav.js?v=12"></script>
 
 <script>
 /* ============================================================
@@ -358,7 +366,7 @@ function fillSelect() {
   groups.forEach(g => {
     const og = document.createElement('optgroup');
     og.label = g.label;
-    TEACHERS.filter(g.filter).forEach(t => {
+    TEACHERS.filter(t => t.name !== 'Tommy' && g.filter(t)).forEach(t => {
       const opt = document.createElement('option');
       opt.value = t.name;
       const cellLabel = t.cell ? ' (' + t.cell + ')' : '';

@@ -146,6 +146,11 @@
   }
 </style>
 <link rel="stylesheet" href="assets/ms-pages.css?v=2">
+<style>
+  .r-kk { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 0; border-radius: 14px; background: #FEE500; color: rgba(0,0,0,.85); font-size: 16px; font-weight: 700; text-decoration: none; transition: transform .1s ease-out; } .r-kk:active { transform: scale(.96); }
+  .r-pin { margin-top: 10px; } .r-pin summary { display: flex; align-items: center; justify-content: center; min-height: 44px; list-style: none; cursor: pointer; font-size: 13.5px; color: var(--r-muted); text-decoration: underline; text-underline-offset: 3px; } .r-pin summary::-webkit-details-marker { display: none; } .r-pin[open] summary { margin-bottom: 8px; }
+  @media (prefers-reduced-motion: reduce) { .r-kk { transition: none; } .r-kk:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 
@@ -155,9 +160,11 @@
       <span class="ms-logo"><small>내수동 교회 중등부</small><strong lang="en">Little Jesus</strong></span>
       <h1>관리자</h1>
       <p class="r-gate-sub">접속, 출석, 사진 현황을 보고 공지·일정·기도와 메뉴를 관리합니다.</p>
+      <a class="r-kk" id="r-kk" href="login.html?next=admin.html">카카오로 로그인</a>
+      <details class="r-pin"><summary>아직 연결하지 않았다면 접근 코드로 들어가기</summary>
       <div class="r-field">
         <label for="pin-input">접근 코드</label>
-        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="관리자가 안내한 코드">
+        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="안내받은 코드">
       </div>
       <div class="r-field">
         <label for="teacher-select">이름</label>
@@ -165,6 +172,7 @@
       </div>
       <button class="r-btn r-btn-accent r-btn-block" onclick="adminLogin()">들어가기</button>
       <div id="gate-err" class="r-err" style="margin-top:10px;text-align:center"></div>
+      </details>
       <div class="r-gate-note">운영진(교역자·부장·총무·그룹장)만 들어올 수 있어요.</div>
     </div>
   </div>
@@ -188,7 +196,7 @@
 </div>
 
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=11"></script>
+<script src="assets/ms-nav.js?v=12"></script>
 <script>
 /* ============ Supabase Hub (접속 로그 + 출석 + 일반 조회) ============ */
 const Hub = (function () {
@@ -263,7 +271,7 @@ const CELL_STUDENTS = MS.CELL_STUDENTS;
 const CELL_ORDER = MS.CELL_ORDER;
 const ALL_CELLS = CELL_ORDER;
 // 상단 메뉴 관리에서 보여줄 중등부 페이지 (Home 제외 — nav 스크립트 PRIMARY/GROUPS와 동일)
-const MS_NAV_KEYS = ['attendance.html','prayer.html','students.html','council.html','menu.html','lessons.html','worship-duty.html','attendance-overview.html','photos.html','outings.html'];
+const MS_NAV_KEYS = ['attendance.html','students.html','council.html','menu.html','lessons.html','worship-duty.html','attendance-overview.html','photos.html','outings.html'];
 
 /* ============ 유틸 ============ */
 function ic(name, size){ return window.RunnersNav ? RunnersNav.icon(name, size) : ''; }
@@ -284,10 +292,10 @@ let MY = null;
 function fillSelect(){
   const sel=document.getElementById('teacher-select');
   sel.innerHTML='<option value="">— 본인 선택 —</option>';
-  const og=document.createElement('optgroup'); og.label='관리자';
-  TEACHERS.filter(t=>t.admin).forEach(t=>{ const o=document.createElement('option'); o.value=t.name; o.textContent=t.name+' · '+t.role; og.appendChild(o); });
+  const og=document.createElement('optgroup'); og.label='운영진';
+  TEACHERS.filter(t=>t.admin&&t.name!=='Tommy').forEach(t=>{ const o=document.createElement('option'); o.value=t.name; o.textContent=t.name+' · '+t.role; og.appendChild(o); });
   sel.appendChild(og);
-  const other=document.createElement('optgroup'); other.label='그 외 (관리자 아님)';
+  const other=document.createElement('optgroup'); other.label='그 외';
   TEACHERS.filter(t=>!t.admin).forEach(t=>{ const o=document.createElement('option'); o.value=t.name; o.textContent=t.name+roleTag(t.name); other.appendChild(o); });
   sel.appendChild(other);
   const saved=localStorage.getItem('mock_teacher'); if(saved) sel.value=saved;
@@ -347,6 +355,7 @@ function rerenderManage(){
 
 /* 1) 접속 현황 — 지난 7일 기준 */
 function sectionAccess(logs){
+  const TEACHERS = MS.TEACHERS.filter(t => t.name !== 'Tommy').map(t => Object.assign({}, t, { admin: MS.ADMINS.includes(t.name) }));
   const cutoff = Date.now() - 7*24*60*60*1000;
   const by={};
   logs.forEach(l=>{

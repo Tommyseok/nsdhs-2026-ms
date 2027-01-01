@@ -113,6 +113,11 @@
 <script>/* 이미 들어온 분께는 입장 화면을 잠깐도 보이지 않게 한다. 화면 준비가 끝나면 페이지가 스스로 정한다 */
 (function(d){try{if(localStorage.getItem('access_pin')&&localStorage.getItem('mock_teacher')){d.classList.add('r-in');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('r-in')})}}catch(e){}})(document.documentElement)</script>
 <style>html.r-in #gate-root { display: none !important; }</style>
+<style>
+  .r-kk { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 0; border-radius: 14px; background: #FEE500; color: rgba(0,0,0,.85); font-size: 16px; font-weight: 700; text-decoration: none; transition: transform .1s ease-out; } .r-kk:active { transform: scale(.96); }
+  .r-pin { margin-top: 10px; } .r-pin summary { display: flex; align-items: center; justify-content: center; min-height: 44px; list-style: none; cursor: pointer; font-size: 13.5px; color: var(--r-muted); text-decoration: underline; text-underline-offset: 3px; } .r-pin summary::-webkit-details-marker { display: none; } .r-pin[open] summary { margin-bottom: 8px; }
+  @media (prefers-reduced-motion: reduce) { .r-kk { transition: none; } .r-kk:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 
@@ -122,11 +127,11 @@
     <div class="r-gate-card">
       <span class="ms-logo"><small>내수동 교회 중등부</small><strong lang="en">Little Jesus</strong></span>
       <h1>내수동 중등부 교사</h1>
-      <a class="k-go" href="login.html" style="margin:14px 0 22px;text-align:center"><b>카카오로 로그인</b></a>
-      <p class="r-gate-sub">아직 연결하지 않았다면 접근 코드와 이름으로 들어오세요.</p>
+      <a class="r-kk" id="r-kk" href="login.html">카카오로 로그인</a>
+      <details class="r-pin"><summary>아직 연결하지 않았다면 접근 코드로 들어가기</summary>
       <div class="r-field">
         <label for="pin-input">접근 코드</label>
-        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="관리자가 카톡으로 안내한 코드">
+        <input id="pin-input" class="r-input" type="password" autocomplete="off" placeholder="안내받은 코드">
       </div>
       <div class="r-field">
         <label for="teacher-select">이름</label>
@@ -134,9 +139,11 @@
       </div>
       <button class="r-btn r-btn-accent r-btn-block" onclick="login()">들어가기</button>
       <div class="r-err" id="gate-err" style="margin-top:10px;text-align:center"></div>
+      </details>
     </div>
   </div>
 </div>
+<script>/* 다른 화면에서 왔으면 로그인한 뒤 그 화면으로 */ (function (n) { if (/^[a-z0-9-]+\.html$/.test(n)) document.getElementById('r-kk').href += '?next=' + n; })(new URLSearchParams(location.search).get('next') || '');</script>
 
 <!-- 메인 -->
 <div id="app-root" style="display:none">
@@ -172,7 +179,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=11"></script>
+<script src="assets/ms-nav.js?v=12"></script>
 <script src="assets/ms-auth.js?v=4"></script>
 <script src="assets/ms-faces.js?v=2"></script>
 <script>
@@ -356,7 +363,7 @@ function specialTag(name) { return MS.specialTag(name); }
 function fillSelect() {
   const sel = document.getElementById('teacher-select');
   sel.innerHTML = '<option value="">이름을 선택하세요</option>';
-  TEACHERS.forEach(t => {
+  TEACHERS.filter(t => t.name !== 'Tommy').forEach(t => {
     const opt = document.createElement('option');
     opt.value = t.name;
     opt.textContent = `${t.name} · ${t.cell || '전체 반'} ${t.role}`;

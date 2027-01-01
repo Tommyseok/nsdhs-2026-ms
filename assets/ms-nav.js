@@ -62,7 +62,6 @@
   var GROUPS = [
     { label: '매주', items: [
       ['pastor.html', '목회자 화면', 'users', null, 'pastor'],
-      ['prayer.html', '학생상황·기도', 'pray'],
       ['attendance.html', '출석 입력', 'check'],
       ['students.html', '학생 정보', 'users'],
       ['lessons.html', '공과공부', 'book'],

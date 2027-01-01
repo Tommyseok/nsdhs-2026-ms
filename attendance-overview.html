@@ -210,6 +210,11 @@
 <script>/* 이미 들어온 분께는 입장 화면을 잠깐도 보이지 않게 한다. 화면 준비가 끝나면 페이지가 스스로 정한다 */
 (function(d){try{if(localStorage.getItem('access_pin')&&localStorage.getItem('mock_teacher')){d.classList.add('r-in');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('r-in')})}}catch(e){}})(document.documentElement)</script>
 <style>html.r-in #gate-root { display: none !important; }</style>
+<style>
+  .r-kk { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 18px 0 0; border-radius: 14px; background: #FEE500; color: rgba(0,0,0,.85); font-size: 16px; font-weight: 700; text-decoration: none; transition: transform .1s ease-out; } .r-kk:active { transform: scale(.96); }
+  .r-pin { margin-top: 10px; } .r-pin summary { display: flex; align-items: center; justify-content: center; min-height: 44px; list-style: none; cursor: pointer; font-size: 13.5px; color: var(--r-muted); text-decoration: underline; text-underline-offset: 3px; } .r-pin summary::-webkit-details-marker { display: none; } .r-pin[open] summary { margin-bottom: 8px; }
+  @media (prefers-reduced-motion: reduce) { .r-kk { transition: none; } .r-kk:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 
@@ -220,12 +225,15 @@
       <span class="ms-logo"><small>내수동 교회 중등부</small><strong lang="en">Little Jesus</strong></span>
       <h1>전체 출석현황</h1>
       <p class="r-gate-sub">모든 반 학생의 출석률과 최근 4주 기록을 봅니다.</p>
+      <a class="r-kk" id="r-kk" href="login.html?next=attendance-overview.html">카카오로 로그인</a>
+      <details class="r-pin"><summary>아직 연결하지 않았다면 접근 코드로 들어가기</summary>
       <div class="r-field">
         <label for="pin-input">접근 코드</label>
-        <input id="pin-input" class="r-input" type="password" placeholder="관리자가 카톡으로 안내한 코드" autocomplete="off">
+        <input id="pin-input" class="r-input" type="password" placeholder="안내받은 코드" autocomplete="off">
       </div>
       <button class="r-btn r-btn-accent r-btn-block" onclick="login()">들어가기</button>
       <div class="r-err" id="gate-err" style="margin-top:10px;text-align:center"></div>
+      </details>
     </div>
   </div>
 </div>
@@ -291,7 +299,7 @@
 <div id="risk-toast" role="status" aria-live="polite"></div>
 
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=11"></script>
+<script src="assets/ms-nav.js?v=12"></script>
 <script>
 /* ============================================================
  * 학생 사진 헬퍼 (Supabase Storage, SDK 없이 REST · 표시 전용)
@@ -712,12 +720,12 @@ function renderAll() {
       if (!fam) continue;
       const totalStudents = Object.values(fam).flat();
       if (totalStudents.length === 0) continue;
-      const famRate = totalStudents.filter(s => s.cum !== null).reduce((sum, s) => sum + s.cum, 0)
+      const famAny = totalStudents.some(s => s.cum !== null), famRate = totalStudents.filter(s => s.cum !== null).reduce((sum, s) => sum + s.cum, 0)
                     / Math.max(1, totalStudents.filter(s => s.cum !== null).length);
       html += `<section class="family-section">
         <div class="family-header">
           <span class="family-name">${MS.FAMILY_LABEL(famN)}</span>
-          <span class="family-meta">${totalStudents.length}명 · 평균 ${Math.round(famRate)}%</span>
+          <span class="family-meta">${totalStudents.length}명${famAny ? ` · 평균 ${Math.round(famRate)}%` : ''}</span>
         </div>
         <div class="cell-grid">`;
       Object.keys(fam).forEach(cellName => {
@@ -725,14 +733,14 @@ function renderAll() {
         if (sts.length === 0) return;
         const t = CELL_TEACHERS[cellName];
         const tHtml = `<span class="cell-teachers">교사 ${t?.h||''}</span>`;
-        const cellAvg = sts.filter(s => s.cum !== null).reduce((sum, s) => sum + s.cum, 0)
+        const cellAny = sts.some(s => s.cum !== null), cellAvg = sts.filter(s => s.cum !== null).reduce((sum, s) => sum + s.cum, 0)
                       / Math.max(1, sts.filter(s => s.cum !== null).length);
-        const cellRateCls = rateCls(cellAvg);
+        const cellRateCls = rateCls(cellAny ? cellAvg : null);
         html += `<div class="cell-card">
           <div class="cell-head">
             <span class="cell-name">${escapeHtml(cellName)}</span>
             ${tHtml}
-            <span class="cell-rate ${cellRateCls}">${Math.round(cellAvg)}%</span>
+            <span class="cell-rate ${cellRateCls}">${cellAny ? Math.round(cellAvg) + '%' : '아직 없음'}</span>
           </div>`;
         // 학생 정렬: 학년 내림차순 → 이름
         sts.sort((a,b) => a.g !== b.g ? b.g - a.g : a.name.localeCompare(b.name,'ko'));
