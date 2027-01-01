@@ -138,6 +138,7 @@
 
 <script src="assets/doodle.js?v=3"></script>
 <script src="assets/ms-nav.js?v=10"></script>
+<script src="assets/ms-auth.js?v=4"></script>
 <script>
 /* ============================================================
  * 0. Supabase Storage 사진 헬퍼 (SDK 없이 REST)
@@ -235,15 +236,7 @@ const Photos = (function () {
   }
 
   async function upload(name, blob) {
-    const res = await fetch(REST + '/object/' + BUCKET + '/' + encKey(name), {
-      method: 'POST',
-      headers: Object.assign({ 'Content-Type': 'image/jpeg', 'x-upsert': 'true', 'cache-control': '60' }, H),
-      body: blob
-    });
-    if (!res.ok) {
-      let t = ''; try { t = await res.text(); } catch (e) {}
-      throw new Error('업로드 실패 (' + res.status + ') ' + t);
-    }
+    await MsAuth.photo(BUCKET, encKey(name), blob);
     return true;
   }
 
@@ -439,7 +432,7 @@ async function handleUpload(card, s, input) {
     card.classList.remove('just-done'); void card.offsetWidth; card.classList.add('just-done');
   } catch (e) {
     console.error(e);
-    stateEl.className = 'state err'; stateEl.textContent = (e.message || '업로드 실패');
+    stateEl.className = 'state err'; stateEl.textContent = e.code === 'login' ? '카카오로 로그인한 뒤 올려 주세요' : '올리지 못했어요. 다시 골라 주세요';
   } finally {
     overlay.remove();
   }
