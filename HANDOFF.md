@@ -27,7 +27,7 @@
 - 제외한 고등부 페이지: teachers(셀편성)·relations(관계도)·lineup-*·term3*·survey*·retreat. students.html이 학생 정보 허브 역할.
 
 ## 페이지
-dashboard(Home) · pastor(담당 교역자만) · attendance(출석 입력) · attendance-overview(전체 출석·관리 필요 학생) · prayer(학생상황·기도) · students(학생 정보+교적부) · photos · admin(운영진) · council(운영진 포털) · lessons(공과) · worship-duty(예배위원) · outings · menu · assignments(공개 편성표, PIN 없음)
+dashboard(Home) · pastor(담당 교역자·부장) · attendance(출석 입력) · attendance-overview(전체 출석·관리 필요 학생) · prayer(학생상황·기도) · students(학생 정보+교적부) · photos · admin(운영진) · council(운영진 포털) · lessons(공과) · worship-duty(예배위원) · outings · menu · assignments(공개 편성표, PIN 없음)
 
 ## 🔒 교적부(연락처) — vault
 - 연락처·주소·부모 정보는 **절대 repo에 평문으로 넣지 말 것**. `ms_student_vault`에 AES-GCM 암호문만 저장 (salt `nsdhs-ms-vault-2026`, PBKDF2 150k — 고등부와 다른 salt).
@@ -78,3 +78,4 @@ dashboard(Home) · pastor(담당 교역자만) · attendance(출석 입력) · a
 - 백인주·정원웅·이예림은 반 없는 교사로 남겨 둠(명단에서 빼면 바로 로그아웃된다).
 - 반 이름은 해마다 다른 아이들을 가리킨다. 지난 기록을 볼 때 기록의 `cell`로 판단하지 말고 학생 이름으로 볼 것(`ms-pastor.js` `cellEntered`).
 - 1학년 28명과 도희영(3-8)은 생일·연락처가 없다.
+- 목회자 화면·Home 전체 요약은 담당 교역자와 부장이 본다(`MS.seesPastorView`). 총무는 안 보임. 2027-01-01 사용자 결정, 중등부만.

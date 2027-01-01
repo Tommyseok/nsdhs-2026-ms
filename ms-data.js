@@ -121,6 +121,8 @@ MS.familyOfTeacher = name => { const t = MS.TEACHERS.find(x => x.name === name);
 // 담당 교역자: 목회자 화면·Home 전체 요약·전체 반 출석 입력. 바뀌면 위 명단에서 이름과 position만 고친다
 MS.isPastor = function (t) { return !!t && ['목사님', '전도사님'].includes(t.position); };
 MS.PASTOR = MS.TEACHERS.find(MS.isPastor) || null;
+// 목회자 화면과 Home 전체 요약은 중등부에서는 부장님도 함께 본다 (2027-01-01). 호칭은 isPastor를 따른다
+MS.seesPastorView = function (t) { return MS.isPastor(t) || (!!t && t.position === '부장'); };
 MS.specialTag = function (name) {
   if (MS.JANGGYEOL.includes(name)) return '<span class="r-tag r-tag-note" title="장기결석(장결) 케어 대상">장결</span>';
   if (MS.ABROAD.includes(name)) return '<span class="r-tag" title="유학 중">유학</span>';

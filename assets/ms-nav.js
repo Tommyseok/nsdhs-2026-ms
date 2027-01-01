@@ -102,6 +102,8 @@
     try { n = localStorage.getItem('mock_teacher') || ''; } catch (e) {}
     return n ? { name: n, admin: false } : null;
   }
+  /* 목회자 화면 메뉴: 담당 교역자와 부장 (ms-data.js의 MS.seesPastorView) */
+  function seesPastorView() { var u = readUser(); return !!u && typeof MS !== 'undefined' && MS.TEACHERS.some(function (t) { return t.name === u.name && MS.seesPastorView(t); }); }
   /* 담당 교역자 판별 (ms-data.js의 MS.isPastor) */
   function isPastor() {
     var u = readUser(); if (!u || !u.name || typeof MS === 'undefined') return false;
@@ -139,7 +141,7 @@
     '</nav>';
 
     var groups = GROUPS.map(function (g) {
-      var items = g.items.filter(function (it) { return !off(it) && (it[4] !== 'pastor' || isPastor()); });
+      var items = g.items.filter(function (it) { return !off(it) && (it[4] !== 'pastor' || seesPastorView()); });
       if (!items.length) return '';
       return '<div class="r-sheet-g">' + g.label + '</div><div class="r-sheet-grid">' +
         items.map(function (it) {
