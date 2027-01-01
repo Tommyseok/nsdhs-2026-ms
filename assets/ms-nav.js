@@ -78,7 +78,7 @@
       ['assignments.html', '공개용 편성표', 'table']
     ] }
   ];
-  var ADMIN = ['admin.html', '관리자', 'key'], LOOK = [['dashboard.html?as=class', '담임 화면 써 보기', 'users'], ['dashboard.html?as=pastor', '전도사님 화면 보기', 'users'], ['dashboard.html?as=lead', '부장님 화면 보기', 'users']];
+  var ADMIN = ['admin.html', '관리자', 'key'], APPROVE = ['logins.html', '로그인 승인', 'check'], LOOK = [['dashboard.html?as=class', '담임 화면 써 보기', 'users'], ['dashboard.html?as=pastor', '전도사님 화면 보기', 'users'], ['dashboard.html?as=lead', '부장님 화면 보기', 'users']];
 
   /* ---- 새 테마(<html data-theme="run">)일 때만 쓰는 모양 ---- */
   var RUN = document.documentElement.getAttribute('data-theme') === 'run' && !!window.RunIcons;
@@ -89,7 +89,7 @@
     pray: 'M12 20Q4 15 4.5 9.5Q5 5 9 5Q11 5 12 7.5Q13 5 15 5Q19.5 5 19.5 9.5Q20 15 12 20Z', grid: 'M4 7H20M4 12H20M4 17H20'
   };
   var RUN_ICON = { 'pastor.html': 'podium', 'attendance.html': 'watch', 'prayer.html': 'heart', 'students.html': 'shoe', 'lessons.html': 'book', 'worship-duty.html': 'flag', 'council.html': 'whistle', 'menu.html': 'cup',
-    'attendance-overview.html': 'oval', 'photos.html': 'camera', 'outings.html': 'map', 'assignments.html': 'table', 'admin.html': 'key', 'dashboard.html?as=class': 'whistle', 'dashboard.html?as=pastor': 'podium', 'dashboard.html?as=lead': 'podium' };
+    'attendance-overview.html': 'oval', 'photos.html': 'camera', 'outings.html': 'map', 'assignments.html': 'table', 'admin.html': 'key', 'logins.html': 'watch', 'dashboard.html?as=class': 'whistle', 'dashboard.html?as=pastor': 'podium', 'dashboard.html?as=lead': 'podium' };
   function tabIc(k) { return RUN ? '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + RUN_TAB[k] + '"/></svg>' : ic(k); }
   function menuIc(it) { return RUN ? RunIcons.svg(RUN_ICON[it[0]] || 'flag', 28) : '<span class="r-sq">' + ic(it[2]) + '</span>'; }
 
@@ -110,6 +110,7 @@
   }
   function noAdmin() { document.querySelectorAll('#teacher-select option').forEach(function (o) { if (o.value === 'Tommy') o.remove(); }); }
   document.addEventListener('DOMContentLoaded', function () { setTimeout(noAdmin, 0); }); window.addEventListener('load', noAdmin);
+  function approves() { var u = readUser(); return isBoss() || !!u && typeof MS !== 'undefined' && MS.TEACHERS.some(function (t) { return t.name === u.name && (t.position === '부장' || t.position === '총무'); }); } // 로그인 신청을 승인하는 분. 실제 권한은 저장소의 ms_private.approver()
   function isBoss() { var u = readUser(), v = ''; try { v = localStorage.getItem('nav_boss') || ''; } catch (e) {} return !!u && v === u.name + '|1'; } // 카카오로 확인된 관리자(ms-auth.js가 적는다). 단추만 가리는 것이고 여는 것은 저장소에 물어 확인한다(ms-look.js)
   try { if (!window.MsLook) { sessionStorage.removeItem('ms_look'); sessionStorage.removeItem('ms_try'); sessionStorage.removeItem('ms_try_box'); } } catch (e) {} // 미리보기가 안 되는 화면으로 나가면 끝난다
   function href(it) { return BASE + it[0] + (it[3] ? it[3]() : ''); }
@@ -152,7 +153,7 @@
           return '<a href="' + href(it) + '"' + (on(it[0]) ? ' class="on"' : '') + '>' + menuIc(it) + it[1] + '</a>';
         }).join('') + '</div>';
     }).join('');
-    var mg = (isBoss() ? LOOK : []).concat(u && u.admin && !off(ADMIN) ? [ADMIN] : []);
+    var mg = (approves() ? [APPROVE] : []).concat(isBoss() ? LOOK : []).concat(u && u.admin && !off(ADMIN) ? [ADMIN] : []);
     if (mg.length) {
       groups += '<div class="r-sheet-g">관리</div><div class="r-sheet-grid">' + mg.map(function (it) { return '<a href="' + href(it) + '"' + (on(it[0]) ? ' class="on"' : '') + '>' + menuIc(it) + it[1] + '</a>'; }).join('') + '</div>';
     }

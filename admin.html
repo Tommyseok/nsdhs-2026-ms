@@ -162,6 +162,10 @@
   .rf-g { display: block; width: 100%; margin-top: 30px; } .rf-g:disabled { background: var(--r-sunken); color: var(--r-muted); cursor: default; } .rf-s { margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: var(--r-muted); word-break: keep-all; } .rf-s.bad { color: var(--r-warn-ink); } .rf-s a { color: var(--r-accent-ink); font-weight: 700; } .rf-d { margin: 34px 0 0; font-size: 20px; font-weight: 700; line-height: 1.45; word-break: keep-all; } .rf-w { display: block; width: 100%; min-height: 54px; margin-top: 10px; border: 0; border-radius: 14px; background: var(--r-sunken); color: var(--r-ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
   #ro button, #rf button { transition: transform .12s; } #ro button:active, #rf button:not(:disabled):active { transform: scale(.96); } #rf :focus-visible, #ro :focus-visible { outline: 3px solid #F4B942; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { #ro button, #rf button { transition: none; } #ro button:active, #rf button:active { transform: none; } }
 </style>
+<style>/* 로그인 승인 (approver.py) */
+  #ap { margin: 16px 0; } #ap p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--r-muted); word-break: keep-all; } #ap h2 em { font-style: normal; color: var(--r-accent-ink); }
+  #ap a { display: flex; align-items: center; justify-content: center; min-height: 54px; margin-top: 14px; border-radius: 14px; background: var(--r-accent); color: #fff; font-size: 16.5px; font-weight: 700; text-decoration: none; transition: transform .12s; } #ap a:active { transform: scale(.96); } #ap a:focus-visible { outline: 3px solid #F4B942; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { #ap a { transition: none; } #ap a:active { transform: none; } }
+</style>
 <style>/* 일정 (schedule.py) */
   #sd { margin: 16px 0; } .ro-b.one { grid-template-columns: 1fr; } .sd-o { width: 100%; min-height: 48px; margin-top: 12px; border: 0; background: none; color: var(--r-accent-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .sf-i { display: block; width: 100%; min-width: 0; min-height: 54px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid transparent; border-radius: 14px; background: var(--r-sunken); color: var(--r-ink); font: inherit; font-size: 17px; -webkit-appearance: none; appearance: none; } .sf-i:focus { outline: none; border-color: var(--r-accent); background: #fff; } .sf-i::placeholder { color: var(--r-muted); opacity: .75; }
@@ -202,7 +206,6 @@
 <div id="app-root" style="display:none">
   <div data-r-nav></div>
   <main class="r-wrap">
-    <p style="margin:14px 0 0"><a class="r-btn r-btn-soft" href="logins.html">카카오 로그인 승인</a></p>
     <div class="r-hello a-hello">
       <div class="a-hello-main">
         <div class="r-hello-sub"><span class="r-tag" id="admin-name"></span> 관리자</div>
@@ -211,6 +214,7 @@
       <button class="r-btn r-btn-soft a-refresh" onclick="renderAll()">새로고침</button>
     </div>
     <p class="run-desc a-desc">접속·출석·사진 현황을 보고, 공지·일정·기도와 메뉴를 관리합니다.</p>
+    <section class="card" id="ap" hidden></section>
     <section class="card" id="ro" hidden></section>
     <section class="card" id="sd" hidden></section>
     <div id="admin-body"></div>
@@ -219,7 +223,7 @@
 </div>
 
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=13"></script>
+<script src="assets/ms-nav.js?v=14"></script>
 <script src="assets/ms-auth.js?v=5"></script>
 <script>
 /* ============ Supabase Hub (접속 로그 + 출석 + 일반 조회) ============ */
@@ -456,13 +460,23 @@ function adminLogin(){
   MY=me; enterApp();
 }
 function logout(){ localStorage.removeItem('mock_teacher'); document.getElementById('app-root').style.display='none'; document.getElementById('gate-root').style.display=''; }
+async function startApprove(me) { // 부장님, 총무님, 그리고 초대를 맡은 분만
+  const box = document.getElementById('ap'), put = (h, p, to, b) => { box.hidden = false; box.innerHTML = `<h2>${h}</h2><p>${p}</p><a href="${to}">${b}</a>`; }; box.hidden = true;
+  const role = me.position === '부장' || me.position === '총무';
+  try {
+    const m = await MsAuth.who(); if (!m) { if (role) put('로그인 승인', '카카오로 로그인하면 선생님들의 신청을 승인할 수 있어요.', 'login.html?next=logins.html', '카카오로 로그인'); return; }
+    if (!role && !m.invite) return;
+    const n = (await MsAuth.rpc('ms_logins')).asks.length;
+    put(n ? `로그인 신청 <em>${n}명</em>` : '로그인 승인', n ? '승인하면 바로 들어올 수 있어요.' : '지금 기다리는 신청이 없어요.', 'logins.html', n ? '확인하고 승인하기' : '승인 화면 열기');
+  } catch (e) { console.warn(e); if (role) put('로그인 승인', '신청을 불러오지 못했어요.', 'logins.html', '승인 화면 열기'); }
+}
 function enterApp(){
   document.getElementById('gate-root').style.display='none';
   document.getElementById('app-root').style.display='';
   document.getElementById('admin-name').textContent=MY.name;
   if (window.RunnersNav) { RunnersNav.setUser({ name: MY.name, admin: !!MY.admin }); RunnersNav.onLogout = logout; }
   Hub.logAccess(MY.name, 'admin');
-  const ready = Promise.all([startRoster(MY), startSchedule()]);
+  const ready = Promise.all([startApprove(MY), startRoster(MY), startSchedule()]);
   if (location.hash === '#sd') ready.then(() => document.getElementById('sd').scrollIntoView()); // 일정 화면에서 들어온 경우
   renderAll();
 }

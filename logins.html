@@ -26,7 +26,7 @@
 <body class="r-body">
 <div id="app-root"><div data-r-nav></div><div class="run-hero"><div class="run-hero-in"><h1>로그인 승인</h1><p id="sub"></p></div></div><main class="r-wrap"><p class="p" id="st" role="status"></p><div id="box"></div></main></div>
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=13"></script>
+<script src="assets/ms-nav.js?v=14"></script>
 <script src="assets/ms-auth.js?v=5"></script>
 <script>
 const $ = id => document.getElementById(id), E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -40,8 +40,8 @@ let D = null;
 function draw() {
   const on = D.list.filter(t => t.nick !== null), off = D.list.filter(t => t.nick === null), url = D.link && location.origin + location.pathname.replace(/[^/]*$/, '') + 'login.html#j=' + D.link.code; $('sub').textContent = `${D.list.length}명 중 ${on.length}명 연결`;
   $('box').innerHTML = `<h2>신청 ${D.asks.length}명</h2>` + (D.asks.map(a => `<div class="w">${/^https:/.test(a.pic) ? `<img src="${E(a.pic)}" alt="">` : ''}<p>${E(a.name)}<small>카카오 별명 ${E(a.nick || '없음')}${a.taken ? ' · 이미 연결된 이름' : ''}</small></p><button class="b" data-no="${E(a.user)}">거절</button><button class="b g" data-ok="${E(a.user)}" data-t="${a.teacher}"${a.taken ? ' disabled' : ''}>승인</button></div>`).join('') || '<p class="p">기다리는 신청이 없어요.</p>') +
-    `<h2>단톡방 링크</h2><p class="p">${url ? '이 링크를 중등부 교사 단톡방에만 올려 주세요. ' + new Date(D.link.until).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' }) + '까지 쓸 수 있어요.' : '링크를 만들면 선생님들이 이름을 골라 신청할 수 있어요. 2주 뒤 저절로 닫혀요.'}</p><div class="fx">${url ? `<button class="b g" data-copy="${E(url)}">링크 복사</button><button class="b" data-off>링크 닫기</button>` : '<button class="b g" data-on>링크 만들기</button>'}</div>` +
-    `<h2>아직 연결하지 않은 분 ${off.length}명</h2><p class="p">${off.map(t => E(t.name)).join(', ') || '모두 연결했어요.'}</p><h2>연결한 분 ${on.length}명</h2>` + on.map(t => `<div class="w"><p>${E(t.name)}<small>${E([t.cell || t.role, t.nick && '카카오 별명 ' + t.nick].filter(Boolean).join(' · '))}</small></p>${t.name === NAME ? '' : `<button class="b" data-un="${t.id}" data-n="${E(t.name)}">끊기</button>`}</div>`).join('');
+    (!D.full ? '' : `<h2>단톡방 링크</h2><p class="p">${url ? '이 링크를 중등부 교사 단톡방에만 올려 주세요. ' + new Date(D.link.until).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' }) + '까지 쓸 수 있어요.' : '링크를 만들면 선생님들이 이름을 골라 신청할 수 있어요. 2주 뒤 저절로 닫혀요.'}</p><div class="fx">${url ? `<button class="b g" data-copy="${E(url)}">링크 복사</button><button class="b" data-off>링크 닫기</button>` : '<button class="b g" data-on>링크 만들기</button>'}</div>`) +
+    `<h2>아직 연결하지 않은 분 ${off.length}명</h2><p class="p">${off.map(t => E(t.name)).join(', ') || '모두 연결했어요.'}</p><h2>연결한 분 ${on.length}명</h2>` + on.map(t => `<div class="w"><p>${E(t.name)}<small>${E([t.cell || t.role, t.nick && '카카오 별명 ' + t.nick].filter(Boolean).join(' · '))}</small></p>${!D.full || t.name === NAME ? '' : `<button class="b" data-un="${t.id}" data-n="${E(t.name)}">끊기</button>`}</div>`).join('');
 }
 async function load(m) { try { D = await MsAuth.rpc('ms_logins'); draw(); $('st').textContent = m || ''; } catch (e) { console.warn(e); $('st').textContent = e.code === '42501' ? '승인을 맡은 분만 볼 수 있어요. 카카오로 로그인했는지 확인해 주세요.' : '불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.'; } }
 $('box').onclick = async e => {
