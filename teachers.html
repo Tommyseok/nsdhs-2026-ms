@@ -66,6 +66,11 @@
   #sh { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; inset: 0; padding: calc(18px + env(safe-area-inset-top)) max(20px, calc(50vw - 260px)) calc(32px + env(safe-area-inset-bottom)); box-sizing: border-box; border: 0; border-radius: 0; background: #fff; color: var(--r-ink); overflow-y: auto; overscroll-behavior: contain; } #sh[open] { animation: full .2s ease-out; } @keyframes full { from { opacity: 0; transform: translateY(12px); } } @media (prefers-reduced-motion: reduce) { #sh[open] { animation: none; } }
   #sh .tw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; } #sh .tw button { width: 100%; min-height: 54px; margin: 0; } #sh .tw + textarea, #sh .tw + .s { margin-top: 14px; } #sh .st:empty { display: none; }
 </style>
+<style>/* 빠진 곳의 누르는 반응 (press.py) */
+  :is(#seg, .sw, .sg2, .up-h, .h, .fl) :is(a, button), :is(a, button).lk, button.bk, #sh .x, .rf-x, .run-me { transition: transform .1s ease-out, opacity .1s; }
+  html[data-theme="run"] .r-body :is(#seg, .sw, .sg2, .up-h, .h, .fl) :is(a, button):active, html[data-theme="run"] .r-body :is(a, button):is(.lk, .bk):active, html[data-theme="run"] #sh .x:active, html[data-theme="run"] .run-me:active { transform: scale(.96); opacity: .6; }
+  @media (prefers-reduced-motion: reduce) { html[data-theme="run"] .r-body :is(#seg, .sw, .sg2, .up-h, .h, .fl) :is(a, button):active, html[data-theme="run"] .r-body :is(a, button):is(.lk, .bk):active, html[data-theme="run"] #sh .x:active, html[data-theme="run"] .run-me:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 <div id="app-root">

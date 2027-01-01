@@ -23,6 +23,11 @@
   .ev { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 0; border-bottom: 1px solid var(--r-line); } .ev .d { flex: none; width: 50px; text-align: center; line-height: 1.25; } .ev .d small { display: block; font-size: 12.5px; color: var(--r-muted); } .ev .d b { font-size: 22px; } .ev img { flex: none; width: 46px; height: 46px; border-radius: 50%; } .ev p { flex: 1; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; } .ev p small { display: block; font-size: 14px; font-weight: 400; color: var(--r-muted); } .ev em { flex: none; font-style: normal; font-size: 14px; font-weight: 600; color: var(--r-muted); } .ev em.n { color: var(--r-accent-ink); }
   .no { padding: 16px 0; font-size: 15px; color: var(--r-muted); } .mo { width: 100%; min-height: 48px; border: 0; background: none; color: var(--r-accent-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 </style>
+<style>/* 빠진 곳의 누르는 반응 (press.py) */
+  :is(#seg, .sw, .sg2, .up-h, .h, .fl) :is(a, button), :is(a, button).lk, button.bk, #sh .x, .rf-x, .run-me { transition: transform .1s ease-out, opacity .1s; }
+  html[data-theme="run"] .r-body :is(#seg, .sw, .sg2, .up-h, .h, .fl) :is(a, button):active, html[data-theme="run"] .r-body :is(a, button):is(.lk, .bk):active, html[data-theme="run"] #sh .x:active, html[data-theme="run"] .run-me:active { transform: scale(.96); opacity: .6; }
+  @media (prefers-reduced-motion: reduce) { html[data-theme="run"] .r-body :is(#seg, .sw, .sg2, .up-h, .h, .fl) :is(a, button):active, html[data-theme="run"] .r-body :is(a, button):is(.lk, .bk):active, html[data-theme="run"] #sh .x:active, html[data-theme="run"] .run-me:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 <div id="app-root">

@@ -41,6 +41,11 @@
   .cl small { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--r-muted); white-space: nowrap; } .k > span:not(.dt) { font-size: 13px; line-height: 1.3; color: var(--r-muted); } .it { position: relative; } .it.em { padding-right: 88px; } .pu { position: absolute; right: 12px; top: 50%; min-width: 64px; min-height: 44px; margin-top: -22px; border: 0; border-radius: 12px; background: var(--r-accent-soft); color: var(--r-accent-ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; } .pu:active, .sg2 button:active { transform: scale(.96); }
   .wk4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; } .wk4 span { padding: 8px 2px; border-radius: 12px; background: var(--r-sunken); font-size: 13.5px; line-height: 1.45; text-align: center; color: var(--r-muted); } .wk4 b { display: block; } .wk4 .c { background: var(--r-accent-soft); } .wk4 .c b { color: var(--r-accent-ink); } .wk4 .a { background: #FBE9E4; } .wk4 .a b { color: #A83A22; } .hd .lk svg { width: 18px; height: 18px; margin-right: 5px; } .fm .r-btn.ad { margin: 0; } .fm fieldset { margin-top: 20px; }
 </style>
+<style>/* 빠진 곳의 누르는 반응 (press.py) */
+  :is(#seg, .sw, .sg2, .up-h, .h, .fl) :is(a, button), :is(a, button).lk, button.bk, #sh .x, .rf-x, .run-me { transition: transform .1s ease-out, opacity .1s; }
+  html[data-theme="run"] .r-body :is(#seg, .sw, .sg2, .up-h, .h, .fl) :is(a, button):active, html[data-theme="run"] .r-body :is(a, button):is(.lk, .bk):active, html[data-theme="run"] #sh .x:active, html[data-theme="run"] .run-me:active { transform: scale(.96); opacity: .6; }
+  @media (prefers-reduced-motion: reduce) { html[data-theme="run"] .r-body :is(#seg, .sw, .sg2, .up-h, .h, .fl) :is(a, button):active, html[data-theme="run"] .r-body :is(a, button):is(.lk, .bk):active, html[data-theme="run"] #sh .x:active, html[data-theme="run"] .run-me:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 <div id="app-root">
