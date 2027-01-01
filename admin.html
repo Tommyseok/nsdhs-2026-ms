@@ -151,6 +151,17 @@
   .r-pin { margin-top: 10px; } .r-pin summary { display: flex; align-items: center; justify-content: center; min-height: 44px; list-style: none; cursor: pointer; font-size: 13.5px; color: var(--r-muted); text-decoration: underline; text-underline-offset: 3px; } .r-pin summary::-webkit-details-marker { display: none; } .r-pin[open] summary { margin-bottom: 8px; }
   @media (prefers-reduced-motion: reduce) { .r-kk { transition: none; } .r-kk:active { transform: none; } }
 </style>
+<style>/* 새로 오신 분 추가 (roster.py) */
+  #ro { margin: 16px 0; } .ro-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; } .ro-b button, .rf-g { min-height: 54px; border: 0; border-radius: 14px; background: var(--r-accent); color: #fff; font: inherit; font-size: 16.5px; font-weight: 700; cursor: pointer; } .ro-m { margin: 12px 0 0; font-size: 15px; color: var(--r-accent-ink); } .ro-m:empty, .rf-s:empty { display: none; }
+  .ro-h { margin: 22px 0 4px; font-size: 15px; font-weight: 700; color: var(--r-muted); } .ro-l { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--r-line); } .ro-n { flex: 1; min-width: 0; min-height: 60px; padding: 8px 0; border: 0; background: none; color: var(--r-ink); font: inherit; text-align: left; cursor: pointer; } .ro-n b { display: block; font-size: 16px; } .ro-n small { font-size: 14px; color: var(--r-muted); } .ro-l .mini-edit { min-height: 44px; padding: 0 14px; font-size: 14px; }
+  html:has(dialog[open]) { overflow: hidden; }
+  #rf { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; inset: 0; padding: calc(18px + env(safe-area-inset-top)) max(20px, calc(50vw - 260px)) calc(32px + env(safe-area-inset-bottom)); box-sizing: border-box; border: 0; border-radius: 0; background: #fff; color: var(--r-ink); overflow-y: auto; overscroll-behavior: contain; } #rf[open] { animation: full .2s ease-out; } @keyframes full { from { opacity: 0; transform: translateY(12px); } } @media (prefers-reduced-motion: reduce) { #rf[open] { animation: none; } }
+  .rf-h { display: flex; align-items: center; justify-content: space-between; } .rf-h h2 { margin: 0; font-size: 24px; letter-spacing: -.03em; } .rf-x { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--r-muted); font: inherit; font-size: 16px; cursor: pointer; }
+  .rf-q { display: block; margin: 26px 0 10px; font-size: 17px; font-weight: 700; } #rf-n { width: 100%; min-height: 54px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid transparent; border-radius: 14px; background: var(--r-sunken); color: var(--r-ink); font: inherit; font-size: 17px; } #rf-n:focus { outline: none; border-color: var(--r-accent); background: #fff; }
+  .rf-c { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .rf-c.two { grid-template-columns: 1fr 1fr; } .rf-c button { min-height: 54px; padding: 8px 6px; border: 0; border-radius: 14px; background: var(--r-sunken); color: var(--r-ink); font: inherit; font-size: 16px; font-weight: 600; word-break: keep-all; cursor: pointer; } .rf-c small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 400; color: var(--r-muted); } .rf-c [aria-pressed=true] { background: var(--r-accent); color: #fff; } .rf-c [aria-pressed=true] small { color: #fff; }
+  .rf-g { display: block; width: 100%; margin-top: 30px; } .rf-g:disabled { background: var(--r-sunken); color: var(--r-muted); cursor: default; } .rf-s { margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: var(--r-muted); word-break: keep-all; } .rf-s.bad { color: var(--r-warn-ink); } .rf-s a { color: var(--r-accent-ink); font-weight: 700; } .rf-d { margin: 34px 0 0; font-size: 20px; font-weight: 700; line-height: 1.45; word-break: keep-all; } .rf-w { display: block; width: 100%; min-height: 54px; margin-top: 10px; border: 0; border-radius: 14px; background: var(--r-sunken); color: var(--r-ink); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  #ro button, #rf button { transition: transform .12s; } #ro button:active, #rf button:not(:disabled):active { transform: scale(.96); } #rf :focus-visible, #ro :focus-visible { outline: 3px solid #F4B942; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { #ro button, #rf button { transition: none; } #ro button:active, #rf button:active { transform: none; } }
+</style>
 </head>
 <body class="r-body">
 
@@ -178,6 +189,7 @@
   </div>
 </div>
 
+<dialog id="rf"></dialog>
 <div id="app-root" style="display:none">
   <div data-r-nav></div>
   <main class="r-wrap">
@@ -190,6 +202,7 @@
       <button class="r-btn r-btn-soft a-refresh" onclick="renderAll()">새로고침</button>
     </div>
     <p class="run-desc a-desc">접속·출석·사진 현황을 보고, 공지·일정·기도와 메뉴를 관리합니다.</p>
+    <section class="card" id="ro" hidden></section>
     <div id="admin-body"></div>
     <footer class="r-foot">내수동교회 중등부 교사용</footer>
   </main>
@@ -197,6 +210,7 @@
 
 <script src="assets/doodle.js?v=3"></script>
 <script src="assets/ms-nav.js?v=13"></script>
+<script src="assets/ms-auth.js?v=5"></script>
 <script>
 /* ============ Supabase Hub (접속 로그 + 출석 + 일반 조회) ============ */
 const Hub = (function () {
@@ -287,6 +301,66 @@ function recentSundays(n){ const out=[]; let s=sundayOf(new Date()); for(let i=0
 function relTime(iso){ if(!iso) return '—'; const t=new Date(iso).getTime(); const m=Math.floor((Date.now()-t)/60000);
   if(m<1)return '방금'; if(m<60)return m+'분 전'; const h=Math.floor(m/60); if(h<24)return h+'시간 전'; const dd=Math.floor(h/24); if(dd<7)return dd+'일 전'; return new Date(iso).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'}); }
 
+/* ============ 선생님·학생 추가 (전도사님, 부장님, 총무). 누가 할 수 있는지는 저장소(ms_roster)가 정한다 ============ */
+(function () {
+  const $ = id => document.getElementById(id), box = $('ro'), dl = $('rf'), JOBS = ['보조교사', '찬양팀', '예배팀', '간식', '선교'];
+  let R = null, F = null;
+  const kids = c => MS.CELL_STUDENTS[c].filter(s => !MS.ADDED.has(s.name)).concat(R.students.filter(s => s.cls === c)), home = c => (MS.CELL_TEACHERS[c] || {}).homeroom;
+  const girls = c => MS.CELL_STUDENTS[c].filter(s => s.gender === '여').length * 2 > MS.CELL_STUDENTS[c].length; // 남자반과 여자반은 지금 학생들로 안다
+  const rooms = () => MS.CELL_ORDER.filter(c => +c[0] === F.grade && girls(c) === (F.gender === '여'));
+  function card(msg) {
+    box.hidden = false;
+    const li = (k, x, sub) => `<div class="ro-l"><button type="button" class="ro-n" data-ed="${k}" data-who="${esc(x.name)}"><b>${esc(x.name)}</b><small>${esc(sub)}</small></button><button type="button" class="mini-edit" data-rm="${k}" data-who="${esc(x.name)}" aria-label="${esc(x.name)} 빼기">빼기</button></div>`;
+    const l = R.students.map(s => li('s', s, `중${s.grade} · ${s.cls || '아직 반 없음'}`)).concat(R.teachers.map(t => li('t', t, '선생님 · ' + t.role))).join('');
+    box.innerHTML = `<h2>새로 오신 분 추가</h2><div class="ro-b"><button type="button" data-new="s">학생 추가</button><button type="button" data-new="t">선생님 추가</button></div><p class="ro-m" role="status">${esc(msg || '')}</p>${l ? `<h3 class="ro-h">추가한 분</h3>${l}` : ''}`;
+  }
+  const opt = (k, v, t, sub) => `<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${String(F[k]) === String(v)}">${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
+  const ready = () => (F.name || '').trim().length > 1 && (F.t ? !!F.role : !!F.grade && !!F.gender && F.cls !== undefined);
+  function form(msg, bad) {
+    const top = dl.scrollTop, a = document.activeElement, key = dl.contains(a) && a.dataset.k ? [a.dataset.k, a.dataset.v] : null;
+    dl.setAttribute('aria-label', F.t ? '선생님 추가' : '학생 추가');
+    dl.innerHTML = `<div class="rf-h"><h2>${F.old ? esc(F.name) : F.t ? '선생님 추가' : '학생 추가'}</h2><button type="button" class="rf-x" data-x>닫기</button></div>` + (F.done ? `<p class="rf-d" role="status">${esc(F.done)}</p>` + (F.t ? '<p class="rf-s">선생님이 초대 링크로 카카오 로그인을 하면 이 이름을 고를 수 있어요.</p>' : '<button type="button" class="rf-g" data-info>연락처와 생일 적기</button>') + `<button type="button" class="rf-w" data-more>${F.t ? '선생님' : '학생'} 더 추가하기</button>`
+      : (F.old ? '' : `<label class="rf-q" for="rf-n">이름</label><input id="rf-n" maxlength="19" autocomplete="off" value="${esc(F.name || '')}">`) +
+        (F.t ? `<h3 class="rf-q">섬기는 곳</h3><div class="rf-c">${JOBS.map(j => opt('role', j, j)).join('')}</div>`
+          : `<h3 class="rf-q">학년</h3><div class="rf-c">${[1, 2, 3].map(g => opt('grade', g, g + '학년')).join('')}</div><h3 class="rf-q">성별</h3><div class="rf-c two">${opt('gender', '남', '남학생')}${opt('gender', '여', '여학생')}</div>` +
+            (F.grade && F.gender ? `<h3 class="rf-q">반</h3><div class="rf-c two">${rooms().map(c => opt('cls', c, c, `${home(c)} 선생님 · ${kids(c).length}명`)).join('')}${opt('cls', '', '아직 반 없음', '나중에 정할 수 있어요')}</div>` : '')) +
+        `<p class="rf-s${bad ? ' bad' : ''}" role="status">${esc(msg || '')}</p><button type="button" class="rf-g" data-ok${ready() ? '' : ' disabled'}>${F.old ? '저장하기' : '추가하기'}</button>`);
+    if (!dl.open) { dl.showModal(); history.pushState({ rf: 1 }, ''); }
+    dl.scrollTop = top; if (key) { const b = [...dl.querySelectorAll('[data-k]')].find(x => x.dataset.k === key[0] && x.dataset.v === key[1]); if (b) b.focus({ preventScroll: true }); }
+  }
+  const shut = () => { if (history.state && history.state.rf) history.back(); else if (dl.open) dl.close(); };
+  addEventListener('popstate', () => { if (dl.open) dl.close(); });
+  dl.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  dl.addEventListener('input', e => { if (e.target.id === 'rf-n') { F.name = e.target.value; dl.querySelector('[data-ok]').disabled = !ready(); } });
+  const why = (x, n) => x.code === '23505' ? (F.t ? `${n} 선생님은 이미 명단에 있어요.` : `${n} 학생은 이미 명단에 있어요. 다른 학생이면 이름 뒤에 B를 붙여 주세요.`) : x.code === '22023' ? '이름은 띄어쓰기 없이 한글이나 영문으로 적어 주세요.' : x.code === '42501' ? '추가할 수 있는 분이 아니에요. 카카오로 로그인했는지 확인해 주세요.' : '저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';
+  const load = async () => { R = await MsAuth.roster(true); };
+  dl.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if ('x' in d) return shut();
+    if ('more' in d) { F = { t: F.t }; form(); return $('rf-n').focus(); }
+    if ('info' in d) { sessionStorage.setItem('ms:kid', F.name); location.href = 'students.html'; return; }
+    if (d.k) { const v = d.k === 'grade' ? +d.v : d.v; if (F[d.k] !== v && (d.k === 'grade' || d.k === 'gender')) delete F.cls; F[d.k] = v; return form(); }
+    if (!('ok' in d) || !ready()) return; const n = F.name.trim(); b.disabled = true;
+    try {
+      if (F.t) await MsAuth.rpc('ms_roster_teacher', { who: n, job: F.role, fresh: !F.old }); else await MsAuth.rpc('ms_roster_student', { who: n, grade_: F.grade, gender_: F.gender, room: F.cls || null, fresh: !F.old });
+    } catch (x) { console.warn(x); return form(why(x, n), true); }
+    F.name = n; const old = F.old; try { await load(); card(old ? '저장했어요.' : ''); } catch (x) { console.warn(x); }
+    if (old) return shut(); F.done = F.t ? `${n} 선생님을 추가했어요` : `${n} 학생을 ${F.cls ? F.cls + '에' : '반 없이'} 추가했어요`; form();
+  });
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.new) { F = { t: d.new === 't' }; form(); return $('rf-n').focus(); }
+    if (d.ed) { const t = d.ed === 't', x = (t ? R.teachers : R.students).find(y => y.name === d.who); F = Object.assign({}, x, { t, old: true }); if (!t) F.cls = x.cls || ''; return form(); }
+    if (d.rm) {
+      if (!confirm(d.who + (d.rm === 't' ? ' 선생님을' : ' 학생을') + ' 명단에서 뺄까요? 적은 기록은 남아요.')) return; b.disabled = true;
+      try { await MsAuth.rpc('ms_roster_drop', { kind: d.rm === 't' ? 'teacher' : 'student', who: d.who }); await load(); card(d.who + (d.rm === 't' ? ' 선생님을' : ' 학생을') + ' 명단에서 뺐어요.'); } catch (x) { console.warn(x); card('빼지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); }
+    }
+  });
+  window.startRoster = async function (me) {
+    try { const m = await MsAuth.who(); if (!m) { if (MS.seesPastorView(me) || me.position === '총무') { box.hidden = false; box.innerHTML = '<h2>새로 오신 분 추가</h2><p class="rf-s"><a href="login.html?next=admin.html">카카오로 로그인</a>하면 선생님과 학생을 추가할 수 있어요.</p>'; } return; } await load(); if (R.can) card(); } catch (e) { console.warn(e); }
+  };
+})();
+
 /* ============ 인증 (관리자 전용) ============ */
 let MY = null;
 function fillSelect(){
@@ -320,6 +394,7 @@ function enterApp(){
   document.getElementById('admin-name').textContent=MY.name;
   if (window.RunnersNav) { RunnersNav.setUser({ name: MY.name, admin: !!MY.admin }); RunnersNav.onLogout = logout; }
   Hub.logAccess(MY.name, 'admin');
+  startRoster(MY);
   renderAll();
 }
 

@@ -51,7 +51,7 @@
 <script>/* 학생 정보. 반과 이름, 생일(월, 일)은 ms-data.js에서, 연락처와 비고는 카카오로 로그인한 분에게 저장소(ms_students)가 볼 수 있는 학생만 준다. 받은 것은 화면에만 두고 휴대폰에 저장하지 않는다 */</script>
 <script src="assets/doodle.js?v=3"></script>
 <script src="assets/ms-nav.js?v=13"></script>
-<script src="assets/ms-auth.js?v=4"></script>
+<script src="assets/ms-auth.js?v=5"></script>
 <script>
 const $ = id => document.getElementById(id), E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NAME = localStorage.getItem('mock_teacher'), IN = !!NAME && !!localStorage.getItem('access_pin'), MY = MS.TEACHERS.find(t => t.name === NAME) || { name: NAME, cell: null };

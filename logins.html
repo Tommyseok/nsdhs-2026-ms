@@ -27,7 +27,7 @@
 <div id="app-root"><div data-r-nav></div><div class="run-hero"><div class="run-hero-in"><h1>로그인 승인</h1><p id="sub"></p></div></div><main class="r-wrap"><p class="p" id="st" role="status"></p><div id="box"></div></main></div>
 <script src="assets/doodle.js?v=3"></script>
 <script src="assets/ms-nav.js?v=13"></script>
-<script src="assets/ms-auth.js?v=4"></script>
+<script src="assets/ms-auth.js?v=5"></script>
 <script>
 const $ = id => document.getElementById(id), E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NAME = localStorage.getItem('mock_teacher'), IN = !!NAME && !!localStorage.getItem('access_pin'), MY = MS.TEACHERS.find(t => t.name === NAME) || { name: NAME, cell: null };

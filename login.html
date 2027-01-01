@@ -38,7 +38,7 @@
   <button class="r-btn r-btn-ghost l-b" id="out" type="button" hidden>로그아웃</button>
   <div class="r-gate-note" id="note" hidden>카카오에서 별명과 프로필 사진만 받아요. 사진을 쓸지 그림으로 할지는 로그인한 뒤에 고르세요. 이메일, 전화번호, 친구 목록은 받지 않아요.</div>
 </div></div>
-<script src="assets/ms-auth.js?v=4"></script>
+<script src="assets/ms-auth.js?v=5"></script>
 <script src="assets/ms-faces.js?v=2"></script>
 <script src="assets/doodle.js?v=3"></script>
 <script>
@@ -72,7 +72,7 @@ async function start() {
   if (!A.has() || !await A.session()) return show('선생님 로그인', bad || (get(JOIN) ? '카카오로 로그인하고 본인 이름을 골라 주세요.' : '처음이면 단톡방에 올라온 신청 링크로 들어와 주세요.'), ['kakao', 'note', 'home'], !!bad);
   const m = await A.me(); if (m.blocked) return show('로그인할 수 없어요', '지금은 사용이 멈춰 있어요.', ['out'], 1);
   if (m.pending) return wait(m.pending); if (!m.linked) return get(JOIN) ? pick() : show('아직 연결되지 않았어요', '단톡방에 올라온 신청 링크를 눌러 이름을 골라 주세요.', ['home', 'out'], 1);
-  del(JOIN); await openGate(m.name); const n = okNext(get(NEXT)); del(NEXT); if (await askFace(m.name)) return; location.replace(n || 'dashboard.html');
+  del(JOIN); try { await A.roster(); } catch (e) { console.warn(e); } await openGate(m.name); const n = okNext(get(NEXT)); del(NEXT); if (await askFace(m.name)) return; location.replace(n || 'dashboard.html');
   /* 내 사진: 아직 안 고른 분께 한 번 묻는다. 전체 메뉴에서 오면(PHOTO) 언제든. 묻다가 안 되면 그림인 채로 들어간다 */
   async function askFace(name) {
     let f = null, v = ''; const slow = p => Promise.race([p, new Promise((y, x) => setTimeout(() => x(new Error('slow')), 8000))]);

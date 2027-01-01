@@ -164,6 +164,16 @@ const MS = {
     ["2027-12-26", "정로아", "이희승", "1-3반"],
   ],
 };
+// 관리자 페이지에서 추가한 분들(ms_roster). 로그인한 선생님의 기기에 받아 둔 것을 여기서 명단에 합친다. 위 명단에 옮겨 적으면 위의 것을 쓴다
+MS.ADDED = new Set();
+(function () {
+  try {
+    const r = JSON.parse(localStorage.getItem('roster') || 'null'); if (!r) return;
+    const has = new Set(Object.values(MS.CELL_STUDENTS).flat().concat(MS.UNASSIGNED).map(s => s.name));
+    r.students.forEach(s => { if (has.has(s.name)) return; (MS.CELL_STUDENTS[s.cls] || MS.UNASSIGNED).push({ name: s.name, grade: s.grade, gender: s.gender }); MS.ADDED.add(s.name); });
+    r.teachers.forEach(t => { if (!MS.TEACHERS.some(x => x.name === t.name)) MS.TEACHERS.push({ name: t.name, role: t.role, team: t.team, cell: null, admin: false }); });
+  } catch (e) { console.warn(e); }
+})();
 MS.ADMINS = MS.TEACHERS.filter(t => t.admin).map(t => t.name);
 // 반의 그룹과 그룹 보조는 위 명단의 family를 따른다 (그룹을 바꿀 때는 선생님의 family만 고친다)
 MS.CELL_FAMILY = {};
