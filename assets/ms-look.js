@@ -80,7 +80,7 @@
    모양만 그분들 것이다. 자료는 관리자가 받을 수 있는 것 그대로라 아이들 이야기와 두 분께만 남긴 안부는 저장소가 주지 않는다.
    누른 것은 저장소로 보내지 않고, 이 기기에 남기는 값도 섞이지 않게 따로 둔다. ms-data.js 바로 다음, 다른 스크립트보다 먼저 부른다 */
 (function () {
-  var KEY = 'ms_look', q = (/[?&]as=(pastor|lead)(&|$)/.exec(location.search) || [])[1], v = '';
+  var KEY = 'ms_look', q = (/[?&]as=(pastor|lead)(&|$)/.exec(location.search) || [])[1], to = !!q && /[?&]to=pastor(&|$)/.test(location.search), v = ''; // to: 확인되면 홈을 거치지 않고 목회자 화면으로
   try { if (q) { sessionStorage.setItem(KEY, q); history.replaceState(null, '', location.pathname + location.hash); } v = sessionStorage.getItem(KEY) || ''; } catch (e) {}
   var who = v.split('|')[0], sure = v.split('|')[1] === '1'; if (who !== 'pastor' && who !== 'lead') return;
   var end = function () { try { sessionStorage.removeItem(KEY); } catch (e) {} location.replace('dashboard.html'); };
@@ -112,7 +112,7 @@
     if (n === 'ms_notes') return json(x.filter(function (y) { return !y.mine; }), r);
     return json(Object.assign({}, x, { put: false }), r);
   };
-  function seen() { if (sure) return; sure = true; try { sessionStorage.setItem(KEY, who + '|1'); } catch (e) {} root.style.visibility = ''; }
+  function seen() { if (sure) return; sure = true; try { sessionStorage.setItem(KEY, who + '|1'); } catch (e) {} if (to) return location.replace('pastor.html'); root.style.visibility = ''; }
   if (!sure) document.addEventListener('DOMContentLoaded', function () { if (!window.MsAuth) return end(); MsAuth.me().then(function () { if (!sure) end(); }, end); });
 
   /* 맨 위 알림 줄 */
