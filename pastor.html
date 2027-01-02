@@ -36,8 +36,9 @@
   <div class="r-gate">
     <div class="r-gate-card">
       <span class="ms-logo"><small>내수동 교회 중등부</small><strong lang="en">Little Jesus</strong></span>
-      <h1>교역자와 부장님 화면이에요</h1>
-      <p class="r-gate-sub">중등부 전체 상황과 아이들의 자세한 기록은 담당 교역자와 부장님만 볼 수 있어요.</p>
+      <h1 id="deny-h">전도사님과 부장님 화면이에요</h1>
+      <p class="r-gate-sub" id="deny-p">중등부 전체 상황은 두 분만 볼 수 있어요.</p>
+      <a class="r-btn r-btn-accent r-btn-block" id="deny-k" href="login.html?next=pastor.html" style="display:none;margin-bottom:8px">카카오로 로그인</a>
       <a class="r-btn r-btn-accent r-btn-block" href="dashboard.html">Home으로</a>
     </div>
   </div>
@@ -57,11 +58,12 @@
 
 <script src="assets/ms-pastor.js?v=3"></script>
 <script src="assets/doodle.js?v=3"></script>
-<script src="assets/ms-nav.js?v=16"></script>
-<script src="assets/ms-auth.js?v=5"></script>
+<script src="assets/ms-nav.js?v=17"></script>
+<script src="assets/ms-auth.js?v=6"></script>
 <script src="assets/ms-faces.js?v=2"></script>
 <script>
 const PRIVATE_KEY = 'ms2026@jesus';
+const shut = kakao => { $('app-root').style.display = 'none'; $('deny-root').style.display = ''; if (kakao) { $('deny-p').textContent = '카카오로 로그인하면 열려요.'; $('deny-k').style.display = ''; } };
 const $ = id => document.getElementById(id), E = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const URL_BASE = 'https://hycwzggbgnimuuhporwf.supabase.co', PIC = URL_BASE + '/storage/v1/object/public/ms-student-photos/', C = PastorCalc, md = w => +w.slice(5, 7) + '월 ' + +w.slice(8, 10) + '일';
 const KIDS = {}; MS.ALL_STUDENTS.forEach(x => { KIDS[x.name] = { g: x.grade, s: x.gender, c: MS.STUDENT_TO_CELL[x.name] || '', la: MS.JANGGYEOL.includes(x.name) ? 1 : 0, ov: MS.ABROAD.includes(x.name) ? 1 : 0 }; });
@@ -72,7 +74,7 @@ let NAME = '', ME = null, BASE = '', ATT = {}, NOTES = [], BAD = false, VER = {}
 function boot() {
   const pin = localStorage.getItem('access_pin'); NAME = localStorage.getItem('mock_teacher'); const me = MS.TEACHERS.find(t => t.name === NAME);
   if (pin !== PRIVATE_KEY || !me) return location.replace('dashboard.html?next=pastor.html');
-  if (!MS.seesPastorView(me)) { $('deny-root').style.display = ''; return; }
+  if (!MS.seesPastorView(me)) return shut(); if (!MsAuth.has()) return shut(true);
   $('app-root').style.display = ''; RunnersNav.setUser({ name: me.name, admin: !!me.admin }); RunnersNav.onLogout = async () => { try { await MsAuth.signOut(); } catch (e) { console.warn(e); } localStorage.removeItem('mock_teacher'); location.replace('dashboard.html'); };
   BASE = C.baseSunday(new Date()); $('hello-sub').textContent = (C.ymd(new Date()) === BASE ? '' : '기준 ') + md(BASE) + ' 주일';
   const h = history.state || {}; if (h.tab) { TAB = h.tab; ALL = h.all || {}; OPEN = h.open || {}; } load(h.y || 0);
@@ -82,7 +84,8 @@ async function load(y) {
   const from = C.addDays(BASE, -7 * (WEEKS - 1));
   try {
     const [att] = await Promise.all([MsAuth.rest(`ms_attendance?select=week,student,status&week=gte.${from}&order=week.desc&limit=1000`).then(async l => { for (let p = l, o = 1000; p.length === 1000; o += 1000) l = l.concat(p = await MsAuth.rest(`ms_attendance?select=week,student,status&week=gte.${from}&order=week.desc&limit=1000&offset=${o}`)); return l; }),
-      MsAuth.who().then(async m => { ME = m; NOTES = m ? await MsAuth.rpc('ms_notes', { since: from }) : []; BAD = false; }).catch(e => { console.warn(e); BAD = true; })]);
+      MsAuth.who().then(async m => { ME = m; if (!m || !m.all) return; try { NOTES = await MsAuth.rpc('ms_notes', { since: from }); BAD = false; } catch (e) { console.warn(e); BAD = true; } })]);
+    if (!ME || !ME.all) return shut(!ME); // 저장소가 전도사님, 부장님이라고 답한 분만
     ATT = {}; att.forEach(r => { if (r.status) (ATT[r.week] = ATT[r.week] || {})[r.student] = { status: r.status }; }); READY = true; draw(); if (y) scrollTo(0, y);
   } catch (e) { console.warn(e); $('p-body').innerHTML = '<p class="p-no">불러오지 못했어요. 인터넷을 확인해 주세요.</p><button type="button" class="p-m" data-again>다시 불러오기</button>'; return; }
   if (ME) MsFaces.load().then(draw); MsAuth.photos('ms-student-photos').then(l => { l.forEach(o => { if (/\.jpg$/.test(o.name)) VER[o.name.slice(0, -4)] = o.updated_at || o.created_at || '1'; }); draw(); }).catch(e => console.warn(e));

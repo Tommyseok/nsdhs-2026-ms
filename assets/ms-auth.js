@@ -30,7 +30,7 @@ window.MsAuth = (function () {
   /* 연결된 선생님이면 내 정보, 아니면 null. 인터넷이 끊긴 것은 오류로 알린다 */
   async function who() {
     if (!has() || !await session()) return null; var m = await rpc('ms_me'); if (!m || !m.linked) return null;
-    try { localStorage.setItem('mock_teacher', m.name); var b = m.invite ? m.name + '|1' : ''; if ((localStorage.getItem('nav_boss') || '') !== b) { localStorage.setItem('nav_boss', b); if (window.RunnersNav) RunnersNav.redraw(); } } catch (e) {} fresh(); return m;
+    try { localStorage.setItem('mock_teacher', m.name); var b = m.invite ? m.name + '|1' : ''; if ((localStorage.getItem('nav_boss') || '') !== b) { localStorage.setItem('nav_boss', b); if (window.RunnersNav) RunnersNav.redraw(); } var a = m.all ? m.name + '|1' : ''; if ((localStorage.getItem('nav_all') || '') !== a) { localStorage.setItem('nav_all', a); if (window.RunnersNav) RunnersNav.redraw(); } } catch (e) {} fresh(); return m;
   }
   return {
     has: has, client: client, rpc: rpc, session: session, who: who, roster: roster, me: function () { return rpc('ms_me'); },

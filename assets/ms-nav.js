@@ -103,7 +103,7 @@
     return n ? { name: n, admin: false } : null;
   }
   /* 목회자 화면 메뉴: 담당 교역자와 부장 (ms-data.js의 MS.seesPastorView) */
-  function seesPastorView() { var u = readUser(); return !!u && typeof MS !== 'undefined' && MS.TEACHERS.some(function (t) { return t.name === u.name && MS.seesPastorView(t); }); }
+  function seesPastorView() { var u = readUser(), v = ''; try { v = localStorage.getItem('nsdhs-ms-auth') ? localStorage.getItem('nav_all') || '' : ''; } catch (e) {} return !!u && (v === u.name + '|1' || window.MsLook === 'pastor' || window.MsLook === 'lead') && /* 카카오로 확인된 두 분(ms-auth.js가 적는다)과 관리자의 미리보기 */ typeof MS !== 'undefined' && MS.TEACHERS.some(function (t) { return t.name === u.name && MS.seesPastorView(t); }); }
   /* 담당 교역자 판별 (ms-data.js의 MS.isPastor) */
   function isPastor() {
     var u = readUser(); if (!u || !u.name || typeof MS === 'undefined') return false;
