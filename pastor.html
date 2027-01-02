@@ -18,61 +18,15 @@
 <link rel="stylesheet" href="assets/ms.css?v=1">
 <link rel="stylesheet" href="assets/ms-theme.css?v=2">
 <style>
-  .p-wrap { max-width: 640px; }
-  .p-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 14px; }
-  .p-mini div { background: var(--r-card); border-radius: 16px; padding: 12px 10px; }
-  .p-mini b { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
-  .p-mini b small { font-size: 13px; color: var(--r-muted); font-weight: 600; }
-  .p-mini span { display: block; font-size: 12px; color: var(--r-muted); margin-top: 2px; }
-  .p-card { margin-bottom: 14px; }
-  .p-kid { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--r-line); width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
-  .p-kid:first-child { border-top: 0; }
-  .p-av { width: 38px; height: 38px; border-radius: 13px; background: var(--r-sunken); display: grid; place-items: center; font-weight: 700; color: var(--r-ink2); flex: none; }
-  .p-kid .t { flex: 1; min-width: 0; }
-  .p-kid .t b { font-size: 15px; }
-  .p-kid .t span { display: block; color: var(--r-muted); font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-why { font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; flex: none; }
-  .w-absent { background: var(--r-warn-soft); color: var(--r-warn-ink); }
-  .w-urgent { background: var(--r-note-soft); color: var(--r-note); }
-  .w-new { background: var(--r-accent-soft); color: var(--r-accent-ink); }
-  .p-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--r-line); font-size: 14px; width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
-  .p-cell:first-child .p-row { border-top: 0; }
-  .p-row .c { width: 50px; font-weight: 700; flex: none; }
-  .p-row .n { width: 44px; font-variant-numeric: tabular-nums; font-weight: 700; flex: none; }
-  .p-row .ab { flex: 1; color: var(--r-muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .p-bar { height: 6px; border-radius: 4px; background: var(--r-sunken); overflow: hidden; width: 48px; flex: none; }
-  .p-bar i { display: block; height: 100%; background: var(--r-accent); }
-  .p-dot { min-width: 20px; height: 20px; border-radius: 10px; background: var(--r-warn); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; padding: 0 6px; flex: none; }
-  .p-open { display: none; padding: 0 0 8px 12px; }
-  .p-cell.on .p-open { display: block; }
-  .p-open .p-kid { padding: 8px 0; }
-  .p-open .p-av { width: 32px; height: 32px; border-radius: 11px; font-size: 13px; }
-  /* 상세 시트 */
-  .p-sheet-bg { position: fixed; inset: 0; background: rgba(23,23,26, .35); opacity: 0; pointer-events: none; transition: opacity .25s var(--r-ease); z-index: 60; }
-  .p-sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; max-height: 88dvh; overflow-y: auto; background: var(--r-card); border-radius: 24px 24px 0 0; padding: 14px 20px calc(24px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .35s var(--r-ease); z-index: 61; box-shadow: 0 -12px 30px -12px rgba(23,23,26, .25); }
-  .p-sheet-open .p-sheet-bg { opacity: 1; pointer-events: auto; }
-  .p-sheet-open .p-sheet { transform: none; }
-  .p-grip { width: 40px; height: 5px; border-radius: 3px; background: var(--r-line); margin: 0 auto 14px; }
-  .p-sh { display: flex; align-items: baseline; gap: 8px; }
-  .p-sh h2 { font-size: 21px; margin: 0; letter-spacing: -.03em; }
-  .p-sh .m { color: var(--r-muted); font-size: 14px; font-weight: 600; }
-  .p-sh button { margin-left: auto; }
-  .p-sub { color: var(--r-muted); font-size: 13px; margin: 4px 0 14px; }
-  .p-h3 { font-size: 15px; font-weight: 700; margin: 18px 0 8px; }
-  .p-wk { display: flex; gap: 6px; }
-  .p-wk i { flex: 1; max-width: 30px; height: 26px; border-radius: 8px; background: var(--r-sunken); display: grid; place-items: center; font-style: normal; font-size: 10px; color: var(--r-faint); }
-  .p-wk i.f { background: var(--r-accent-soft); }
-  .p-wk i.p { background: var(--r-accent-soft); box-shadow: inset 0 0 0 1.5px var(--r-accent); }
-  .p-wk i.a { background: var(--r-warn-soft); box-shadow: inset 0 0 0 1.5px var(--r-warn); }
-  .p-legend { font-size: 12px; color: var(--r-muted); margin-top: 6px; }
-  .p-note { background: var(--r-sunken); border-radius: 14px; padding: 12px 14px; margin-top: 8px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
-  .p-note small { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--r-muted); font-size: 12px; margin-bottom: 4px; white-space: normal; }
-  .p-vault-row { display: flex; gap: 8px; }
-  .p-vault-row .r-input { flex: 1; }
-  .p-err { color: var(--r-warn-ink); font-size: 13px; margin-top: 6px; min-height: 18px; }
-  .ct-grid { display: grid; grid-template-columns: 96px 1fr; gap: 6px 10px; font-size: 14px; }
-  .ct-grid .k { color: var(--r-muted); }
-  @media (min-width: 720px) { .p-mini b { font-size: 24px; } }
+  .p-wrap { max-width: 640px; } .p-sum { margin: 2px 0 0; font-size: 16px; line-height: 1.5; color: var(--r-muted); word-break: keep-all; } .p-sum b { margin-right: 5px; font-size: 20px; color: var(--r-ink); font-variant-numeric: tabular-nums; }
+  .p-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 14px 0 0; padding: 5px; border-radius: 16px; background: var(--r-sunken); } .p-seg button { min-height: 48px; border: 0; border-radius: 12px; background: none; color: var(--r-muted); font: inherit; font-size: 16px; cursor: pointer; } .p-seg i { margin-left: 5px; font-style: normal; color: var(--r-accent-ink); } .p-seg [aria-pressed=true] { background: #fff; color: var(--r-ink); font-weight: 700; box-shadow: 0 1px 4px rgba(0, 0, 0, .09); }
+  .p-s { margin: 28px 0 0; } .p-s h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 4px; font-size: 19px; letter-spacing: -.03em; } .p-s h2 i { font-style: normal; font-size: 16px; color: var(--r-accent-ink); } .p-no { margin: 6px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--r-muted); word-break: keep-all; } .p-no a { color: var(--r-accent-ink); font-weight: 700; }
+  .p-q { display: flex; gap: 12px; width: 100%; min-height: 64px; padding: 13px 0; border: 0; border-bottom: 1px solid var(--r-line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .p-q > img, .p-q > svg { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--r-sunken); object-fit: cover; } .p-q > span { flex: 1; min-width: 0; } .p-1 { display: flex; align-items: baseline; gap: 7px; } .p-1 b { flex: none; font-size: 16.5px; } .p-1 small { flex: 1; min-width: 0; overflow: hidden; font-size: 14px; color: var(--r-muted); white-space: nowrap; text-overflow: ellipsis; } .p-1 em { flex: none; padding: 4px 9px; border-radius: 9px; font-style: normal; font-size: 13px; font-weight: 700; }
+  .p-1 .r { background: #FBE3E0; color: #A3362A; } .p-1 .y { background: #FDEBC4; color: #735100; } .p-1 .v { background: #E6E0F4; color: #57429B; } .p-1 .n { background: var(--r-sunken); color: var(--r-ink2); } .p-2 { display: -webkit-box; margin-top: 3px; overflow: hidden; font-size: 15px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; } .p-3 { display: block; margin-top: 3px; font-size: 13.5px; color: var(--r-muted); } .p-3.g { color: var(--r-accent-ink); font-weight: 600; }
+  .p-m { width: 100%; min-height: 50px; border: 0; background: none; color: var(--r-accent-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .p-f { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 58px; padding: 0; border: 0; border-bottom: 1px solid var(--r-line); background: none; color: inherit; font: inherit; font-size: 16.5px; text-align: left; text-decoration: none; cursor: pointer; } .p-f.t { margin-top: 24px; } .p-f b { flex: none; } .p-f span { flex: 1; min-width: 0; overflow: hidden; font-size: 14.5px; color: var(--r-muted); text-align: right; white-space: nowrap; text-overflow: ellipsis; } .p-f svg { flex: none; color: var(--r-muted); transition: transform .15s; } .p-f[aria-expanded=true] svg { transform: rotate(90deg); } .p-f .c { flex: none; width: 50px; font-weight: 700; } .p-f .n { flex: none; width: 40px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .p-in { padding-left: 12px; } .p-in[hidden] { display: none; }
+  .p-seg button, .p-q, .p-m, .p-f { transition: transform .1s ease-out, opacity .1s; } :is(.p-seg button, .p-q, .p-m, .p-f):active { transform: scale(.96); opacity: .6; } :is(.p-seg button, .p-q, .p-m, .p-f):focus-visible { outline: 3px solid #F4B942; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .p-seg button, .p-q, .p-m, .p-f, .p-f svg { transition: none; } :is(.p-seg button, .p-q, .p-m, .p-f):active { transform: none; } }
 </style>
 <link rel="stylesheet" href="assets/ms-pages.css?v=2">
 </head>
@@ -101,267 +55,92 @@
   </main>
 </div>
 
-<div class="p-sheet-bg" data-p-close></div>
-<div class="p-sheet" role="dialog" aria-modal="true" aria-label="아이 상세" id="p-sheet"></div>
-
 <script src="assets/ms-pastor.js?v=3"></script>
 <script src="assets/doodle.js?v=3"></script>
 <script src="assets/ms-nav.js?v=14"></script>
 <script src="assets/ms-auth.js?v=5"></script>
+<script src="assets/ms-faces.js?v=2"></script>
 <script>
 const PRIVATE_KEY = 'ms2026@jesus';
-
-const TEACHERS = MS.TEACHERS;
-
-/* 학생 명단 (ms-data.js). la: 장결, ov: 유학 */
-const STUDENTS = {};
-MS.ALL_STUDENTS.forEach(s => { STUDENTS[s.name] = { g: s.grade, s: s.gender, c: MS.STUDENT_TO_CELL[s.name] || null }; });
-MS.JANGGYEOL.forEach(n => { if (STUDENTS[n]) STUDENTS[n].la = 1; }); MS.ABROAD.forEach(n => { if (STUDENTS[n]) STUDENTS[n].ov = 1; });
-
-const NOTE_TYPES = { placement: '반배정 참고', relation: '관계', spirit: '신앙', family: '가정', school: '학교', attend: '출석', career: '진로', alert: '주의', health: '건강', etc: '기타' };
-const CT_FIELDS = [['school','학교'],['birthday','생일'],['phone','학생 연락처'],['parent','보호자'],['parentPhone','보호자 연락처'],['address','주소'],['family','가족'],['note','비고']];
-
-const URL_BASE = 'https://hycwzggbgnimuuhporwf.supabase.co';
-const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5Y3d6Z2diZ25pbXV1aHBvcndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTQzMTAsImV4cCI6MjA5NDAzMDMxMH0.NeypbxUYf5xoBagDBUPvhit3UOp6k_-_SN32JGgbEJg';
-const REST = URL_BASE + '/rest/v1';
-const H = { 'apikey': ANON, 'Authorization': 'Bearer ' + ANON };
-
-/* ===== Vault (AES-GCM · 교적부 코드) — students.html과 같음 ===== */
-const Vault = (() => {
-  const SALT = 'nsdhs-ms-vault-2026', ITER = 150000;
-  let key = null;
-  const enc8 = s => new TextEncoder().encode(s);
-  const b64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
-  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  async function derive(code) {
-    const base = await crypto.subtle.importKey('raw', enc8(code), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc8(SALT), iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-  }
-  async function unlock(code) {
-    const k = await derive(code);
-    const r = await fetch(REST + '/ms_student_vault?name=eq.__check__&select=cipher,iv', { headers: H });
-    const rows = r.ok ? await r.json() : [];
-    if (!rows.length) throw new Error('vault 미설정');
-    await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(rows[0].iv) }, k, unb64(rows[0].cipher)); // 오답 시 throw
-    key = k;
-    try { sessionStorage.setItem('vault_code', code); } catch (e) {}
-    return true;
-  }
-  async function tryRestore() {
-    const code = sessionStorage.getItem('vault_code');
-    if (!code) return false;
-    try { await unlock(code); return true; } catch (e) { sessionStorage.removeItem('vault_code'); return false; }
-  }
-  async function dec(cipher, iv) {
-    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, key, unb64(cipher));
-    return JSON.parse(new TextDecoder().decode(pt));
-  }
-  async function encObj(obj) {
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc8(JSON.stringify(obj)));
-    return { cipher: b64(ct), iv: b64(iv) };
-  }
-  return { unlock, tryRestore, dec, encObj, unlocked: () => !!key, lock: () => { key = null; sessionStorage.removeItem('vault_code'); } };
-})();
-
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-function md(s) { const p = s.split('-'); return (+p[1]) + '월 ' + (+p[2]) + '일'; }
-async function get(path) { const r = await fetch(REST + '/' + path, { headers: H }); if (!r.ok) throw new Error(path.split('?')[0] + ' ' + r.status); return r.json(); }
-
-let ME = null, BASE = '', ATT = {}, PRAYERS = [], NOTES = [], LOOKS = [], LOOKERR = false, CARE = [], ROWS = [];
+const $ = id => document.getElementById(id), E = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const URL_BASE = 'https://hycwzggbgnimuuhporwf.supabase.co', PIC = URL_BASE + '/storage/v1/object/public/ms-student-photos/', C = PastorCalc, md = w => +w.slice(5, 7) + '월 ' + +w.slice(8, 10) + '일';
+const KIDS = {}; MS.ALL_STUDENTS.forEach(x => { KIDS[x.name] = { g: x.grade, s: x.gender, c: MS.STUDENT_TO_CELL[x.name] || '', la: MS.JANGGYEOL.includes(x.name) ? 1 : 0, ov: MS.ABROAD.includes(x.name) ? 1 : 0 }; });
+const LOOK = { well: '괜찮아 보여요', tired: '힘들어 보여요', worry: '걱정돼요', sick: '아팠어요', busy: '일정이 있었어요', silent: '연락이 안 됐어요' }, MOOD = { well: '잘 지냈어요', tired: '조금 지쳤어요', pray: '기도가 필요해요' }, WEEKS = 8, FEW = 3;
+const hex = n => [...new TextEncoder().encode(n)].map(b => b.toString(16).padStart(2, '0')).join(''), rank = c => { const i = MS.CELL_ORDER.indexOf(c); return i < 0 ? 99 : i; }, T = n => MS.TEACHERS.find(t => t.name === n) || {}, home = c => (MS.TEACHERS.find(t => t.cell === c) || {}).name || '', job = t => t.cell || ((t.position && !/그룹장/.test(t.position) ? t.position : t.role) || '').replace(/^\d그룹\s*|\s*\(.*\)/g, '');
+let NAME = '', ME = null, BASE = '', ATT = {}, NOTES = [], BAD = false, VER = {}, TAB = 'kid', ALL = {}, OPEN = {}, READY = false;
 
 function boot() {
-  const pin = localStorage.getItem('access_pin');
-  const name = localStorage.getItem('mock_teacher');
-  if (pin !== PRIVATE_KEY || !name) { location.replace('dashboard.html?next=pastor.html'); return; }
-  const me = TEACHERS.find(t => t.name === name);
-  if (!me) { location.replace('dashboard.html?next=pastor.html'); return; }
-  if (!MS.seesPastorView(me)) { document.getElementById('deny-root').style.display = ''; return; }
-  ME = me;
-  Vault.tryRestore().catch(() => {});
-  document.getElementById('app-root').style.display = '';
-  if (window.RunnersNav) { RunnersNav.setUser({ name: me.name, admin: !!me.admin }); RunnersNav.onLogout = () => { localStorage.removeItem('mock_teacher'); location.replace('dashboard.html'); }; }
-  BASE = PastorCalc.baseSunday(new Date());
-  const today = PastorCalc.ymd(new Date());
-  document.getElementById('hello-sub').textContent = today === BASE ? md(BASE) + ' 주일' : '기준 ' + md(BASE) + ' 주일';
-  load(); loadPics();
+  const pin = localStorage.getItem('access_pin'); NAME = localStorage.getItem('mock_teacher'); const me = MS.TEACHERS.find(t => t.name === NAME);
+  if (pin !== PRIVATE_KEY || !me) return location.replace('dashboard.html?next=pastor.html');
+  if (!MS.seesPastorView(me)) { $('deny-root').style.display = ''; return; }
+  $('app-root').style.display = ''; RunnersNav.setUser({ name: me.name, admin: !!me.admin }); RunnersNav.onLogout = async () => { try { await MsAuth.signOut(); } catch (e) { console.warn(e); } localStorage.removeItem('mock_teacher'); location.replace('dashboard.html'); };
+  BASE = C.baseSunday(new Date()); $('hello-sub').textContent = (C.ymd(new Date()) === BASE ? '' : '기준 ') + md(BASE) + ' 주일';
+  const h = history.state || {}; if (h.tab) { TAB = h.tab; ALL = h.all || {}; OPEN = h.open || {}; } load(h.y || 0);
 }
-
-async function load() {
-  const from = PastorCalc.addDays(BASE, -49);
+const keep = () => history.replaceState({ tab: TAB, all: ALL, open: OPEN, y: scrollY }, ''); // 학생이나 선생님을 보고 돌아오면 보던 자리로
+async function load(y) {
+  const from = C.addDays(BASE, -7 * (WEEKS - 1));
   try {
-    const [att, prayers, notes, looks] = await Promise.all([
-      get(`ms_attendance?select=cell,week,student,status&week=gte.${from}`),
-      get('ms_prayers?select=id,date,type,student,cell,teacher,text,share,urgent,active&active=eq.true&or=(type.is.null,type.neq.teacher)&order=date.desc'),
-      get('ms_student_notes?select=id,name,author,created_at,cipher,iv,active&active=eq.true&order=created_at.desc'),
-      // 카카오로 로그인한 분에게만 아이들 이야기가 온다
-      MsAuth.who().then(m => m ? MsAuth.rpc('ms_notes', { since: from }) : []).then(l => { LOOKERR = false; return l.filter(n => n.student); }, e => { console.warn(e); LOOKERR = true; return []; })
-    ]);
-    ATT = {};
-    att.forEach(r => { if (r.status) (ATT[r.week] = ATT[r.week] || {})[r.student] = { status: r.status, cell: r.cell }; });
-    PRAYERS = prayers; NOTES = notes; LOOKS = looks;
-    CARE = PastorCalc.careList({ roster: PastorCalc.careRoster(STUDENTS), att: ATT, prayers: PRAYERS, notes: NOTES, looks: LOOKS, base: BASE });
-    ROWS = PastorCalc.cellRows({ roster: STUDENTS, att: ATT, base: BASE, care: CARE });
-    render();
-  } catch (e) {
-    console.warn(e);
-    document.getElementById('p-body').innerHTML = '<div class="r-empty">불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</div>';
+    const [att] = await Promise.all([MsAuth.rest(`ms_attendance?select=week,student,status&week=gte.${from}&order=week.desc&limit=1000`).then(async l => { for (let p = l, o = 1000; p.length === 1000; o += 1000) l = l.concat(p = await MsAuth.rest(`ms_attendance?select=week,student,status&week=gte.${from}&order=week.desc&limit=1000&offset=${o}`)); return l; }),
+      MsAuth.who().then(async m => { ME = m; NOTES = m ? await MsAuth.rpc('ms_notes', { since: from }) : []; BAD = false; }).catch(e => { console.warn(e); BAD = true; })]);
+    ATT = {}; att.forEach(r => { if (r.status) (ATT[r.week] = ATT[r.week] || {})[r.student] = { status: r.status }; }); READY = true; draw(); if (y) scrollTo(0, y);
+  } catch (e) { console.warn(e); $('p-body').innerHTML = '<p class="p-no">불러오지 못했어요. 인터넷을 확인해 주세요.</p><button type="button" class="p-m" data-again>다시 불러오기</button>'; return; }
+  if (ME) MsFaces.load().then(draw); MsAuth.photos('ms-student-photos').then(l => { l.forEach(o => { if (/\.jpg$/.test(o.name)) VER[o.name.slice(0, -4)] = o.updated_at || o.created_at || '1'; }); draw(); }).catch(e => console.warn(e));
+}
+
+/* 누구를 먼저 볼까 */
+const has = n => n && (n.look || n.body), since = k => C.addDays(BASE, -7 * k), late = l => l.reduce((a, n) => n.week > a ? n.week : a, '');
+function kids() {
+  const wk = C.recentWeeks(BASE, WEEKS), by = {}, gone = {}; NOTES.forEach(n => { if (n.student && KIDS[n.student] && has(n)) (by[n.student] = by[n.student] || []).push(n); });
+  const order = (a, b) => rank(KIDS[a.name].c) - rank(KIDS[b.name].c) || a.name.localeCompare(b.name, 'ko'), miss = [], worry = [], only = [];
+  Object.keys(KIDS).forEach(name => { const k = KIDS[name]; if (k.la || k.ov) return; const w = C.absentStreak(ATT, name, wk); if (w < 2) return; gone[name] = 1; const l = (by[name] || []).filter(n => n.week > since(w)), t = late(l), last = l.filter(n => n.week === t); miss.push({ name, w, n: last.find(n => n.look) || last[0] }); });
+  Object.keys(by).forEach(name => { if (gone[name]) return; const t = late(by[name]); if (t < since(1)) return; const l = by[name].filter(n => n.week === t), n = l.find(x => x.look === 'worry') || l.find(x => x.look === 'tired'); if (n) return worry.push({ name, n }); const o = l.find(x => !x.fam && x.body && !x.mine); if (o) only.push({ name, n: o }); });
+  return { miss: miss.sort((a, b) => b.w - a.w || order(a, b)), worry: worry.sort((a, b) => (a.n.look === 'worry' ? 0 : 1) - (b.n.look === 'worry' ? 0 : 1) || order(a, b)), only: only.sort(order), rest: Object.keys(KIDS).filter(n => KIDS[n].la).map(name => ({ name })).sort(order) };
+}
+function folks() { // 이번 주 안부, 아직이면 지난주 것
+  const by = {}; NOTES.forEach(n => { if (!n.student && !n.mine && has(n) && n.week >= since(1) && (!by[n.by] || n.week > by[n.by].week)) by[n.by] = n; });
+  const l = Object.values(by).filter(n => MS.TEACHERS.some(t => t.name === n.by)), o = { pray: 0, tired: 1 };
+  return { care: l.filter(n => n.look in o).sort((a, b) => o[a.look] - o[b.look] || rank(T(a.by).cell) - rank(T(b.by).cell)), only: l.filter(n => !(n.look in o) && !n.fam && n.body).sort((a, b) => rank(T(a.by).cell) - rank(T(b.by).cell)) };
+}
+
+/* 그리기 */
+const ARW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const kidPic = n => { const a = RunFaces.by(n, KIDS[n].s), v = VER[hex(n)]; return `<img src="${E(v ? PIC + hex(n) + '.jpg?v=' + encodeURIComponent(v) : a)}" data-f="${E(a)}" alt="" loading="lazy">`; };
+function face(name, look) { // 선생님 탭과 같은 그림
+  const P = MsFaces.svg(name); if (P) return P; let v = 0; [...String(name)].forEach(c => { v = (v * 31 + c.charCodeAt(0)) >>> 0; });
+  return `<svg viewBox="-54 -46 108 108" aria-hidden="true"><rect x="-54" y="-46" width="108" height="108" fill="${{ tired: '#FDEBC4', pray: '#E6E0F4' }[look] || '#DDF1EA'}"/>${Doodle.kid({ hair: 'cap', capc: ['#4E8FC7', '#D9564C', '#6FA98B', '#8E7CC3', '#F0865E', '#F4B942'][v % 6], out: 'tee', a: ['#7FB6D9', '#F4B942', '#7DBE8C', '#F0865E', '#8E7CC3', '#E9707A'][(v >> 3) % 6], b: '#5C7A8A', skin: 1, face: 'calm', arms: look === 'pray' ? 'pray' : 'down', legs: 'stand' })}</svg>`;
+}
+const when = w => w && w < BASE ? md(w) + ', ' : '', only = n => n && !n.fam ? '<span class="p-3">전도사님, 부장님께만 남긴 글</span>' : '';
+const row = (at, pic, name, sub, tag, text, more) => `<button type="button" class="p-q" ${at}>${pic}<span><span class="p-1"><b>${E(name)}</b><small>${E(sub)}</small>${tag ? `<em class="${tag[1]}">${E(tag[0])}</em>` : ''}</span>${text ? `<span class="p-2">${E(text)}</span>` : ''}${more || ''}</span></button>`;
+const kid = (name, tag, n, text) => row(`data-kid="${E(name)}"`, kidPic(name), name, [KIDS[name].c || '반 없음', home(KIDS[name].c) && home(KIDS[name].c) + ' 선생님'].filter(Boolean).join(' · '), tag, n ? when(n.week) + text(n) : '', only(n));
+const sec = (id, h, l) => `<section class="p-s"><h2>${h}<i>${l.length}명</i></h2>${(ALL[id] ? l : l.slice(0, FEW)).join('')}${l.length > FEW && !ALL[id] ? `<button type="button" class="p-m" data-all="${id}">${l.length - FEW}명 더 보기</button>` : ''}</section>`;
+const say = n => [LOOK[n.look], n.body].filter(Boolean).join('. '), body = n => n.body || '', login = () => '<p class="p-no">' + (BAD ? '선생님들이 적은 글을 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.' : '<a href="login.html?next=pastor.html">카카오로 로그인</a>하면 선생님들이 적은 글을 볼 수 있어요.') + '</p>';
+function draw() {
+  if (!READY) return; const K = kids(), F = folks(), rows = C.cellRows({ roster: KIDS, att: ATT, base: BASE, care: K.miss.concat(K.worry).map(x => ({ cell: KIDS[x.name].c })) }), on = rows.filter(r => r.entered), yet = rows.filter(r => !r.entered).map(r => r.cell), sum = k => on.reduce((a, r) => a + r[k], 0), lk = ME && !BAD;
+  const sg = (k, t, n) => `<button type="button" data-tab="${k}" aria-pressed="${TAB === k}">${t}${n ? `<i>${n}</i>` : ''}</button>`, fold = (id, h, t, inner, top) => `<button type="button" class="p-f${top ? ' t' : ''}" data-open="${id}" aria-expanded="${!!OPEN[id]}">${h}<span>${E(t)}</span>${ARW}</button><div class="p-in"${OPEN[id] ? '' : ' hidden'}>${OPEN[id] ? inner() : ''}</div>`;
+  let h = `<p class="p-sum">${on.length ? `<b>${sum('present')}/${sum('total')}명</b>왔어요${yet.length ? ` · ${yet.length}개 반은 아직` : ''}` : '아직 출석을 적은 반이 없어요'}</p><div class="p-seg" role="group" aria-label="보는 방법">${sg('kid', '학생', K.miss.length + K.worry.length + K.only.length)}${sg('te', '선생님', F.care.length + F.only.length)}${sg('cell', '반별')}</div>`;
+  if (TAB === 'kid') {
+    h += K.miss.length ? sec('miss', '계속 못 온 학생', K.miss.map(x => kid(x.name, [x.w >= WEEKS ? WEEKS + '주 넘게' : x.w + '주째', 'r'], x.n, say))) : `<section class="p-s"><h2>계속 못 온 학생</h2><p class="p-no">${Object.keys(ATT).length ? '두 주 이상 못 온 학생이 없어요' : '최근 출석 기록이 없어서 아직 알 수 없어요'}</p></section>`;
+    h += !lk ? `<section class="p-s"><h2>걱정되는 학생</h2>${login()}</section>` : K.worry.length ? sec('worry', '걱정되는 학생', K.worry.map(x => kid(x.name, [LOOK[x.n.look], x.n.look === 'worry' ? 'r' : 'y'], x.n, body))) : '<section class="p-s"><h2>걱정되는 학생</h2><p class="p-no">최근 두 주 동안 걱정된다고 적은 학생이 없어요</p></section>';
+    if (K.only.length) h += sec('konly', '따로 전한 학생 이야기', K.only.map(x => kid(x.name, null, x.n, body)));
+    if (K.rest.length) h += fold('rest', '<b>오래 쉬고 있는 학생</b>', K.rest.length + '명', () => K.rest.map(x => { const w = Object.keys(ATT).sort().reverse().find(w => /full|partial/.test((ATT[w][x.name] || {}).status)); return kid(x.name, w ? [md(w) + '에 왔어요', 'n'] : null); }).join(''), true);
+  } else if (TAB === 'te') {
+    const te = n => row(`data-te="${E(n.by)}"`, face(n.by, n.look), n.by, job(T(n.by)), n.look in MOOD ? [MOOD[n.look], { pray: 'v', tired: 'y' }[n.look] || 'n'] : null, when(n.week) + body(n) || '', only(n) + (ME && n.prays.includes(ME.name) ? '<span class="p-3 g">기도하고 있어요</span>' : ''));
+    h += !lk ? `<section class="p-s"><h2>지치거나 기도가 필요한 선생님</h2>${login()}</section>` : F.care.length ? sec('care', '지치거나 기도가 필요한 선생님', F.care.map(te)) : '<section class="p-s"><h2>지치거나 기도가 필요한 선생님</h2><p class="p-no">최근 두 주 동안 적은 분이 없어요</p></section>';
+    if (F.only.length) h += sec('tonly', '따로 전한 선생님 이야기', F.only.map(te));
+    h += `<a class="p-f t" href="teachers.html"><b>모든 선생님 안부</b><span></span>${ARW}</a>`;
+  } else {
+    const care = {}; K.miss.forEach(x => { care[x.name] = [x.w >= WEEKS ? WEEKS + '주 넘게' : x.w + '주째 못 옴', 'r']; }); K.worry.forEach(x => { care[x.name] = [LOOK[x.n.look], x.n.look === 'worry' ? 'r' : 'y']; });
+    h += `<section class="p-s">${yet.length && on.length ? `<p class="p-no" style="margin:0 0 8px">아직 안 적은 반: ${yet.join(', ')}</p>` : ''}${rows.map(r => fold('c' + r.cell, `<span class="c" style="color:inherit;text-align:left;font-size:16.5px">${r.cell}</span><span class="n" style="color:inherit;text-align:left">${r.entered ? r.present + '/' + r.total : '–'}</span>`, !r.entered ? '아직 안 적음' : r.absent.length ? '못 옴 ' + r.absent.join(', ') : '모두 왔어요', () => MS.CELL_STUDENTS[r.cell].map(x => { const q = (ATT[BASE] || {})[x.name], t = care[x.name] || (KIDS[x.name].la ? ['장결', 'n'] : KIDS[x.name].ov ? ['유학', 'n'] : null); return row(`data-kid="${E(x.name)}"`, kidPic(x.name), x.name, q ? { full: '왔어요', partial: '잠깐 왔어요', absent: '못 왔어요' }[q.status] || '' : '', t); }).join(''))).join('')}</section>`;
   }
+  $('p-body').innerHTML = h; $('p-body').querySelectorAll('img[data-f]').forEach(i => { i.onerror = () => { i.onerror = null; i.src = i.dataset.f; }; });
 }
-
-function careSub(c) {
-  if (c.reason === 'absent') return c.cell + ' · ' + c.weeks + '주째 결석';
-  if (c.reason === 'urgent') return c.cell + ' · ' + (c.text || '긴급 기도');
-  if (c.reason === 'worry') return c.cell + (c.text ? ' · ' + c.text : '');
-  return c.cell + ' · 최근 2주 새 메모';
-}
-const LOOK = { well: '괜찮아 보여요', tired: '힘들어 보여요', worry: '걱정돼요', sick: '아팠어요', busy: '일정이 있었어요', silent: '연락이 안 됐어요' };
-const WHY = { urgent: ['w-urgent', '긴급'], worry: ['w-urgent', '걱정돼요'], absent: ['w-absent', '결석'], new: ['w-new', '새 소식'] };
-let PICS = new Map();
-const PIC_BASE = REST.replace('/rest/v1', '/storage/v1');
-const slugOf = name => [...new TextEncoder().encode(name)].map(b => b.toString(16).padStart(2, '0')).join('');
-const kidFace = name => RunFaces.by(name, (STUDENTS[name] || {}).s);
-const kidPic = name => PICS.has(slugOf(name)) ? PIC_BASE + '/object/public/ms-student-photos/' + slugOf(name) + '.jpg?v=' + encodeURIComponent(PICS.get(slugOf(name))) : kidFace(name);
-async function loadPics() {
-  try {
-    const res = await fetch(PIC_BASE + '/object/list/ms-student-photos', { method: 'POST', headers: Object.assign({}, H, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefix: '', limit: 1000 }) });
-    if (!res.ok) return;
-    (await res.json()).forEach(o => { if (/\.jpg$/.test(o.name)) PICS.set(o.name.slice(0, -4), o.updated_at || o.created_at || '1'); });
-    document.querySelectorAll('img[data-kid-pic]').forEach(i => { i.onerror = () => { i.onerror = null; i.src = kidFace(i.dataset.kidPic); }; i.src = kidPic(i.dataset.kidPic); });
-  } catch (e) {}
-}
-function kidBtn(name, sub, tag) {
-  return `<button type="button" class="p-kid" data-kid="${esc(name)}"><span class="p-av"><img src="${kidPic(name)}" data-kid-pic="${esc(name)}" alt="" loading="lazy"></span><span class="t"><b>${esc(name)}</b><span>${esc(sub)}</span></span>${tag || ''}</button>`;
-}
-
-function render() {
-  const entered = ROWS.filter(r => r.entered);
-  const present = entered.reduce((a, r) => a + r.present, 0);
-  const totalE = entered.reduce((a, r) => a + r.total, 0);
-  const notEntered = ROWS.length - entered.length;
-  const la = PastorCalc.longAbsentCount(STUDENTS);
-  const careHtml = CARE.length
-    ? CARE.map(c => kidBtn(c.name, careSub(c), `<span class="p-why ${WHY[c.reason][0]}">${WHY[c.reason][1]}</span>`)).join('')
-    : '<div class="r-empty">' + PastorCalc.emptyText(ATT, BASE) + '</div>';
-  const careByName = {}; CARE.forEach(c => { careByName[c.name] = c; });
-  const rowsHtml = ROWS.map(r => {
-    const names = Object.keys(STUDENTS).filter(n => STUDENTS[n].c === r.cell);
-    const ab = !r.entered ? '아직 입력 전' : (r.absent.length ? '결석 ' + r.absent.join(', ') : '모두 출석');
-    const kids = names.map(n => {
-      const c = careByName[n];
-      const tags = MS.specialTag(n) + (c ? ` <span class="p-why ${WHY[c.reason][0]}">${WHY[c.reason][1]}</span>` : '');
-      const rec = (ATT[BASE] || {})[n];
-      const st = !r.entered ? '' : rec ? ({ full: '출석', partial: '부분 출석', absent: '결석' }[rec.status] || '') : '기록 없음';
-      return kidBtn(n, st, tags ? `<span>${tags}</span>` : '');
-    }).join('');
-    return `<div class="p-cell" data-cell="${esc(r.cell)}">
-      <button type="button" class="p-row" data-row="${esc(r.cell)}" aria-expanded="false">
-        <span class="c">${esc(r.cell)}</span>
-        <span class="n">${r.entered ? r.present + '/' + r.total : '–'}</span>
-        <span class="p-bar" title="최근 4주 출석률"><i style="width:${r.rate4 == null ? 0 : r.rate4}%"></i></span>
-        <span class="ab">${esc(ab)}</span>
-        ${r.careN ? `<span class="p-dot" title="챙길 아이">${r.careN}</span>` : ''}
-      </button>
-      <div class="p-open">${kids}</div>
-    </div>`;
-  }).join('');
-  document.getElementById('p-body').innerHTML = `
-    <div class="p-mini">
-      <div><b>${entered.length ? present + '<small>/' + totalE + '</small>' : '–'}</b><span>${PastorCalc.ymd(new Date()) === BASE ? '오늘' : md(BASE)} 출석</span></div>
-      <div><b>${CARE.length}</b><span>챙길 아이</span></div>
-      <div><b>${notEntered}</b><span>미입력 반</span></div>
-      <div><b>${la}</b><span>장결</span></div>
-    </div>
-    <section class="r-tile p-card">
-      <h2 class="r-tile-h">챙길 아이<small>걱정돼요 · 결석 · 새 소식</small></h2>${LOOKERR ? '<p class="p-legend" role="status">선생님들이 고른 상태를 불러오지 못했어요. 다시 열어 주세요.</p>' : ''}
-      <div>${careHtml}</div>
-    </section>
-    <section class="r-tile p-card">
-      <h2 class="r-tile-h">반별 상황<small>막대는 최근 4주 출석률</small></h2>
-      <div>${rowsHtml}</div>
-    </section>`;
-}
-
-/* ===== 아이 상세 ===== */
-let CUR = null;
-function openKid(name) {
-  CUR = name;
-  const s = STUDENTS[name] || {};
-  const cell = s.c || '';
-  const homeroom = TEACHERS.filter(t => t.cell === cell).map(t => t.name).join(', ');
-  const weeks = PastorCalc.recentWeeks(BASE, 8);
-  const boxes = weeks.map(w => {
-    const rec = (ATT[w] || {})[name];
-    const k = rec && rec.status === 'full' ? 'f' : rec && rec.status === 'partial' ? 'p' : rec && rec.status === 'absent' ? 'a' : '';
-    return `<i class="${k}" title="${esc(md(w))}"></i>`;
-  }).join('');
-  const ps = PRAYERS.filter(p => p.student === name);
-  const ls = LOOKS.filter(n => n.student === name && (n.look || n.body)).sort((a, b) => a.week < b.week ? 1 : -1);
-  const lsHtml = ls.map(n => `<div class="p-note"><small>${esc(md(n.week))} · ${esc(n.by)}${n.look ? ` <span class="r-tag${n.look === 'worry' ? ' r-tag-note' : ''}">${esc(LOOK[n.look] || '')}</span>` : ''}</small>${esc(n.body || '')}</div>`).join('');
-  const psHtml = ps.length ? ps.map(p => `<div class="p-note"><small>${esc(p.date || '')} · ${esc(p.teacher || '')}${p.urgent ? ' <span class="r-tag r-tag-note">긴급</span>' : ''}${p.share ? '' : ' <span class="r-tag">전체 공유 안 함</span>'}</small>${esc(p.text || '')}</div>`).join('')
-    : ls.length ? '' : '<div class="r-empty" style="text-align:left;padding:4px 0">기록이 없어요.</div>';
-  const sheet = document.getElementById('p-sheet');
-  sheet.innerHTML = `
-    <div class="p-grip"></div>
-    <div class="p-sh"><h2>${esc(name)}</h2><span class="m">${esc(cell)}${s.g ? ' · 중' + esc(s.g) : ''}${s.la ? ' · 장결' : ''}${s.ov ? ' · 유학' : ''}</span>
-      <button type="button" class="r-btn r-btn-ghost" data-p-close aria-label="닫기">닫기</button></div>
-    <div class="p-sub">담임 ${esc(homeroom || '-')}</div>
-    <div class="p-h3">최근 8주 출석</div>
-    <div class="p-wk">${boxes}</div>
-    <div class="p-legend">초록 출석 · 테두리 초록 부분 · 빨강 결석 · 회색 기록 없음</div>
-    <div class="p-h3">학생상황·기도</div>${lsHtml}${psHtml}
-    <div class="p-h3">상세 메모 · 연락처</div><div id="p-vault"></div>`;
-  document.body.classList.add('p-sheet-open');
-  sheet.scrollTop = 0;
-  renderVault();
-}
-function closeKid() { document.body.classList.remove('p-sheet-open'); CUR = null; }
-
-async function renderVault() {
-  const box = document.getElementById('p-vault');
-  if (!box) return;
-  if (!Vault.unlocked()) {
-    box.innerHTML = `<div class="p-vault-row"><input type="password" id="p-code" class="r-input" placeholder="교적부 코드" autocomplete="off"><button type="button" class="r-btn r-btn-accent" id="p-unlock">열기</button></div>
-      <div class="p-err" id="p-err"></div><div class="p-legend">교적부 코드를 넣으면 열려요.</div>`;
-    const go = async () => {
-      const v = (document.getElementById('p-code').value || '').trim();
-      if (!v) return;
-      try { await Vault.unlock(v); renderVault(); } catch (e) { document.getElementById('p-err').textContent = '코드가 맞지 않아요'; }
-    };
-    document.getElementById('p-unlock').onclick = go;
-    document.getElementById('p-code').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-    return;
-  }
-  const name = CUR;
-  box.innerHTML = '<div class="p-legend">불러오는 중이에요</div>';
-  let html = '';
-  try {
-    const rows = await get(`ms_student_vault?name=eq.${encodeURIComponent(name)}&select=cipher,iv`);
-    if (rows.length) {
-      const o = await Vault.dec(rows[0].cipher, rows[0].iv);
-      html += '<div class="ct-grid">' + CT_FIELDS.map(([k, label]) => {
-        let v = o[k]; if (!v) return '';
-        v = (k === 'phone' || k === 'parentPhone') ? `<a href="tel:${esc(v)}">${esc(v)}</a>` : esc(v);
-        return `<div class="k">${label}</div><div class="v">${v}</div>`;
-      }).join('') + '</div>';
-    } else html += '<div class="p-legend">교적부 정보가 없어요.</div>';
-  } catch (e) { html += '<div class="p-legend">교적부 정보를 열지 못했어요.</div>'; }
-  const mine = NOTES.filter(n => n.name === name);
-  for (const n of mine) {
-    try { const o = await Vault.dec(n.cipher, n.iv); html += `<div class="p-note"><small>${esc((n.created_at || '').slice(0, 10))} · ${esc(n.author === 'migration' ? '기존 교적부' : n.author || '')} · ${esc(NOTE_TYPES[o.t] || o.t || '')}</small>${esc(o.m || '')}</div>`; } catch (e) {}
-  }
-  if (!mine.length) html += '<div class="p-legend" style="margin-top:8px">상황 메모가 없어요.</div>';
-  if (CUR === name) box.innerHTML = html;
-}
-
-document.addEventListener('click', e => {
-  const t = e.target;
-  if (t.closest('[data-p-close]')) { closeKid(); return; }
-  const kid = t.closest('[data-kid]'); if (kid) { openKid(kid.getAttribute('data-kid')); return; }
-  const row = t.closest('[data-row]');
-  if (row) { const c = row.closest('.p-cell'); const on = c.classList.toggle('on'); row.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+$('p-body').addEventListener('click', e => {
+  const b = e.target.closest('button, a'); if (!b) return; const d = b.dataset; try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
+  if (d.kid || d.te || b.href) { keep(); try { if (!b.href) sessionStorage.setItem('ms:back', '1'); if (d.kid) sessionStorage.setItem('ms:kid', d.kid); if (d.te) sessionStorage.setItem('ms:who', d.te); } catch (x) {} if (!b.href) location.href = d.kid ? 'students.html' : 'teachers.html'; return; }
+  if ('again' in d) return load(0); const y = scrollY; if (d.tab) TAB = d.tab; else if (d.all) ALL[d.all] = 1; else if (d.open) OPEN[d.open] = OPEN[d.open] ? 0 : 1; draw(); scrollTo(0, y); const sel = d.tab ? `[data-tab="${d.tab}"]` : d.open ? `[data-open="${d.open}"]` : ''; if (sel) $('p-body').querySelector(sel).focus({ preventScroll: true }); keep();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKid(); });
+addEventListener('pageshow', e => { if (e.persisted && READY) load(scrollY); }); // 안부를 보고 돌아오면 새로 적힌 것까지
 
 boot();
 </script>

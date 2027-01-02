@@ -183,8 +183,9 @@ function paint(msg, bad) {
   }
   sh.innerHTML = h; sh.scrollTop = top;
 }
-function open(n) { CUR = n; TXT = null; MORE = false; PICK = ''; const m = mine(WEEK); FAM = ME.team ? (m ? m.fam : true) : false; paint(); $('sh').showModal(); if (VW !== WEEK) spot(VW); history.pushState({ sh: 1 }, ''); const ids = words(n === ME.name ? '' : n).map(r => r.id); if (ids.length) localStorage.setItem(SEEN, JSON.stringify([...new Set(seen().concat(ids))].slice(-400))); }
-const shut = () => { if (history.state && history.state.sh) history.back(); else $('sh').close(); };
+let BACK = false; // 목회자 화면에서 왔는지
+function open(n) { CUR = n; TXT = null; MORE = false; PICK = ''; const m = mine(WEEK); FAM = ME.team ? (m ? m.fam : true) : false; paint(); $('sh').showModal(); if (VW !== WEEK) spot(VW); if (!BACK) history.pushState({ sh: 1 }, ''); const ids = words(n === ME.name ? '' : n).map(r => r.id); if (ids.length) localStorage.setItem(SEEN, JSON.stringify([...new Set(seen().concat(ids))].slice(-400))); }
+const shut = () => { if (BACK) history.back(); else if (history.state && history.state.sh) history.back(); else $('sh').close(); };
 addEventListener('popstate', () => { if ($('sh').open) $('sh').close(); });
 $('sh').addEventListener('cancel', e => { e.preventDefault(); shut(); }); $('sh').addEventListener('close', () => { CUR = ''; draw(); });
 $('fq').addEventListener('input', e => { Q = e.target.value.trim(); draw(); });
@@ -216,7 +217,7 @@ async function start() {
   try { ME = await MsAuth.who(); } catch (e) { console.warn(e); return bad(); }
   if (!ME) { $('dir').open = true; $('top').innerHTML = `<div class="tk"><div>${face('가', 'well')}${face('다', 'tired')}${face('나', 'pray')}</div><p>카카오로 로그인하면 이번 주 안부와 기도제목을 나누고, 서로를 위해 기도할 수 있어요.</p><a class="kakao" href="login.html?next=teachers.html">카카오로 로그인</a></div>`; return; }
   if (ME.name !== MY.name) RunnersNav.setUser({ name: ME.name, admin: !!(MS.TEACHERS.find(t => t.name === ME.name) || {}).admin });
-  try { await load(); draw(); MsFaces.load().then(() => { draw(); if (CUR && TXT == null) paint(); }); } catch (e) { console.warn(e); bad(); }
+  try { await load(); draw(); const w = sessionStorage.getItem('ms:who'); BACK = !!w && !!sessionStorage.getItem('ms:back'); ['ms:who', 'ms:back'].forEach(k => sessionStorage.removeItem(k)); if (w && !CUR && MS.TEACHERS.some(t => t.name === w)) open(w); MsFaces.load().then(() => { draw(); if (CUR && TXT == null) paint(); }); } catch (e) { console.warn(e); bad(); }
 }
 const bad = () => { $('top').innerHTML = '<div class="bad">선생님들 안부를 불러오지 못했어요. 인터넷을 확인해 주세요.</div><button type="button" class="gb" id="retry">다시 불러오기</button>'; };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ME && !BUSY) load().then(() => { if (!CUR) draw(); }).catch(e => console.warn(e)); });
