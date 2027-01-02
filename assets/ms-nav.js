@@ -59,9 +59,10 @@
     ['teachers.html', '선생님', 'users'],
     ['calendar.html', '일정', 'cal']
   ];
+  var PASTOR_TAB = ['pastor.html', '목회자 화면', 'podium', null, '목회자']; // 전도사님, 부장님만. 마지막은 휴대폰 아래 메뉴에 쓰는 짧은 이름
+  function tabList() { return (seesPastorView() ? [TABS[0], PASTOR_TAB].concat(TABS.slice(1)) : TABS).filter(function (t) { return !off(t); }); }
   var GROUPS = [
     { label: '매주', items: [
-      ['pastor.html', '목회자 화면', 'users', null, 'pastor'],
       ['attendance.html', '출석 입력', 'check'],
       ['students.html', '학생 정보', 'users'],
       ['lessons.html', '공과공부', 'book'],
@@ -84,11 +85,11 @@
   var RUN = document.documentElement.getAttribute('data-theme') === 'run' && !!window.RunIcons;
   var RUN_LOGO = '<span class="ms-logo"><small>내수동 교회 중등부</small><strong lang="en">Little Jesus</strong></span>';
   var RUN_TAB = {
-    home: 'M4 11L12 4.5L20 11V20H14.5V14H9.5V20H4Z', check: 'M5 5H19V19H5ZM8.5 12L11 14.5L16 9.5',
+    home: 'M4 11L12 4.5L20 11V20H14.5V14H9.5V20H4Z', podium: 'M3.5 5H20.5L18.5 10.5H5.5ZM7 10.5V20H17V10.5M12 12.5V18M10 14.5H14', check: 'M5 5H19V19H5ZM8.5 12L11 14.5L16 9.5',
     cap: 'M2.5 9.5L12 5L21.5 9.5L12 14ZM6.5 11.5V16.5Q12 20 17.500 16.5V11.5M21.5 9.5V15', cal: 'M4.5 6H19.5V20H4.5ZM4.5 10.5H19.5M8.5 3.5V7.5M15.5 3.5V7.5', users: 'M9 11A3.5 3.5 0 1 0 9 4A3.5 3.5 0 1 0 9 11M3 20Q3 14 9 14Q15 14 15 20M16 4.5Q19.5 5 19.5 8Q19.5 11 16 11M21 20Q21 15.5 17.5 14.5',
     pray: 'M12 20Q4 15 4.5 9.5Q5 5 9 5Q11 5 12 7.5Q13 5 15 5Q19.5 5 19.5 9.5Q20 15 12 20Z', grid: 'M4 7H20M4 12H20M4 17H20'
   };
-  var RUN_ICON = { 'pastor.html': 'podium', 'attendance.html': 'watch', 'prayer.html': 'heart', 'students.html': 'shoe', 'lessons.html': 'book', 'worship-duty.html': 'flag', 'council.html': 'whistle', 'menu.html': 'cup',
+  var RUN_ICON = { 'attendance.html': 'watch', 'prayer.html': 'heart', 'students.html': 'shoe', 'lessons.html': 'book', 'worship-duty.html': 'flag', 'council.html': 'whistle', 'menu.html': 'cup',
     'attendance-overview.html': 'oval', 'photos.html': 'camera', 'outings.html': 'map', 'assignments.html': 'table', 'admin.html': 'key', 'logins.html': 'watch', 'dashboard.html?as=class': 'whistle', 'dashboard.html?as=pastor&to=pastor': 'podium', 'dashboard.html?as=pastor': 'podium', 'dashboard.html?as=lead': 'podium' };
   function tabIc(k) { return RUN ? '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + RUN_TAB[k] + '"/></svg>' : ic(k); }
   function menuIc(it) { return RUN ? RunIcons.svg(RUN_ICON[it[0]] || 'flag', 28) : '<span class="r-sq">' + ic(it[2]) + '</span>'; }
@@ -123,13 +124,13 @@
   function render() {
     var m = state.mount; if (!m) return;
     var u = readUser();
-    var tabOnMore = !TABS.some(onTab);
+    var list = tabList(), tabOnMore = !list.some(onTab);
 
     var top = state.tabsOnly ? '' :
       '<header class="r-top"><div class="r-wrap">' +
         '<a class="r-brand" href="' + BASE + 'dashboard.html"' + (RUN ? ' aria-label="내수동 교회 중등부 Little Jesus, 홈으로">' + RUN_LOGO : '><span class="r-lane"></span>작은예수') + '</a>' +
         '<nav class="r-topnav" aria-label="주요 메뉴">' +
-          TABS.filter(function (t) { return !off(t); }).map(function (t) {
+          list.map(function (t) {
             return '<a href="' + href(t) + '"' + (on(t[0]) ? ' class="on" aria-current="page"' : '') + '>' + t[1] + '</a>';
           }).join('') +
           '<button type="button" data-r-open' + (tabOnMore ? ' class="on"' : '') + '>전체 메뉴</button>' +
@@ -138,15 +139,15 @@
           '<button type="button" class="r-avatar" data-r-open aria-label="전체 메뉴">' + (u ? esc(u.name.charAt(0)) : ic('grid', 18)) + '</button></div>') +
       '</div></header>';
 
-    var tabs = '<nav class="r-tabs" style="grid-template-columns:repeat(5,1fr)" aria-label="하단 메뉴">' +
-      TABS.filter(function (t) { return !off(t); }).map(function (t) {
-        return '<a href="' + href(t) + '"' + (onTab(t) ? ' class="on" aria-current="page"' : '') + '>' + tabIc(t[2]) + t[1] + '</a>';
+    var tabs = '<nav class="r-tabs" style="grid-template-columns:repeat(' + (list.length + 1) + ',1fr)" aria-label="하단 메뉴">' +
+      list.map(function (t) {
+        return '<a href="' + href(t) + '"' + (onTab(t) ? ' class="on" aria-current="page"' : '') + (t[4] ? ' aria-label="' + t[1] + '"' : '') + '>' + tabIc(t[2]) + (t[4] || t[1]) + '</a>';
       }).join('') +
       '<button type="button" data-r-open' + (tabOnMore ? ' class="on"' : '') + '>' + tabIc('grid') + '전체 메뉴</button>' +
     '</nav>';
 
     var groups = GROUPS.map(function (g) {
-      var items = g.items.filter(function (it) { return !off(it) && (it[4] !== 'pastor' || seesPastorView()); });
+      var items = g.items.filter(function (it) { return !off(it); });
       if (!items.length) return '';
       return '<div class="r-sheet-g">' + g.label + '</div><div class="r-sheet-grid">' +
         items.map(function (it) {
